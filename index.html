@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prj-x games</title>
+<meta name="description" content="Small games you can play in your browser.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd27a'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' font-family='sans-serif' font-weight='700' fill='%231a1405'%3EX%3C/text%3E%3C/svg%3E">
+<style>/* The landing page. Colours are all here, so the contrast test can check every pair. */
+:root {
+  color-scheme: dark;
+  --bg: #0e1018;
+  --card: #171a26;
+  --line: #2b3047;
+  --text: #eceef5;
+  --muted: #a8adc2;
+  --accent: #ffd27a;
+  --on-accent: #1a1405;
+  --chip-bg: #252a40;
+  --chip-text: #d5d9ea;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(1200px 500px at 50% -10%, #1b2036 0%, var(--bg) 70%) no-repeat, var(--bg);
+  color: var(--text);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.top { max-width: 1100px; margin: 0 auto; padding: 56px 24px 8px; }
+.top h1 { margin: 0 0 8px; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.02em; line-height: 1.1; }
+.top h1 span { color: var(--accent); }
+.top p { margin: 0; color: var(--muted); font-size: 1.1rem; max-width: 40em; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 0 24px 48px; }
+section { margin-top: 40px; }
+section h2 { margin: 0 0 16px; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+.games { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+
+.card { position: relative; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.card:focus-within { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .card { transition: transform 0.15s ease, border-color 0.15s ease; }
+  .card.live:hover { transform: translateY(-3px); border-color: var(--accent); }
+}
+
+.cover { aspect-ratio: 16 / 9; background: var(--bg); }
+.cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cover.plain { background: linear-gradient(135deg, hsl(var(--hue) 55% 30%), hsl(calc(var(--hue) + 45) 60% 12%)); }
+.soon .cover { filter: grayscale(1) brightness(0.7); }
+
+.body { display: flex; flex-direction: column; gap: 10px; flex: 1; padding: 18px 20px 20px; }
+.body h3 { margin: 0; font-size: 1.3rem; line-height: 1.2; }
+.body p { margin: 0; color: var(--muted); flex: 1; }
+
+.tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tags li { background: var(--chip-bg); color: var(--chip-text); border-radius: 999px; padding: 2px 10px; font-size: 0.8rem; }
+
+.play { align-self: flex-start; margin-top: 6px; font: inherit; font-weight: 700; color: var(--on-accent); background: var(--accent); border: 0; border-radius: 10px; padding: 10px 22px; text-decoration: none; }
+/* The whole card is the link, and the button is only what you see. */
+a.play::after { content: ""; position: absolute; inset: 0; }
+button.play:disabled { background: transparent; color: var(--muted); border: 1px dashed var(--line); cursor: not-allowed; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+footer { max-width: 1100px; margin: 0 auto; padding: 0 24px 56px; color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<header class="top">
+<h1>prj-x <span>games</span></h1>
+<p>Small games you can play right here in your browser. Pick one.</p>
+</header>
+<main>
+<section aria-labelledby="now">
+<h2 id="now">Play in your browser</h2>
+<ul class="games">
+<li class="card live">
+<div class="cover"><img src="covers/match-demo.webp" alt="" width="960" height="540" loading="lazy"></div>
+<div class="body">
+<h3>Match Demo</h3>
+<ul class="tags"><li>Browser</li><li>All ages</li></ul>
+<p>Drag matching playing cards together to make the next one, from the 2 up to the Ace.</p>
+<a class="play" href="play/match-demo/">Play<span class="sr"> Match Demo</span></a>
+</div>
+</li>
+<li class="card live">
+<div class="cover"><img src="covers/racing-demo.webp" alt="" width="960" height="540" loading="lazy"></div>
+<div class="body">
+<h3>Racing Demo</h3>
+<ul class="tags"><li>Browser · 3D</li><li>All ages</li></ul>
+<p>An endless drive through Indian cities. Dodge autos, e-rickshaws and potholes, collect coins and upgrade your car as day turns to night.</p>
+<a class="play" href="play/racing-demo/">Play<span class="sr"> Racing Demo</span></a>
+</div>
+</li>
+<li class="card live">
+<div class="cover"><img src="covers/roulette-demo.webp" alt="" width="960" height="540" loading="lazy"></div>
+<div class="body">
+<h3>Roulette Demo</h3>
+<ul class="tags"><li>Browser · 3D</li><li>Mature</li></ul>
+<p>European roulette on a 3D wheel with a marble ball. Play chips only: no real money, ever.</p>
+<a class="play" href="play/roulette-demo/">Play<span class="sr"> Roulette Demo</span></a>
+</div>
+</li>
+</ul>
+</section>
+<section aria-labelledby="later">
+<h2 id="later">Not in the browser yet</h2>
+<ul class="games">
+<li class="card soon">
+<div class="cover"><img src="covers/godot-robot.webp" alt="" width="960" height="540" loading="lazy"></div>
+<div class="body">
+<h3>Godot Robot</h3>
+<ul class="tags"><li>Desktop · Godot</li><li>All ages</li></ul>
+<p>A robot in a scrapyard with a dead beacon. Find three spare parts while power, coolant and oil run down. A rough prototype.</p>
+<button class="play" type="button" disabled>Desktop only for now</button>
+</div>
+</li>
+</ul>
+</section>
+</main>
+<footer><p>Your progress is saved in this browser only. Clearing the site&rsquo;s data erases it.</p></footer>
+</body>
+</html>
