@@ -1,0 +1,16 @@
+<!-- stand-in drawn by ink-writer -->
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="600" viewBox="0 0 360 600">
+<g stroke="#151515" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M24 606 L40 402 C48 316 102 274 150 262 L210 262 C258 274 312 316 320 402 L336 606 Z" fill="hsl(186 42% 46%)"/>
+<path d="M92 420 L86 606 M268 420 L274 606" fill="none" stroke="hsl(186 42% 34%)" stroke-width="9"/>
+<path d="M153 192 L153 262 Q180 292 207 262 L207 192 Z" fill="#e8b48a"/>
+<path d="M150 262 L180 318 L210 262 L190 280 L170 280 Z" fill="hsl(186 42% 34%)"/>
+<circle cx="112" cy="144" r="13" fill="#e8b48a"/><circle cx="248" cy="144" r="13" fill="#e8b48a"/>
+<ellipse cx="180" cy="137" rx="68" ry="80" fill="#e8b48a"/>
+<path d="M110 134 C108 42 252 42 250 134 C226 100 196 90 180 70 C164 90 134 100 110 134 Z" fill="#5b3a21"/>
+<path d="M136 112 L168 111 M192 111 L224 112" fill="none" stroke-width="7"/>
+<g fill="#151515" stroke="none"><ellipse cx="154" cy="136" rx="7" ry="8"/><ellipse cx="206" cy="136" rx="7" ry="8"/></g>
+<path d="M180 142 Q174 160 184 162" fill="none" stroke-width="4"/>
+<g fill="none"><path d="M160 181 Q180 190 200 181"/></g>
+</g>
+</svg>
