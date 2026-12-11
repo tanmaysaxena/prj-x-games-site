@@ -7,7 +7,150 @@
 <meta name="description" content="Small games you can play in your browser.">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd27a'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' font-family='sans-serif' font-weight='700' fill='%231a1405'%3EX%3C/text%3E%3C/svg%3E">
-<style>/* The landing page. Colours are all here, so the contrast test can check every pair. */
+<style>/* Made by `pnpm camo:build` from camo.tokens.json (Camo, Apache-2.0). Do not edit by hand. */
+:root {
+  --color-surface-base: #000000;
+  --color-surface-primary: #141414;
+  --color-surface-secondary: #1c1c1c;
+  --color-surface-secondary-inv: #101010;
+  --color-surface-pill-light: #fefefe;
+  --color-surface-glass: #000000b8;
+  --color-content-primary: #fefefe;
+  --color-content-secondary: #ffffffad;
+  --color-content-tertiary: #ffffff75;
+  --color-content-disabled: #ffffff5c;
+  --color-content-primary-inv: #101010;
+  --color-content-failure: #ff5252;
+  --color-stroke-subtle: #2a2a2a;
+  --color-stroke-hard: #444444;
+  --color-stroke-dashed: #454545;
+  --color-stroke-light: #d6d6d6;
+  --color-stroke-glass: #ffffff;
+  --color-action-primary: #39ff14;
+  --color-action-primary-ink: #0a0a0a;
+  --color-action-primary-deep: #071e02;
+  --color-indicator-active: #39ff14;
+  --color-indicator-error: #ff3b3b;
+  --color-info-warning: #ff9f1c;
+  --color-info-critical: #ff3b3b;
+  --color-info-success: #00bd16;
+  --color-toggle-track-on: #00bd16;
+  --color-toggle-track-off: #202020;
+  --color-toggle-track-error: #ff3b3b;
+  --color-toggle-thumb: #fefefe;
+  --color-focus-ring: #39ff14;
+  --ring-width: 2px;
+  --ring-offset: 2px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-tile: 20px;
+  --radius-pill: 999px;
+  --radius-card: 12px;
+  --gradient-nav-pill-glass: linear-gradient(145deg, #000000 0%, #051F00 100%);
+  --gradient-nav-pill-border-angle: 145deg;
+  --gradient-nav-pill-border-stops: #ffffff 0%, rgba(255, 255, 255, 0) 52%, #ffffff 100%;
+  --gradient-nav-pill-border: linear-gradient(var(--gradient-nav-pill-border-angle), var(--gradient-nav-pill-border-stops));
+  --gradient-accent-wash-success: linear-gradient(90deg, rgba(0, 189, 22, 0) 0%, rgba(0, 189, 22, 0.12) 50%, rgba(0, 189, 22, 0) 100%);
+  --gradient-accent-wash-critical: linear-gradient(90deg, rgba(255, 2, 2, 0) 0%, rgba(255, 2, 2, 0.28) 50%, rgba(255, 2, 2, 0) 100%);
+  --gradient-scrim-modal: linear-gradient(180deg, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 1) 50%);
+  --gradient-scrim-footer: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 100%);
+  --gradient-scrim-header: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 100%);
+  --gradient-accent-band-dark: linear-gradient(145deg, #000000 0%, rgba(57, 255, 20, 0.2) 52%, #000000 100%);
+  --gradient-light-sweep: linear-gradient(100deg, transparent 20%, color-mix(in srgb, var(--color-content-primary) 55%, transparent) 50%, transparent 80%);
+  --blur-sm: 3px;
+  --blur-lg: 5px;
+  --blur-control: 8px;
+  --blur-glass: 6px;
+  --blur-hero-glow: 160px;
+  --elevation-glass-raised: #fefefe1f;
+  --elevation-glass-nested: #fefefe0f;
+  --elevation-chip-neutral: #ffffff1f;
+  --elevation-chip-fill: #00000099;
+  --font-display: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-ui-accent: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-ui-native: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --font-reading-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --text-display-hero: 40px;
+  --text-display-hero--line-height: 44px;
+  --text-display-hero--letter-spacing: -0.01em;
+  --text-h1-section: 28px;
+  --text-h1-section--line-height: 32px;
+  --text-h1-section--letter-spacing: -0.005em;
+  --text-h2-card: 18px;
+  --text-h2-card--line-height: 24px;
+  --text-body-md: 15px;
+  --text-body-md--line-height: 22px;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 20px;
+  --text-cap-label: 11px;
+  --text-cap-label--line-height: 16px;
+  --text-cap-label--letter-spacing: 0.08em;
+  --text-cap-micro: 10px;
+  --text-cap-micro--line-height: 14px;
+  --text-cap-micro--letter-spacing: 0.06em;
+  --text-reading-body: 16px;
+  --text-reading-body--line-height: 24px;
+  --text-ui-accent-sm: 12px;
+  --text-ui-accent-sm--letter-spacing: 0.02em;
+  --text-ui-accent-md: 14px;
+  --text-ui-accent-md--letter-spacing: 0.02em;
+  --text-ui-accent-lg: 16px;
+  --text-ui-accent-lg--letter-spacing: 0.02em;
+  --text-field: 1rem;
+  --space-2xs: 2px;
+  --space-xs: 4px;
+  --space-sm: 6px;
+  --space-md: 8px;
+  --space-lg: 12px;
+  --space-xl: 16px;
+  --space-2xl: 24px;
+  --space-3xl: 32px;
+  --space-4xl: 48px;
+  --space-5xl: 64px;
+  --group-gap-component: 0px;
+  --group-gap-form: 2px;
+  --sheet-inset: 1.25rem;
+  --sheet-max-height: 80dvh;
+  --sheet-max-height-tall: 90dvh;
+  --z-index-base: 0;
+  --z-index-raised: 10;
+  --z-index-sticky-nav: 100;
+  --z-index-scrim: 200;
+  --z-index-sheet: 300;
+  --z-index-toast: 400;
+  --breakpoint-camo-compact: 480px;
+  --breakpoint-camo-regular: 768px;
+  --breakpoint-camo-wide: 1000px;
+  --breakpoint-camo-extra-wide: 1280px;
+  --container-shell: 1000px;
+  --container-wide: 1280px;
+  --motion-duration-page-transition: 320ms;
+  --motion-easing-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-scale-push: 1.06;
+  --motion-scale-pull: 0.94;
+  --motion-duration-sheet: 0.3s;
+  --motion-duration-scrim: 0.4s;
+  --motion-delay-sheet-stagger: 0.1s;
+  --motion-duration-shimmer: 1.6s;
+  --motion-duration-card-tilt: 220ms;
+  --motion-duration-snackbar: 0.25s;
+  --motion-easing-out: ease-out;
+  --motion-easing-in: ease-in;
+  --motion-duration-state: 150ms;
+  --motion-easing-state: cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-duration-shader-fade: 500ms;
+  --motion-duration-ticker: 12s;
+  --motion-duration-light-sweep-pass: 0.7s;
+  --motion-duration-light-sweep-period: 5s;
+  --motion-delay-light-sweep-gap: 0.18s;
+  --motion-duration-collapse: 0.3s;
+  --card-fx-perspective: 900px;
+  --card-fx-sheen-strength: 10%;
+  --card-fx-sheen-reach: 55%;
+}
+/* The landing page. Colours are all here, so the contrast test can check every pair. */
 :root {
   color-scheme: dark;
   --bg: #0e1018;
@@ -69,10 +212,62 @@ button.play:disabled { background: transparent; color: var(--muted); border: 1px
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 footer { max-width: 1100px; margin: 0 auto; padding: 0 24px 56px; color: var(--muted); font-size: 0.9rem; }
+
+/* The switch for the Camo theme, at the top of the page. */
+.theme-switch { display: flex; align-items: center; gap: 12px; margin: 0 0 20px auto; padding: 8px 16px; font: inherit; font-size: 0.9rem; color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+.theme-switch[hidden] { display: none; }
+.theme-switch:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.theme-switch .track { position: relative; width: 44px; height: 24px; border-radius: 12px; background: var(--chip-bg); }
+.theme-switch .thumb { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--text); }
+.theme-switch[aria-checked="true"] .track { background: var(--accent); }
+.theme-switch[aria-checked="true"] .thumb { translate: 20px 0; background: var(--on-accent); }
+
+/* The Camo theme: Camo's own tokens (put in front of this sheet when the page is built) for the colours, shapes and timings. */
+html[data-theme="camo"] {
+  --bg: var(--color-surface-base);
+  --card: var(--color-surface-primary);
+  --line: var(--color-stroke-hard);
+  --text: var(--color-content-primary);
+  --muted: var(--color-content-secondary);
+  --accent: var(--color-action-primary);
+  --on-accent: var(--color-action-primary-ink);
+  --chip-bg: var(--elevation-chip-neutral);
+  --chip-text: var(--color-content-primary);
+}
+html[data-theme="camo"] body { background: var(--bg); font-family: var(--font-body); }
+html[data-theme="camo"] .top h1 { font-family: var(--font-display); letter-spacing: var(--text-display-hero--letter-spacing); }
+html[data-theme="camo"] .card { border-radius: var(--radius-lg); }
+html[data-theme="camo"] .card:focus-within { outline: var(--ring-width) solid var(--color-focus-ring); outline-offset: var(--ring-offset); }
+html[data-theme="camo"] .play { border-radius: var(--radius-pill); }
+html[data-theme="camo"] .tags li { border: 1px solid var(--elevation-glass-raised); }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-theme="camo"] .card.live {
+    transform: perspective(var(--card-fx-perspective)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform var(--motion-duration-card-tilt) var(--motion-easing-standard), border-color var(--motion-duration-state) var(--motion-easing-state);
+  }
+  html[data-theme="camo"] .card.live:hover { border-color: var(--color-action-primary); }
+  /* The sheen follows the pointer. */
+  html[data-theme="camo"] .card.live::before {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / var(--card-fx-sheen-strength)), transparent var(--card-fx-sheen-reach));
+    transition: opacity var(--motion-duration-card-tilt) var(--motion-easing-standard);
+  }
+  html[data-theme="camo"] .card.live:hover::before { opacity: 1; }
+  /* A band of light crosses each cover now and then. */
+  html[data-theme="camo"] .card.live .cover { position: relative; overflow: hidden; }
+  html[data-theme="camo"] .card.live .cover::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.16) 50%, transparent 65%);
+    translate: -120% 0;
+    animation: light-sweep var(--motion-duration-light-sweep-period) linear infinite;
+  }
+  @keyframes light-sweep { 0% { translate: -120% 0; } 14% { translate: 120% 0; } 100% { translate: 120% 0; } }
+}
 </style>
 </head>
 <body>
 <header class="top">
+<button class="theme-switch" type="button" role="switch" aria-checked="false" hidden><span>Camo theme</span><span class="track" aria-hidden="true"><span class="thumb"></span></span></button>
 <h1>prj-x <span>games</span></h1>
 <p>Small games you can play right here in your browser. Pick one.</p>
 </header>
@@ -87,6 +282,15 @@ footer { max-width: 1100px; margin: 0 auto; padding: 0 24px 56px; color: var(--m
 <ul class="tags"><li>Story</li><li>Adult · 18+</li></ul>
 <p>A visual novel that reads like a comic, with a small 3D area to walk around. This is a stand-in story with stand-in art.</p>
 <a class="play" href="play/first-novel/">Play<span class="sr"> First Novel</span></a>
+</div>
+</li>
+<li class="card live">
+<div class="cover"><img src="covers/godot-robot.webp" alt="" width="960" height="540" loading="lazy"></div>
+<div class="body">
+<h3>Godot Robot</h3>
+<ul class="tags"><li>Browser · 3D</li><li>All ages</li></ul>
+<p>A robot in a scrapyard with a dead beacon. Find three spare parts while power, coolant and oil run down. A rough prototype.</p>
+<a class="play" href="play/godot-robot/">Play<span class="sr"> Godot Robot</span></a>
 </div>
 </li>
 <li class="card live">
@@ -118,21 +322,53 @@ footer { max-width: 1100px; margin: 0 auto; padding: 0 24px 56px; color: var(--m
 </li>
 </ul>
 </section>
-<section aria-labelledby="later">
-<h2 id="later">Not in the browser yet</h2>
-<ul class="games">
-<li class="card soon">
-<div class="cover"><img src="covers/godot-robot.webp" alt="" width="960" height="540" loading="lazy"></div>
-<div class="body">
-<h3>Godot Robot</h3>
-<ul class="tags"><li>Desktop · Godot</li><li>All ages</li></ul>
-<p>A robot in a scrapyard with a dead beacon. Find three spare parts while power, coolant and oil run down. A rough prototype.</p>
-<button class="play" type="button" disabled>Desktop only for now</button>
-</div>
-</li>
-</ul>
-</section>
 </main>
 <footer><p>Your progress is saved in this browser only. Clearing the site&rsquo;s data erases it.</p></footer>
+<script>// The Camo theme switch, and the tilt of the cards under it. The page works without this.
+(function () {
+  var root = document.documentElement;
+  var KEY = 'prjx.theme';
+  var button = document.querySelector('.theme-switch');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var fine = window.matchMedia('(pointer: fine)');
+
+  function stored() {
+    try { return localStorage.getItem(KEY) === 'camo'; } catch (error) { return false; }
+  }
+  function show(on) {
+    if (on) root.setAttribute('data-theme', 'camo');
+    else root.removeAttribute('data-theme');
+    if (button) button.setAttribute('aria-checked', String(on));
+  }
+
+  show(stored());
+  if (button) {
+    button.hidden = false;
+    button.addEventListener('click', function () {
+      var on = root.getAttribute('data-theme') !== 'camo';
+      show(on);
+      try { localStorage.setItem(KEY, on ? 'camo' : 'default'); } catch (error) { /* it still holds until the page is closed */ }
+    });
+  }
+
+  // A card leans towards the pointer, with a sheen under it. Only with the theme on, a mouse, and motion allowed.
+  document.querySelectorAll('.card.live').forEach(function (card) {
+    card.addEventListener('pointermove', function (event) {
+      if (root.getAttribute('data-theme') !== 'camo' || calm.matches || !fine.matches) return;
+      var box = card.getBoundingClientRect();
+      var x = (event.clientX - box.left) / box.width;
+      var y = (event.clientY - box.top) / box.height;
+      card.style.setProperty('--ry', ((x - 0.5) * 8).toFixed(2) + 'deg');
+      card.style.setProperty('--rx', ((0.5 - y) * 8).toFixed(2) + 'deg');
+      card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+      card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+    });
+    card.addEventListener('pointerleave', function () {
+      card.style.removeProperty('--rx');
+      card.style.removeProperty('--ry');
+    });
+  });
+})();
+</script>
 </body>
 </html>
