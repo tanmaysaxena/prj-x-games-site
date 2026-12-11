@@ -240,16 +240,17 @@ html[data-theme="camo"] .card { border-radius: var(--radius-lg); }
 html[data-theme="camo"] .card:focus-within { outline: var(--ring-width) solid var(--color-focus-ring); outline-offset: var(--ring-offset); }
 html[data-theme="camo"] .play { border-radius: var(--radius-pill); }
 html[data-theme="camo"] .tags li { border: 1px solid var(--elevation-glass-raised); }
+html[data-theme="camo"] .card.live { --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%; }
 @media (prefers-reduced-motion: no-preference) {
   html[data-theme="camo"] .card.live {
-    transform: perspective(var(--card-fx-perspective)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transform: perspective(var(--card-fx-perspective)) rotateX(var(--rx)) rotateY(var(--ry));
     transition: transform var(--motion-duration-card-tilt) var(--motion-easing-standard), border-color var(--motion-duration-state) var(--motion-easing-state);
   }
   html[data-theme="camo"] .card.live:hover { border-color: var(--color-action-primary); }
   /* The sheen follows the pointer. */
   html[data-theme="camo"] .card.live::before {
-    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
-    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / var(--card-fx-sheen-strength)), transparent var(--card-fx-sheen-reach));
+    content: ""; position: absolute; inset: 0; z-index: var(--z-index-raised); pointer-events: none; opacity: 0;
+    background: radial-gradient(circle at var(--mx) var(--my), color-mix(in srgb, var(--color-content-primary) var(--card-fx-sheen-strength), transparent), transparent var(--card-fx-sheen-reach));
     transition: opacity var(--motion-duration-card-tilt) var(--motion-easing-standard);
   }
   html[data-theme="camo"] .card.live:hover::before { opacity: 1; }
@@ -257,10 +258,16 @@ html[data-theme="camo"] .tags li { border: 1px solid var(--elevation-glass-raise
   html[data-theme="camo"] .card.live .cover { position: relative; overflow: hidden; }
   html[data-theme="camo"] .card.live .cover::after {
     content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.16) 50%, transparent 65%);
+    background: linear-gradient(105deg, transparent 35%, var(--elevation-glass-raised) 50%, transparent 65%);
     translate: -120% 0;
     animation: light-sweep var(--motion-duration-light-sweep-period) linear infinite;
   }
+  /* Until its picture has loaded, a cover shimmers. */
+  html[data-theme="camo"] .card.live .cover:not(.plain) {
+    background: linear-gradient(90deg, var(--card) 30%, var(--elevation-glass-raised) 50%, var(--card) 70%) 0 0 / 200% 100%;
+    animation: cover-shimmer var(--motion-duration-shimmer) linear infinite;
+  }
+  @keyframes cover-shimmer { to { background-position: -200% 0; } }
   @keyframes light-sweep { 0% { translate: -120% 0; } 14% { translate: 120% 0; } 100% { translate: 120% 0; } }
 }
 </style>
