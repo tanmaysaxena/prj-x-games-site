@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <!-- card.back, Christmas: red and gold baubles on pine green, like wrapping paper.
+       A card back and a deck cover are drawn in the same place, the deck: while this theme has a deck.cover
+       (deck.svg), that is what shows. Take deck.cover out of pack.json to see this one. -->
+  <defs>
+    <g id="bauble">
+      <rect x="-2.2" y="-9.6" width="4.4" height="3.2" rx="0.8" fill="#e3b448"/>
+      <circle r="7"/>
+      <path d="M-6.6-1.6Q0 1.4 6.6-1.6" fill="none" stroke="#fff3d6" stroke-opacity="0.55" stroke-width="1.2"/>
+      <circle cx="-2.4" cy="-2.6" r="1.7" fill="#fff8e8" fill-opacity="0.5"/>
+    </g>
+  </defs>
+  <rect width="120" height="120" rx="10" fill="#14432a"/>
+  <rect x="5" y="5" width="110" height="110" rx="6" fill="none" stroke="#e3b448" stroke-width="2"/>
+  <!-- Baubles on a diamond grid, red and gold in turn. -->
+  <g fill="#c8202b">
+    <use href="#bauble" x="24" y="26"/>
+    <use href="#bauble" x="96" y="26"/>
+    <use href="#bauble" x="42" y="50"/>
+    <use href="#bauble" x="60" y="74"/>
+    <use href="#bauble" x="78" y="98"/>
+  </g>
+  <g fill="#e9b949">
+    <use href="#bauble" x="60" y="26"/>
+    <use href="#bauble" x="78" y="50"/>
+    <use href="#bauble" x="24" y="74"/>
+    <use href="#bauble" x="96" y="74"/>
+    <use href="#bauble" x="42" y="98"/>
+  </g>
+  <!-- Snow between them. -->
+  <g fill="#f6e7c8" fill-opacity="0.8">
+    <circle cx="42" cy="26" r="1.5"/>
+    <circle cx="78" cy="26" r="1.5"/>
+    <circle cx="24" cy="50" r="1.5"/>
+    <circle cx="60" cy="50" r="1.5"/>
+    <circle cx="96" cy="50" r="1.5"/>
+    <circle cx="42" cy="74" r="1.5"/>
+    <circle cx="78" cy="74" r="1.5"/>
+    <circle cx="24" cy="98" r="1.5"/>
+    <circle cx="60" cy="98" r="1.5"/>
+    <circle cx="96" cy="98" r="1.5"/>
+  </g>
+</svg>

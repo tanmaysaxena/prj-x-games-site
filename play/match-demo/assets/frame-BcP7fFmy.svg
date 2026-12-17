@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <!-- card.frame, Christmas. Drawn over every card at the card's own size, so the middle stays see-through.
+       A card shows its rank in the top-left corner: that corner and its opposite hold only a berry,
+       and the holly sits in the top-right and bottom-left corners. -->
+  <defs>
+    <!-- A holly leaf, 17 long, from its stem along +x. -->
+    <g id="leaf">
+      <path d="M0 0Q2.5-1.5 3.5-4Q5.5-2.5 8-5.5Q10.5-2.5 12.5-4.5Q13.5-1.5 17 0Q13.5 1.5 12.5 4.5Q10.5 2.5 8 5.5Q5.5 2.5 3.5 4Q2.5 1.5 0 0Z" fill="#1f6b3a"/>
+      <path d="M2 0H15" stroke="#0e4223" stroke-width="1" stroke-linecap="round"/>
+    </g>
+    <!-- A berry with a glint. -->
+    <g id="berry">
+      <circle r="3" fill="#c8202b"/>
+      <circle cx="-1" cy="-1" r="0.9" fill="#ff9aa0"/>
+    </g>
+    <!-- One sprig, for the top-left corner: two leaves along the edges and three berries where they meet. -->
+    <g id="holly">
+      <use href="#leaf" transform="translate(10 10) rotate(6)"/>
+      <use href="#leaf" transform="translate(10 10) rotate(84)"/>
+      <use href="#berry" transform="translate(10 10) scale(1.15)"/>
+      <use href="#berry" transform="translate(15.5 8.5) scale(0.9)"/>
+      <use href="#berry" transform="translate(8.5 15.5) scale(0.9)"/>
+    </g>
+  </defs>
+  <!-- The border: Christmas red outside, a gold line inside. -->
+  <rect x="2" y="2" width="116" height="116" rx="9" fill="none" stroke="#b3202a" stroke-width="4"/>
+  <rect x="7" y="7" width="106" height="106" rx="6" fill="none" stroke="#d9a93a" stroke-width="1.5"/>
+  <!-- Holly, top-right and bottom-left (the sprig mirrored). -->
+  <use href="#holly" transform="matrix(-1 0 0 1 120 0)"/>
+  <use href="#holly" transform="matrix(1 0 0 -1 0 120)"/>
+  <!-- A single berry in the other two corners. -->
+  <use href="#berry" transform="translate(9 9)"/>
+  <use href="#berry" transform="translate(111 111)"/>
+</svg>
