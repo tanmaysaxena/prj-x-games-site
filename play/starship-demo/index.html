@@ -8,12 +8,778 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="theme-color" content="#000000" />
     <title>Loading</title>
-    <script type="module" crossorigin src="./assets/index-4DO4OV5n.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Cn06isoF.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd27a'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' font-family='sans-serif' font-weight='700' fill='%231a1405'%3EX%3C/text%3E%3C/svg%3E">
+  <style id="prjx-splash-style">
+@font-face{font-family:'PrjxSplash';src:url('./assets/Jura-Csjt3_42.ttf') format('truetype');font-weight:300 700;font-display:swap}
+/*
+ * The studio splash and the game loader. tools/src/splash/inject.ts puts this into every game's page, so it is on screen
+ * before the game's own files. Everything is under #prjx-splash and no theme changes it.
+ * Layers: the background, the logo or title, and the effects in front.
+ */
+html,
+body {
+  margin: 0;
+  background: #070912;
+}
+
+#prjx-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  overflow: hidden;
+  background: #070912;
+  color: #f4f1ea;
+  font-family: 'PrjxSplash', 'Jura', system-ui, sans-serif;
+  text-align: center;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+#prjx-splash section {
+  position: absolute;
+  inset: 0;
+  display: none;
+  overflow: hidden;
+}
+
+#prjx-splash[data-screen='studio'] .prjx-studio,
+#prjx-splash[data-screen='loader'] .prjx-loader {
+  display: block;
+}
+
+#prjx-splash.prjx-gone {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease-out;
+}
+
+#prjx-splash .prjx-front {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Bubbles on the studio splash, motes on the loader. */
+#prjx-splash .prjx-front b {
+  position: absolute;
+  bottom: -24px;
+  box-sizing: border-box;
+  border: 2px solid #6ff0dc;
+  border-radius: 50%;
+  opacity: 0.65;
+  animation: prjx-rise linear infinite;
+}
+
+#prjx-splash .prjx-loader .prjx-front b {
+  border-color: var(--accent);
+}
+
+/* ---- Studio splash ---- */
+
+#prjx-splash .prjx-hex {
+  position: absolute;
+  inset: -100px -90px 0 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='145.5'%3E%3Cpath d='M42 0L84 24.25V72.75L42 97L0 72.75V24.25ZM42 97V145.5' fill='none' stroke='%237f8ac9' stroke-opacity='.14' stroke-width='2'/%3E%3C/svg%3E");
+  animation: prjx-drift 14s linear infinite;
+}
+
+#prjx-splash .prjx-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 46%, rgba(64, 150, 190, 0.42), rgba(7, 9, 18, 0) 55%);
+  animation: prjx-glow 4s ease-in-out infinite;
+}
+
+#prjx-splash .prjx-logo {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(62vw, 46vh);
+  transform: translate(-50%, -50%);
+}
+
+#prjx-splash .prjx-logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: prjx-arrive 0.7s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+
+#prjx-splash .prjx-sweep {
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  width: 90px;
+  height: 140%;
+  background: rgba(255, 230, 173, 0.12);
+  transform: translateX(-120vw) rotate(18deg);
+  animation: prjx-sweep 1.4s ease-in-out 0.45s both;
+}
+
+#prjx-splash .prjx-hint {
+  position: absolute;
+  right: 0;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  left: 0;
+  margin: 0;
+  color: #b9bdd0;
+  font-size: 16px;
+}
+
+/* ---- Game loader ---- */
+
+#prjx-splash .prjx-scene,
+#prjx-splash .prjx-scene::before {
+  position: absolute;
+  inset: 0;
+}
+
+/* Darker at the top and bottom, so that the title and the bar stay readable over any scene. */
+#prjx-splash .prjx-scene::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#070912 18%, rgba(7, 9, 18, 0.25) 55%, rgba(7, 9, 18, 0.88));
+  content: '';
+}
+
+#prjx-splash .prjx-scene::before {
+  content: '';
+}
+
+#prjx-splash [data-scene='plain']::before {
+  background: radial-gradient(circle at 50% 70%, color-mix(in srgb, var(--accent) 30%, #070912), #070912 70%);
+  animation: prjx-glow 4s ease-in-out infinite;
+}
+
+/* A chequered floor running towards the player. */
+#prjx-splash [data-scene='board']::before {
+  inset: 34% -60% -30%;
+  background: conic-gradient(color-mix(in srgb, var(--accent) 26%, #10142a) 25%, #10142a 0 50%, color-mix(in srgb, var(--accent) 26%, #10142a) 0 75%, #10142a 0) 0 0 / 160px 160px;
+  transform: perspective(700px) rotateX(58deg);
+  transform-origin: 50% 0;
+  animation: prjx-run 3s linear infinite;
+}
+
+/* A felt table with card backs sliding across it. */
+#prjx-splash [data-scene='cards']::before {
+  inset: -40%;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 34px, rgba(7, 9, 18, 0.85) 34px 160px),
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--accent) 40%, #10142a) 0 48px, #10142a 48px 160px),
+    #10142a;
+  transform: rotate(-14deg);
+  animation: prjx-run 6s linear infinite;
+}
+
+/* A road under a night sky. */
+#prjx-splash [data-scene='road']::before {
+  inset: 34% -40% -30%;
+  background:
+    linear-gradient(90deg, transparent calc(50% - 7px), var(--accent) 0 calc(50% + 7px), transparent 0),
+    linear-gradient(90deg, transparent 30%, #1b2140 0 70%, transparent 0);
+  -webkit-mask: repeating-linear-gradient(0deg, #000 0 100px, rgba(0, 0, 0, 0.45) 100px 160px);
+  mask: repeating-linear-gradient(0deg, #000 0 100px, rgba(0, 0, 0, 0.45) 100px 160px);
+  transform: perspective(600px) rotateX(58deg);
+  transform-origin: 50% 0;
+  animation: prjx-run 0.9s linear infinite;
+}
+
+#prjx-splash [data-scene='stars']::before {
+  inset: -200px 0 0;
+  background:
+    radial-gradient(2px 2px at 20px 30px, #f4f1ea, transparent),
+    radial-gradient(2px 2px at 110px 90px, var(--accent), transparent),
+    radial-gradient(1px 1px at 70px 150px, #f4f1ea, transparent);
+  background-size: 160px 160px;
+  animation: prjx-fall 4s linear infinite;
+}
+
+/* A blueprint grid. */
+#prjx-splash [data-scene='workshop']::before {
+  inset: -160px 0 0 -160px;
+  background:
+    linear-gradient(color-mix(in srgb, var(--accent) 35%, transparent) 2px, transparent 0) 0 0 / 160px 160px,
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 35%, transparent) 2px, transparent 0) 0 0 / 160px 160px,
+    linear-gradient(rgba(127, 138, 201, 0.16) 1px, transparent 0) 0 0 / 32px 32px,
+    linear-gradient(90deg, rgba(127, 138, 201, 0.16) 1px, transparent 0) 0 0 / 32px 32px,
+    #0d1022;
+  animation: prjx-diagonal 8s linear infinite;
+}
+
+#prjx-splash .prjx-title {
+  position: absolute;
+  top: 22%;
+  right: 4%;
+  left: 4%;
+  animation: prjx-up 0.5s ease-out both;
+}
+
+#prjx-splash .prjx-name {
+  margin: 0;
+  color: var(--accent);
+  font-size: clamp(30px, 10vmin, 104px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+#prjx-splash .prjx-by {
+  margin: 12px 0 0;
+  color: #c9cde0;
+  font-size: clamp(16px, 3vmin, 24px);
+}
+
+#prjx-splash .prjx-load {
+  position: absolute;
+  bottom: max(9%, env(safe-area-inset-bottom));
+  left: 50%;
+  display: flex;
+  width: min(600px, 84vw);
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  transform: translateX(-50%);
+}
+
+#prjx-splash .prjx-bar {
+  box-sizing: border-box;
+  width: 100%;
+  height: 22px;
+  padding: 3px;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: #0d1022;
+}
+
+#prjx-splash .prjx-bar i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1f9e9a, #6ff0dc);
+  transition: width 0.15s linear;
+}
+
+#prjx-splash .prjx-words {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  font-size: 18px;
+}
+
+#prjx-splash .prjx-act {
+  min-height: 48px;
+  padding: 0 24px;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: #0d1022;
+  color: #f4f1ea;
+  font: inherit;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+#prjx-splash .prjx-act[hidden] {
+  display: none;
+}
+
+#prjx-splash .prjx-act:focus-visible {
+  outline: 3px solid #6ff0dc;
+  outline-offset: 3px;
+}
+
+@keyframes prjx-rise {
+  to {
+    transform: translateY(calc(-100vh - 48px));
+  }
+}
+
+@keyframes prjx-drift {
+  to {
+    transform: translate(-84px, 97px);
+  }
+}
+
+@keyframes prjx-glow {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes prjx-arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes prjx-sweep {
+  to {
+    transform: translateX(120vw) rotate(18deg);
+  }
+}
+
+@keyframes prjx-run {
+  to {
+    background-position: 0 160px;
+    mask-position: 0 160px;
+    -webkit-mask-position: 0 160px;
+  }
+}
+
+@keyframes prjx-fall {
+  to {
+    transform: translateY(160px);
+  }
+}
+
+@keyframes prjx-diagonal {
+  to {
+    transform: translate(160px, 160px);
+  }
+}
+
+@keyframes prjx-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #prjx-splash *,
+  #prjx-splash *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  #prjx-splash .prjx-sweep {
+    display: none;
+  }
+
+  /* Still, but spread over the screen instead of waiting below it. */
+  #prjx-splash .prjx-front b {
+    bottom: auto;
+    top: var(--still);
+  }
+}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd27a'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' font-family='sans-serif' font-weight='700' fill='%231a1405'%3EX%3C/text%3E%3C/svg%3E">
 <meta name="prjx-games" content="../../">
+<meta name="prjx-copy" content="yes">
 </head>
   <body>
+<div id="prjx-splash" data-screen="studio" style="--accent:#8ab4ff"><section class="prjx-studio"><div class="prjx-hex"></div><div class="prjx-glow"></div><div class="prjx-logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 464" role="img" aria-label="Lab of Labs"><defs><linearGradient id="prjx-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6ad"/><stop offset="1" stop-color="#d9a441"/></linearGradient><linearGradient id="prjx-field" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2547"/><stop offset="1" stop-color="#0d1022"/></linearGradient><linearGradient id="prjx-brew" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ff0dc"/><stop offset="1" stop-color="#1f9e9a"/></linearGradient></defs><path d="M200 14 L374 66 V226 C374 336 303 408 200 450 C97 408 26 336 26 226 V66 Z" fill="url(#prjx-field)" stroke="url(#prjx-gold)" stroke-width="10" stroke-linejoin="round"/><path d="M200 34 L356 81 V226 C356 323 294 388 200 429 C106 388 44 323 44 226 V81 Z" fill="none" stroke="#ffd27a" stroke-opacity="0.45" stroke-width="2"/><path d="M158 160 Q179 150 200 160 T242 160 L261 190 Q270 208 250 208 H150 Q130 208 139 190 Z" fill="url(#prjx-brew)"/><path d="M193 164 H207 V177 L218 196 Q220 200 215 200 H185 Q180 200 182 196 L193 177 Z" fill="#0d1022"/><g fill="#6ff0dc"><circle cx="195" cy="139" r="5"/><circle cx="208" cy="121" r="3.5"/><circle cx="198" cy="96" r="2.5"/></g><path d="M176 72 H224 M184 72 V118 L139 190 Q130 208 150 208 H250 Q270 208 261 190 L216 118 V72" fill="none" stroke="#f4f1ea" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M139.6 283.0Q136.8 283.0 136.8 280.2V241.0Q136.8 238.3 139.6 238.3Q142.4 238.3 142.4 241.0V277.5H160.6Q163.4 277.5 163.4 280.2Q163.4 283.0 160.6 283.0ZM178.4 282.7Q175.8 281.7 176.8 279.1L192.5 240.4Q193.5 238.3 195.6 238.3H195.8Q197.9 238.4 198.7 240.4L214.7 279.1Q215.7 281.7 213.1 282.7Q210.5 283.8 209.5 281.2L205.9 272.6H185.4L182.0 281.2Q181.0 283.8 178.4 282.7ZM187.6 267.0H203.7L195.4 247.0ZM235.3 283.0Q232.5 283.0 232.5 280.2V241.0Q232.5 238.3 235.3 238.3H252.5Q257.7 238.3 260.6 241.0Q263.4 243.8 263.4 248.9V250.7Q263.4 255.2 260.6 257.6Q265.8 260.6 265.8 268.3V270.6Q265.8 276.7 262.6 279.8Q259.4 283.0 253.3 283.0ZM238.0 277.5H253.3Q257.1 277.5 258.7 275.9Q260.3 274.3 260.3 270.6V268.3Q260.3 264.7 258.7 263.1Q257.2 261.6 253.3 261.6H238.0ZM238.0 256.0H253.7Q256.1 256.0 257.0 254.5Q257.8 253.0 257.8 250.7V248.9Q257.8 246.1 256.6 244.9Q255.5 243.8 252.5 243.8H238.0Z" fill="#f4f1ea"/><path d="M189.6 312.0Q187.0 312.0 185.8 310.8Q184.6 309.6 184.6 307.1V302.0Q184.6 299.4 185.8 298.3Q187.1 297.1 189.6 297.1H192.2Q194.7 297.1 195.9 298.3Q197.1 299.5 197.1 302.0V307.1Q197.1 309.6 195.9 310.8Q194.7 312.0 192.2 312.0ZM189.6 310.2H192.2Q193.4 310.2 194.1 309.9Q194.7 309.6 195.0 308.9Q195.3 308.2 195.3 307.1V302.0Q195.3 300.8 195.0 300.2Q194.7 299.5 194.1 299.2Q193.4 298.9 192.2 298.9H189.6Q188.4 298.9 187.7 299.2Q187.1 299.5 186.8 300.1Q186.5 300.8 186.5 302.0V307.1Q186.5 308.2 186.8 308.9Q187.0 309.6 187.7 309.9Q188.4 310.2 189.6 310.2ZM208.1 312.0Q207.2 312.0 207.2 311.1V298.0Q207.2 297.1 208.1 297.1H216.2Q216.6 297.1 216.9 297.3Q217.1 297.6 217.1 298.0Q217.1 298.9 216.2 298.9H209.0V303.6H213.4Q214.4 303.6 214.4 304.5Q214.4 305.4 213.4 305.4H209.0V311.1Q209.0 312.0 208.1 312.0Z" fill="#ffd27a"/><path d="M135 304 h34 M231 304 h34" stroke="#ffd27a" stroke-width="3" stroke-linecap="round"/><path d="M112.7 370.0Q110.0 370.0 110.0 367.2V328.0Q110.0 325.3 112.7 325.3Q115.5 325.3 115.5 328.0V364.5H133.8Q136.6 364.5 136.6 367.2Q136.6 370.0 133.8 370.0ZM151.6 369.7Q148.9 368.7 150.0 366.1L165.7 327.4Q166.7 325.3 168.8 325.3H168.9Q171.1 325.4 171.8 327.4L187.8 366.1Q188.9 368.7 186.3 369.7Q183.7 370.8 182.7 368.2L179.1 359.6H158.5L155.1 368.2Q154.1 370.8 151.6 369.7ZM160.7 354.0H176.8L168.6 334.0ZM208.4 370.0Q205.6 370.0 205.6 367.2V328.0Q205.6 325.3 208.4 325.3H225.6Q230.9 325.3 233.7 328.0Q236.5 330.8 236.5 335.9V337.7Q236.5 342.2 233.7 344.6Q239.0 347.6 239.0 355.3V357.6Q239.0 363.7 235.7 366.8Q232.5 370.0 226.5 370.0ZM211.2 364.5H226.5Q230.2 364.5 231.8 362.9Q233.4 361.3 233.4 357.6V355.3Q233.4 351.7 231.9 350.1Q230.3 348.6 226.5 348.6H211.2ZM211.2 343.0H226.8Q229.2 343.0 230.1 341.5Q231.0 340.0 231.0 337.7V335.9Q231.0 333.1 229.8 331.9Q228.6 330.8 225.6 330.8H211.2ZM269.2 370.0Q263.6 370.0 260.4 367.7Q257.3 365.4 256.5 360.7Q256.4 359.2 257.1 358.5Q257.8 357.8 259.2 357.8Q260.6 357.8 261.2 358.5Q261.9 359.1 262.1 360.5Q262.6 362.8 264.2 363.6Q265.9 364.5 269.2 364.5H278.7Q283.0 364.5 284.5 362.9Q286.1 361.4 286.1 357.2Q286.1 352.9 284.5 351.4Q282.9 349.8 278.7 349.8H270.6Q264.3 349.8 261.3 346.8Q258.3 343.7 258.3 337.5Q258.3 331.3 261.3 328.3Q264.3 325.3 270.5 325.3H278.3Q283.6 325.3 286.6 327.4Q289.6 329.5 290.4 334.0Q290.6 335.4 289.8 336.1Q289.1 336.9 287.7 336.9Q286.3 336.9 285.7 336.2Q285.0 335.5 284.8 334.2Q284.3 332.2 282.8 331.5Q281.3 330.8 278.3 330.8H270.5Q266.5 330.8 265.2 332.2Q263.8 333.6 263.8 337.5Q263.8 341.4 265.2 342.8Q266.6 344.3 270.6 344.3H278.7Q285.2 344.3 288.4 347.4Q291.6 350.6 291.6 357.2Q291.6 363.8 288.4 366.9Q285.3 370.0 278.7 370.0Z" fill="#f4f1ea"/></svg></div><div class="prjx-front"><i class="prjx-sweep"></i><b style="left:3%;width:7px;height:7px;animation-duration:3.5s;animation-delay:-0.0s;--still:8%"></b><b style="left:30%;width:12px;height:12px;animation-duration:5.3s;animation-delay:-3.7s;--still:59%"></b><b style="left:57%;width:18px;height:18px;animation-duration:3.7s;animation-delay:-1.5s;--still:25%"></b><b style="left:84%;width:8px;height:8px;animation-duration:5.5s;animation-delay:-0.6s;--still:76%"></b><b style="left:17%;width:14px;height:14px;animation-duration:3.8s;animation-delay:-3.1s;--still:43%"></b><b style="left:44%;width:19px;height:19px;animation-duration:5.7s;animation-delay:-2.9s;--still:10%"></b><b style="left:71%;width:10px;height:10px;animation-duration:4.0s;animation-delay:-0.9s;--still:60%"></b><b style="left:4%;width:15px;height:15px;animation-duration:5.9s;animation-delay:-5.4s;--still:27%"></b><b style="left:31%;width:21px;height:21px;animation-duration:4.2s;animation-delay:-2.6s;--still:78%"></b><b style="left:58%;width:11px;height:11px;animation-duration:6.0s;animation-delay:-2.0s;--still:45%"></b><b style="left:85%;width:17px;height:17px;animation-duration:4.4s;animation-delay:-0.1s;--still:11%"></b><b style="left:18%;width:7px;height:7px;animation-duration:6.2s;animation-delay:-4.5s;--still:62%"></b><b style="left:45%;width:13px;height:13px;animation-duration:4.5s;animation-delay:-2.0s;--still:29%"></b><b style="left:72%;width:18px;height:18px;animation-duration:6.4s;animation-delay:-0.9s;--still:80%"></b><b style="left:5%;width:9px;height:9px;animation-duration:4.7s;animation-delay:-4.0s;--still:46%"></b><b style="left:32%;width:14px;height:14px;animation-duration:6.5s;animation-delay:-3.5s;--still:13%"></b><b style="left:59%;width:20px;height:20px;animation-duration:4.9s;animation-delay:-1.2s;--still:64%"></b><b style="left:86%;width:10px;height:10px;animation-duration:6.7s;animation-delay:-6.4s;--still:30%"></b><b style="left:19%;width:16px;height:16px;animation-duration:5.1s;animation-delay:-3.3s;--still:81%"></b><b style="left:46%;width:21px;height:21px;animation-duration:6.9s;animation-delay:-2.5s;--still:48%"></b><b style="left:73%;width:12px;height:12px;animation-duration:5.2s;animation-delay:-0.3s;--still:15%"></b><b style="left:6%;width:17px;height:17px;animation-duration:3.6s;animation-delay:-2.7s;--still:65%"></b></div><p class="prjx-hint">Tap to skip</p></section><section class="prjx-loader"><div class="prjx-scene" data-scene="stars"></div><div class="prjx-title"><p class="prjx-name">Starship Demo</p><p class="prjx-by">A game by Lab of Labs</p></div><div class="prjx-front"><b style="left:3%;width:4px;height:4px;animation-duration:5.0s;animation-delay:-0.0s;--still:8%"></b><b style="left:30%;width:6px;height:6px;animation-duration:8.1s;animation-delay:-5.7s;--still:59%"></b><b style="left:57%;width:8px;height:8px;animation-duration:5.3s;animation-delay:-2.2s;--still:25%"></b><b style="left:84%;width:5px;height:5px;animation-duration:8.4s;animation-delay:-0.9s;--still:76%"></b><b style="left:17%;width:7px;height:7px;animation-duration:5.6s;animation-delay:-4.5s;--still:43%"></b><b style="left:44%;width:9px;height:9px;animation-duration:8.7s;animation-delay:-4.5s;--still:10%"></b><b style="left:71%;width:5px;height:5px;animation-duration:5.9s;animation-delay:-1.3s;--still:60%"></b><b style="left:4%;width:7px;height:7px;animation-duration:9.0s;animation-delay:-8.3s;--still:27%"></b><b style="left:31%;width:10px;height:10px;animation-duration:6.2s;animation-delay:-3.9s;--still:78%"></b><b style="left:58%;width:6px;height:6px;animation-duration:9.3s;animation-delay:-3.0s;--still:45%"></b><b style="left:85%;width:8px;height:8px;animation-duration:6.5s;animation-delay:-0.2s;--still:11%"></b><b style="left:18%;width:4px;height:4px;animation-duration:9.6s;animation-delay:-7.0s;--still:62%"></b><b style="left:45%;width:6px;height:6px;animation-duration:6.8s;animation-delay:-3.0s;--still:29%"></b><b style="left:72%;width:9px;height:9px;animation-duration:9.9s;animation-delay:-1.4s;--still:80%"></b><b style="left:5%;width:5px;height:5px;animation-duration:7.1s;animation-delay:-6.0s;--still:46%"></b><b style="left:32%;width:7px;height:7px;animation-duration:10.2s;animation-delay:-5.6s;--still:13%"></b><b style="left:59%;width:9px;height:9px;animation-duration:7.4s;animation-delay:-1.8s;--still:64%"></b><b style="left:86%;width:5px;height:5px;animation-duration:10.5s;animation-delay:-10.0s;--still:30%"></b></div><div class="prjx-load"><div class="prjx-bar" role="progressbar" aria-label="Loading the game" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><p class="prjx-words" aria-live="polite"><span class="prjx-status">Loading</span><span class="prjx-pct" aria-hidden="true">0%</span></p><button class="prjx-act" type="button" hidden></button></div></section></div>
     <div id="app"></div>
-  </body>
+  <script type="application/json" id="prjx-boot">{"scripts":[{"attrs":{"type":"module","crossorigin":"","src":"./assets/index-4DO4OV5n.js"}}],"styles":[{"attrs":{"rel":"stylesheet","crossorigin":"","href":"./assets/index-Cn06isoF.css"}}]}</script>
+<script>
+// Runs before any of a game's own code: shows the studio splash, then the loader, brings the game up to date, and only then
+// starts it. Plain JavaScript with no imports: tools/src/splash/inject.ts puts it into every game's page as it is.
+(() => {
+  'use strict';
+  const STUDIO_MS = 2000;
+  const LOADER_MS = 1200;
+  const ASK_MS = 6000; // for the list of files
+  const STALL_MS = 8000; // with nothing moving, before the player is offered a way out
+  const CONTROL_MS = 5000; // for the service worker to be registered and take the page
+  const STYLE_MS = 8000; // for the stylesheets
+  const DRAWN_MS = 20000; // for the game to draw something
+
+  const doc = document;
+  const held = JSON.parse(doc.getElementById('prjx-boot').textContent);
+  const splash = doc.getElementById('prjx-splash');
+  const skipped = window.prjxSplash === 'off';
+  const folder = new URL('./', location.href);
+  // Every site on this address shares one cache storage: everything here is named after this game's folder.
+  const PREFIX = `prjx:${folder.pathname}:`;
+  const POINTER = `${PREFIX}current`;
+  const POINTER_KEY = new URL('__prjx_current', folder).href;
+  // Only the public games site asks for a copy to be kept (tools/src/site.ts).
+  const keeps = !skipped && doc.querySelector('meta[name="prjx-copy"]') !== null;
+
+  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+  const session = {
+    get(key) {
+      try {
+        return sessionStorage.getItem(`${PREFIX}${key}`);
+      } catch {
+        return null;
+      }
+    },
+    set(key, value) {
+      try {
+        if (value === null) sessionStorage.removeItem(`${PREFIX}${key}`);
+        else sessionStorage.setItem(`${PREFIX}${key}`, value);
+        return true;
+      } catch {
+        return false;
+      }
+    },
+  };
+
+  // ---- The game itself -----------------------------------------------------------------------
+
+  const make = (tag, attrs) => {
+    const element = doc.createElement(tag);
+    for (const [name, value] of Object.entries(attrs)) element.setAttribute(name, value);
+    return element;
+  };
+
+  /** Adds what the page held back: the styles first, then each script after the one before it has run. */
+  async function start() {
+    const styles = [];
+    for (const item of held.styles) {
+      const link = make('link', item.attrs);
+      // Only a stylesheet is waited for, and not for ever: a browser that does not know modulepreload never says it loaded.
+      if (item.attrs.rel === 'stylesheet') styles.push(new Promise((done) => (link.onload = link.onerror = done)));
+      doc.head.append(link);
+    }
+    await Promise.race([Promise.all(styles), wait(STYLE_MS)]);
+    for (const item of held.scripts) {
+      await new Promise((done, fail) => {
+        const script = make('script', item.attrs);
+        if (item.text) {
+          script.textContent = item.text;
+          doc.body.append(script);
+          done();
+          return;
+        }
+        script.onload = done;
+        script.onerror = () => fail(new Error(`${item.attrs.src} did not load`));
+        doc.body.append(script);
+      });
+    }
+  }
+
+  if (skipped) {
+    splash.remove();
+    void start();
+    return;
+  }
+
+  // ---- The two screens -----------------------------------------------------------------------
+
+  const bar = splash.querySelector('.prjx-bar');
+  const fill = bar.firstElementChild;
+  const words = splash.querySelector('.prjx-status');
+  const percent = splash.querySelector('.prjx-pct');
+  const button = splash.querySelector('.prjx-act');
+
+  function show(part, text) {
+    const whole = Math.max(0, Math.min(100, Math.round(part * 100)));
+    fill.style.width = `${whole}%`;
+    bar.setAttribute('aria-valuenow', String(whole));
+    percent.textContent = `${whole}%`;
+    if (text !== undefined && words.textContent !== text) words.textContent = text;
+  }
+
+  function offer(label, act) {
+    button.textContent = label;
+    button.hidden = false;
+    button.onclick = act;
+    button.focus();
+  }
+
+  let toLoader;
+  const loaderShown = new Promise((done) => {
+    toLoader = () => {
+      if (splash.dataset.screen === 'loader') return;
+      splash.dataset.screen = 'loader';
+      done(performance.now());
+    };
+  });
+  // After the reload that applies an update, the studio splash does not play again.
+  const updated = session.get('updated') !== null;
+  session.set('updated', null);
+  if (updated) toLoader();
+  else {
+    splash.dataset.screen = 'studio';
+    setTimeout(toLoader, STUDIO_MS);
+  }
+
+  // A key or a tap is for the splash alone: the game under it must not act on it.
+  const KEYS = ['keydown', 'keyup', 'keypress'];
+  function onKey(event) {
+    // Leave the browser's own keys (reload, developer tools, zoom) alone.
+    if (event.ctrlKey || event.metaKey || event.altKey || /^F\d+$/.test(event.key)) return;
+    event.stopImmediatePropagation();
+    if (!splash.contains(event.target)) event.preventDefault();
+    if (event.type === 'keydown') toLoader();
+  }
+  for (const type of KEYS) addEventListener(type, onKey, true);
+  splash.addEventListener('pointerdown', toLoader);
+
+  async function lift() {
+    splash.classList.add('prjx-gone');
+    await wait(260);
+    splash.remove();
+    for (const type of KEYS) removeEventListener(type, onKey, true);
+  }
+
+  // ---- Fetching ------------------------------------------------------------------------------
+
+  const addressOf = (path) => new URL(path.split('/').map(encodeURIComponent).join('/'), folder).href;
+
+  /** The list of this version's files, asked for over the network. Null if there is none to be had. */
+  async function latestList() {
+    const abort = new AbortController();
+    const timer = setTimeout(() => abort.abort(), ASK_MS);
+    try {
+      const response = await fetch('./version.json', { cache: 'no-store', signal: abort.signal });
+      if (!response.ok) return null;
+      const list = await response.json();
+      return Array.isArray(list.files) && typeof list.version === 'string' ? list : null;
+    } catch {
+      return null;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  const hex = (buffer) => [...new Uint8Array(buffer)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+
+  /**
+   * Fetches the files, showing how many of their bytes are in. With a cache to keep them in, each must match its fingerprint.
+   * Without one, they only go into the browser's own cache, where the game then finds them. `alive` hears of each piece.
+   */
+  async function fetchFiles(files, into, label, signal, alive) {
+    const total = files.reduce((sum, file) => sum + file.size, 0) || 1;
+    const size = total >= 1e5 ? `${(total / 1e6).toFixed(1)} MB` : `${Math.ceil(total / 1e3)} kB`;
+    let got = 0;
+    // A download that has failed must not move the bar or put off the offer of a way out.
+    let over = false;
+    const moved = (bytes) => {
+      if (over) return;
+      got += bytes;
+      show(got / total, `${label}, ${size}`);
+      alive();
+    };
+    moved(0);
+    const queue = [...files];
+    const one = async () => {
+      for (let file = queue.shift(); file; file = queue.shift()) {
+        const address = addressOf(file.path);
+        // The fingerprint in the address gets past a copy of an older file that the host may still hand out.
+        const response = await fetch(into ? `${address}?v=${file.sha256.slice(0, 16)}` : address, into ? { cache: 'no-cache', signal } : { signal });
+        if (!response.ok) throw new Error(`${file.path}: ${response.status}`);
+        const parts = [];
+        const reader = response.body.getReader();
+        for (let chunk = await reader.read(); !chunk.done; chunk = await reader.read()) {
+          parts.push(chunk.value);
+          moved(chunk.value.byteLength);
+        }
+        if (!into) continue;
+        const body = await new Blob(parts).arrayBuffer();
+        if (hex(await crypto.subtle.digest('SHA-256', body)) !== file.sha256) throw new Error(`${file.path}: not the file in the list`);
+        await into.put(address, new Response(body, { headers: { 'Content-Type': response.headers.get('Content-Type') || 'application/octet-stream' } }));
+      }
+    };
+    try {
+      await Promise.all(Array.from({ length: 4 }, one));
+    } finally {
+      over = true;
+    }
+  }
+
+  // ---- The kept copy -------------------------------------------------------------------------
+
+  async function keptList() {
+    try {
+      const hit = await caches.match(POINTER_KEY, { cacheName: POINTER });
+      return hit ? await hit.json() : null;
+    } catch {
+      return null;
+    }
+  }
+
+  async function drop() {
+    try {
+      const registration = await navigator.serviceWorker?.getRegistration('./');
+      if (registration?.scope === folder.href) await registration.unregister();
+      for (const name of await caches.keys()) if (name.startsWith(PREFIX)) await caches.delete(name);
+    } catch {
+      // Nothing that could be removed.
+    }
+  }
+
+  /** True when the worker is registered; it then answers this page's requests from the copy. */
+  async function register() {
+    let registered = false;
+    const ask = () => navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' });
+    // Already serving this page: nothing to wait for, however slow the machine. Asking again checks for a new worker.
+    if (navigator.serviceWorker.controller?.scriptURL === new URL('sw.js', folder).href) {
+      ask().catch(() => {});
+      return true;
+    }
+    const control = async () => {
+      await ask();
+      registered = true;
+      await navigator.serviceWorker.ready;
+      if (!navigator.serviceWorker.controller) {
+        await new Promise((done) => navigator.serviceWorker.addEventListener('controllerchange', done, { once: true }));
+      }
+    };
+    try {
+      await Promise.race([control(), wait(CONTROL_MS)]);
+    } catch {
+      return false;
+    }
+    return registered;
+  }
+
+  /** Loads the page again, once for each reason, so that nothing can loop. */
+  function again(reason) {
+    if (session.get('reloaded') === reason || !session.set('reloaded', reason)) return false;
+    session.set('updated', '1');
+    location.reload();
+    return true;
+  }
+
+  /** One try at bringing the game up to date. Resolves to true when the page is being loaded again. */
+  async function attempt(signal, alive, found) {
+    show(0, 'Checking for a new version');
+    const list = await latestList();
+    alive();
+    const canKeep = keeps && 'serviceWorker' in navigator && 'caches' in window && !!window.crypto?.subtle;
+    const old = canKeep ? await keptList() : null;
+    found(old);
+    if (keeps && list?.off) {
+      await drop();
+      return old !== null && again('off');
+    }
+    if (!list) return false; // offline, or a page with no list (game:dev)
+
+    if (!canKeep || !(await register())) {
+      await fetchFiles(list.files, null, 'Loading', signal, alive);
+      return false;
+    }
+
+    const name = `${PREFIX}${list.version}`;
+    const cache = await caches.open(name);
+    const before = old ? new Map(old.files.map((file) => [file.path, file.sha256])) : new Map();
+    const missing = [];
+    for (const file of list.files) {
+      const address = addressOf(file.path);
+      alive();
+      // Already in: from a download that stopped part way, or because this is the version kept.
+      if (await cache.match(address)) continue;
+      const same = before.get(file.path) === file.sha256 ? await caches.match(address, { cacheName: `${PREFIX}${old.version}` }) : undefined;
+      if (same) await cache.put(address, same);
+      else missing.push(file);
+    }
+    if (missing.length > 0) await fetchFiles(missing, cache, old ? 'Getting the new version' : 'Getting the game', signal, alive);
+    // The player may have gone ahead with what they have: then nothing changes under the game.
+    if (signal.aborted) return false;
+
+    // Every file is in: only now does the game move to this version.
+    const moved = !!old && old.version !== list.version;
+    const previous = moved ? old.version : old?.previous;
+    await (await caches.open(POINTER)).put(POINTER_KEY, new Response(JSON.stringify({ version: list.version, previous, files: list.files })));
+    // The version before stays, cut down to what this one replaced: a tab still open on it may yet ask for those.
+    if (moved) {
+      const now = new Map(list.files.map((file) => [file.path, file.sha256]));
+      const last = await caches.open(`${PREFIX}${previous}`);
+      for (const file of old.files) if (now.get(file.path) === file.sha256) await last.delete(addressOf(file.path));
+    }
+    const stay = [POINTER, name, previous && `${PREFIX}${previous}`];
+    for (const other of await caches.keys()) if (other.startsWith(PREFIX) && !stay.includes(other)) await caches.delete(other);
+    return moved && again(list.version);
+  }
+
+  /**
+   * Brings the game up to date. Resolves to true when the page is being loaded again, so that nothing more should happen.
+   * Any failure leaves things as they were: the version already kept plays, or the game loads the ordinary way. Whenever
+   * nothing moves for a while, the player is offered to go ahead.
+   */
+  async function update() {
+    const abort = new AbortController();
+    let leave;
+    const left = new Promise((done) => (leave = done));
+    let old = null;
+    let watch;
+    const alive = () => {
+      button.hidden = true;
+      clearTimeout(watch);
+      watch = setTimeout(
+        () =>
+          offer(old ? 'Play the version I have' : 'Open the game now', () => {
+            abort.abort();
+            leave(false);
+          }),
+        STALL_MS,
+      );
+    };
+    try {
+      alive();
+      return await Promise.race([attempt(abort.signal, alive, (kept) => (old = kept)), left]);
+    } catch (error) {
+      abort.abort();
+      console.warn('The update did not go through:', error);
+      // No room for another version: give the room back, and play from the network rather than stay on the old one.
+      if (error?.name === 'QuotaExceededError') {
+        await drop();
+        return old !== null && again('full');
+      }
+      return false;
+    } finally {
+      clearTimeout(watch);
+      button.hidden = true;
+    }
+  }
+
+  // ---- Start ---------------------------------------------------------------------------------
+
+  /** Whether the game has put something on screen (or Godot has taken its own status screen down). */
+  function drawn() {
+    return new Promise((done) => {
+      const since = performance.now();
+      const look = () => {
+        const app = doc.getElementById('app');
+        const notice = doc.getElementById('status-notice');
+        const there = app ? app.childNodes.length > 0 : !doc.getElementById('status') || notice?.style.display === 'block';
+        if (there || performance.now() - since > DRAWN_MS) done();
+        else setTimeout(look, 50);
+      };
+      look();
+    });
+  }
+
+  async function run() {
+    if (await update()) return;
+    show(1, 'Ready');
+    const retry = () =>
+      offer('Try again', () => {
+        session.set('reloaded', null);
+        location.reload();
+      });
+    // A script that never arrives must not leave the player looking at a full bar.
+    const slow = setTimeout(retry, STALL_MS * 2);
+    try {
+      await start();
+      clearTimeout(slow);
+      button.hidden = true;
+    } catch (error) {
+      clearTimeout(slow);
+      console.error(error);
+      // The page and the copy may not belong together: load it once more.
+      if (keeps && again('broken')) return;
+      toLoader();
+      show(0, 'Could not load the game');
+      retry();
+      return;
+    }
+    await drawn();
+    const since = await loaderShown;
+    await wait(Math.max(0, since + LOADER_MS - performance.now()));
+    await lift();
+  }
+
+  void run();
+})();
+</script>
+</body>
 </html>
