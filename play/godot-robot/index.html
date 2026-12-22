@@ -637,6 +637,9 @@ body {
     }
   }
 
+  /** A story's pages (shared/packs/guidelines.ts, STORY_PREFIX) are not fetched up front: the worker keeps each one when it is first read (sw.js). */
+  const LAZY = /^assets\/reward-page-/;
+
   const hex = (buffer) => [...new Uint8Array(buffer)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
 
   /**
@@ -751,7 +754,7 @@ body {
     if (!list) return false; // offline, or a page with no list (game:dev)
 
     if (!canKeep || !(await register())) {
-      await fetchFiles(list.files, null, 'Loading', signal, alive);
+      await fetchFiles(list.files.filter((file) => !LAZY.test(file.path)), null, 'Loading', signal, alive);
       return false;
     }
 
@@ -766,7 +769,7 @@ body {
       if (await cache.match(address)) continue;
       const same = before.get(file.path) === file.sha256 ? await caches.match(address, { cacheName: `${PREFIX}${old.version}` }) : undefined;
       if (same) await cache.put(address, same);
-      else missing.push(file);
+      else if (!LAZY.test(file.path)) missing.push(file);
     }
     if (missing.length > 0) await fetchFiles(missing, cache, old ? 'Getting the new version' : 'Getting the game', signal, alive);
     // The player may have gone ahead with what they have: then nothing changes under the game.

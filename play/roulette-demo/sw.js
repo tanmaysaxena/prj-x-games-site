@@ -4,6 +4,8 @@ const scope = new URL(self.registration.scope);
 const PREFIX = `prjx:${scope.pathname}:`;
 /** Always asked of the network. */
 const NEVER = new Set(['version.json', 'sw.js']);
+/** A story's pages: the loader leaves them, so each is kept here the first time it is asked for, and then reads offline. */
+const LAZY = /^assets\/reward-page-/;
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
@@ -27,6 +29,14 @@ async function serve(request, path) {
       let hit = await caches.match(key, { cacheName: `${PREFIX}${version}` });
       // A part that only the version before had, asked for by a tab still open on it.
       if (!hit && previous) hit = await caches.match(key, { cacheName: `${PREFIX}${previous}` });
+      if (!hit && LAZY.test(path)) {
+        // The whole file, whatever part was asked for, so that any part can be answered from the copy.
+        const whole = await fetch(key);
+        if (whole.ok) {
+          await (await caches.open(`${PREFIX}${version}`)).put(key, whole.clone()).catch(() => {});
+          hit = whole;
+        }
+      }
       if (hit) return request.headers.has('range') ? await slice(hit, request.headers.get('range')) : hit;
     }
   } catch {
