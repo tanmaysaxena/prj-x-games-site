@@ -2,7 +2,7 @@
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>Godot Robot</title>
 		<style>
 html, body, #canvas {
@@ -93,7 +93,8 @@ body {
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 
-	<style id="prjx-splash-style">
+	<style>:where(html, html *) { touch-action: manipulation; } input, textarea, select, [contenteditable] { font-size: 16px !important; }</style>
+<style id="prjx-splash-style">
 @font-face{font-family:'PrjxSplash';src:url('./Jura.ttf') format('truetype');font-weight:300 700;font-display:swap}
 /*
  * The studio splash and the game loader. tools/src/splash/inject.ts puts this into every game's page, so it is on screen

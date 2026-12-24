@@ -275,6 +275,11 @@ html[data-theme="camo"] .card.live { --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50
   @keyframes cover-shimmer { to { background-position: -200% 0; } }
   @keyframes light-sweep { 0% { translate: -120% 0; } 14% { translate: 120% 0; } 100% { translate: 120% 0; } }
 }
+
+/* No zoom from fast or double taps, as in the games (CLAUDE.md rule 15). */
+:where(html, html *) {
+  touch-action: manipulation;
+}
 </style>
 </head>
 <body>
