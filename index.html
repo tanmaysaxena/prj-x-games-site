@@ -15,6 +15,7 @@
   --color-surface-secondary-inv: #101010;
   --color-surface-pill-light: #fefefe;
   --color-surface-glass: #000000b8;
+  --color-band-casino: #f5ec3d;
   --color-content-primary: #fefefe;
   --color-content-secondary: #ffffffad;
   --color-content-tertiary: #ffffff75;
@@ -173,59 +174,81 @@ h1, h2, h3 { font-family: var(--font-display); }
 .top .brand { gap: 0.3em; font: 700 1.3rem var(--font-display); color: var(--color-content-primary); }
 .brand span { color: var(--color-action-primary); }
 
-.hero { max-width: 760px; margin: 0 auto; padding-top: 48px; text-align: center; }
+/* The hero is a hatched panel. The fan of covers lies behind its words, dimmed so that they stay readable. */
+.hero { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 420px; margin-top: 24px; padding: 48px 16px; text-align: center; border: 1px solid var(--color-stroke-subtle); border-radius: var(--radius-lg); background: repeating-linear-gradient(135deg, transparent 0 14px, var(--color-stroke-subtle) 14px 15px); }
 .hero h1 { margin: 0 0 12px; font-size: clamp(2.5rem, 8vw, 4.5rem); line-height: 1.05; letter-spacing: var(--text-display-hero--letter-spacing); }
 .hero p { margin: 0; color: var(--color-content-secondary); font-size: 1.15rem; }
+.hero .jump { display: flex; justify-content: center; gap: 2px; margin-top: 28px; font: 700 1rem var(--font-display); }
+.jump a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 24px; text-decoration: none; color: var(--color-action-primary-ink); background: var(--color-action-primary); }
+.jump a:first-child { border-radius: var(--radius-pill) 0 0 var(--radius-pill); }
+.jump a:last-child { border-radius: 0 var(--radius-pill) var(--radius-pill) 0; }
+.jump a:only-child { border-radius: var(--radius-pill); }
+.jump a + a { color: var(--color-action-primary); background: var(--color-surface-base); box-shadow: inset 0 0 0 2px var(--color-action-primary); }
 
-/* Three covers in a fan, with the brand's light behind them. Motion lays it down and stands it up. */
-.stage { position: relative; isolation: isolate; perspective: 1200px; max-width: 820px; margin: 48px auto 0; }
-.stage::before { content: ''; position: absolute; inset: 10% 6%; background: var(--color-action-primary); opacity: 0.16; filter: blur(70px); }
-.tilt { position: relative; display: flex; align-items: center; justify-content: center; }
-.tilt img { width: 40%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--color-stroke-hard); border-radius: var(--radius-card); }
+.stage { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; perspective: 1200px; pointer-events: none; }
+/* The words and the button are drawn over the fan. */
+.hero > :not(.stage) { position: relative; z-index: var(--z-index-raised); }
+.tilt { display: flex; align-items: center; justify-content: center; }
+/* The dimming is on the pictures, not on .tilt, whose opacity the script moves. */
+.tilt img { width: 40%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; opacity: 0.22; border-radius: var(--radius-card); }
 .tilt img:first-child { width: 34%; margin-right: -4%; rotate: -6deg; }
-.tilt img:nth-child(2) { position: relative; z-index: var(--z-index-raised); border-color: var(--color-action-primary); }
+.tilt img:nth-child(2) { position: relative; z-index: var(--z-index-raised); }
 .tilt img:last-child { width: 34%; margin-left: -4%; rotate: 6deg; }
 
-section { margin-top: 88px; scroll-margin-top: 16px; }
-section h2 { margin: 0 0 24px; text-align: center; font-size: clamp(1.75rem, 4vw, 2.75rem); line-height: 1.15; }
-.note { margin: -12px auto 24px; max-width: 34em; text-align: center; color: var(--color-content-secondary); }
-.casino h2 { color: var(--color-action-primary); letter-spacing: 0.06em; }
-.casino h2::before { content: '\2660 \2665 \2666 \2663'; display: block; margin-bottom: 4px; font-size: 1rem; letter-spacing: 0.5em; color: var(--color-content-tertiary); }
+section { margin-top: 72px; scroll-margin-top: 16px; }
+/* A section's heading is a label over its cards. */
+section h2 { margin: 0 0 24px; text-align: center; font-size: clamp(1.15rem, 2.5vw, 1.5rem); line-height: 1.2; letter-spacing: 0.14em; text-transform: uppercase; }
+.note { margin: -12px auto 24px; max-width: 34em; text-align: center; }
 
-.games { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+/* The casino band runs from edge to edge: its colour is carried sideways by a shadow, which never makes the page wider. */
+.casino { padding-block: 40px 48px; background: var(--color-band-casino); box-shadow: 0 0 0 100vmax var(--color-band-casino); clip-path: inset(0 -100vmax); color: var(--color-content-primary-inv); }
+.casino h2::before { content: '\2660 \2665 \2663 \2666'; display: block; margin-bottom: 4px; font-size: 2.5rem; line-height: 1.1; letter-spacing: 0.15em; }
+
+.games { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .games > li { display: flex; min-width: 0; }
 
+/* The three newest games, on a phone only. */
+.fresh { display: none; }
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tiles li { min-width: 0; }
+.tile { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; overflow: hidden; padding: 0; text-align: center; text-decoration: none; font: 700 0.85rem var(--font-display); color: var(--color-content-primary); background: var(--color-surface-secondary); border: 1px solid var(--color-stroke-hard); border-radius: var(--radius-lg); }
+.tile img { width: 100%; height: 100%; object-fit: cover; }
+
 /* Camo's card: the raised surface with paper grain, a light under the pointer, a slight lean and one sweep. */
-.card { position: relative; isolation: isolate; display: flex; flex-direction: column; width: 100%; overflow: hidden; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.5'/%3E%3C/svg%3E") repeat, var(--color-surface-primary); background-blend-mode: overlay; border: 1px solid var(--color-stroke-subtle); border-radius: var(--radius-lg); }
-.casino .card { border-color: color-mix(in srgb, var(--color-action-primary) 35%, transparent); }
+.card { position: relative; isolation: isolate; display: flex; flex-direction: column; width: 100%; overflow: hidden; color: var(--color-content-primary); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.5'/%3E%3C/svg%3E") repeat, var(--color-surface-primary); background-blend-mode: overlay; border: 1px solid var(--color-stroke-subtle); border-radius: var(--radius-lg); }
+.casino .card { border-color: var(--color-content-primary-inv); }
 .card:focus-within { outline: var(--ring-width) solid var(--color-focus-ring); outline-offset: var(--ring-offset); }
+/* The usual ring would not show on the casino band. */
+.casino .card:focus-within { outline-color: var(--color-content-primary-inv); }
 .card::before { content: ''; position: absolute; inset: 0; z-index: var(--z-index-raised); pointer-events: none; opacity: var(--fx-glow); background: radial-gradient(circle at var(--fx-x) var(--fx-y), color-mix(in srgb, var(--color-action-primary) var(--card-fx-sheen-strength), transparent), transparent var(--card-fx-sheen-reach)); }
 .sweep { position: absolute; inset: 0; z-index: var(--z-index-raised); pointer-events: none; translate: -120% 0; background: linear-gradient(105deg, transparent 35%, var(--elevation-glass-raised) 50%, transparent 65%); }
 
-.cover { aspect-ratio: 16 / 9; background: var(--color-surface-secondary); }
+.cover { position: relative; aspect-ratio: 16 / 9; background: var(--color-surface-secondary); }
 .cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .cover.plain { background: linear-gradient(135deg, var(--color-action-primary-deep), var(--color-surface-secondary)); }
-.soon .cover { filter: grayscale(1) brightness(0.7); }
+.soon .cover img, .soon .cover.plain { filter: grayscale(1) brightness(0.7); }
+/* The tags sit on the bottom of the picture, each on a solid chip. */
+.tags { position: absolute; inset: auto 8px 8px; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.tags li { position: relative; z-index: var(--z-index-raised); padding: 2px 10px; font-size: 0.75rem; line-height: 1.5; border-radius: var(--radius-pill); border: 1px solid var(--color-stroke-hard); background: var(--color-surface-base); }
 
-.body { display: flex; flex-direction: column; gap: 10px; flex: 1; padding: 18px 20px 20px; }
-.body h3 { margin: 0; font-size: 1.3rem; line-height: 1.2; }
-.body p { margin: 0; flex: 1; color: var(--color-content-secondary); }
-.tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.tags li { padding: 2px 10px; font-size: 0.8rem; border-radius: var(--radius-pill); border: 1px solid var(--elevation-glass-raised); background: var(--elevation-chip-neutral); }
+/* The title strip under the picture. */
+.body { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; flex: 1; min-height: 56px; padding: 10px 12px; text-align: center; border-top: 1px solid var(--color-stroke-subtle); }
+.body h3 { margin: 0; font-size: 1.15rem; line-height: 1.2; overflow-wrap: anywhere; }
 
-.play { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; padding: 8px 26px; font: 700 1rem var(--font-display); color: var(--color-action-primary-ink); background: var(--color-action-primary); border: 0; border-radius: var(--radius-pill); text-decoration: none; }
-/* The whole card is the link, and the button is only what you see. */
-a.play::after { content: ''; position: absolute; inset: 0; z-index: var(--z-index-raised); }
-button.play:disabled { background: transparent; color: var(--color-content-secondary); border: 1px dashed var(--color-stroke-dashed); cursor: not-allowed; }
+/* The whole card is the link. Its words are for screen readers, and the card shows the focus ring. */
+a.play { position: absolute; inset: 0; z-index: var(--z-index-raised); }
+button.play:disabled { min-height: 44px; padding: 6px 12px; font: 700 0.85rem var(--font-display); background: transparent; color: var(--color-content-secondary); border: 1px dashed var(--color-stroke-dashed); border-radius: var(--radius-pill); cursor: not-allowed; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-footer { margin-top: 88px; padding-top: 24px; padding-bottom: 56px; border-top: 1px solid var(--color-stroke-subtle); color: var(--color-content-secondary); font-size: 0.9rem; }
+footer { margin-top: 72px; padding-top: 24px; padding-bottom: 56px; text-align: center; border-top: 1px solid var(--color-stroke-subtle); color: var(--color-content-secondary); font-size: 0.9rem; }
+/* The band reaches the footer's line when nothing comes after it. */
+main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
   .card.live { transform: perspective(var(--card-fx-perspective)) rotateX(var(--fx-rx)) rotateY(var(--fx-ry)); transition: border-color var(--motion-duration-state) var(--motion-easing-state); }
   .card.live:hover { border-color: var(--color-action-primary); }
-  .play { transition: filter var(--motion-duration-state) var(--motion-easing-state); }
-  a.play:hover { filter: brightness(1.1); }
+  .jump a { transition: filter var(--motion-duration-state) var(--motion-easing-state); }
+  .jump a:hover { filter: brightness(1.1); }
   /* Where nothing can hover, the light crosses each card now and then by itself. */
   @media (hover: none) {
     .card.live .sweep { animation: light-sweep var(--motion-duration-light-sweep-period) linear infinite; }
@@ -233,15 +256,20 @@ footer { margin-top: 88px; padding-top: 24px; padding-bottom: 56px; border-top: 
   @keyframes light-sweep { 0% { translate: -120% 0; } 14% { translate: 120% 0; } 100% { translate: 120% 0; } }
 }
 
-/* Phones: each section is one row, swiped from side to side, with the next card showing. Desktops keep the grid. */
+/* Phones: two cards to a row, then the newest games as tiles. Desktops keep three. */
 @media (max-width: 800px), (pointer: coarse) and (max-height: 500px) {
   .top, main, footer { padding-inline: 16px; }
-  main { overflow-x: clip; }
-  .hero { padding-top: 28px; }
-  .stage { margin-top: 28px; }
-  section, footer { margin-top: 56px; }
-  .games { display: flex; gap: 14px; margin-inline: -16px; padding: 4px 16px 16px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; overscroll-behavior-x: contain; }
-  .games > li { flex: 0 0 min(78vw, 300px); scroll-snap-align: start; }
+  .hero { min-height: 320px; margin-top: 12px; padding: 32px 12px; }
+  .jump a { padding-inline: 18px; }
+  section, footer { margin-top: 48px; }
+  .casino { padding-block: 28px 32px; }
+  .games { gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cover { aspect-ratio: 4 / 3; }
+  .tags { inset: auto 6px 6px; gap: 4px; }
+  .tags li { padding-inline: 6px; }
+  .body { padding: 8px; }
+  .body h3 { font-size: 1rem; }
+  .fresh { display: block; }
 }
 
 /* No zoom from fast or double taps, as in the games (CLAUDE.md rule 15). */
@@ -258,127 +286,148 @@ footer { margin-top: 88px; padding-top: 24px; padding-bottom: 56px; border-top: 
 <div class="hero">
 <h1 class="split">Pick a game.<br>Play it now.</h1>
 <p>No install and no account: each one opens right here.</p>
-</div>
+<p class="jump"><a href="#games">Play now</a><a href="#casino">CASINO XP</a></p>
 <div class="stage" aria-hidden="true"><div class="tilt"><img src="covers/blackjack-demo.webp" alt="" width="960" height="540"><img src="covers/bridges-demo.webp" alt="" width="960" height="540"><img src="covers/chess-demo.webp" alt="" width="960" height="540"></div></div>
+</div>
 <section aria-labelledby="games">
 <h2 class="split" id="games">Games</h2>
 <ul class="games">
 <li>
 <div class="card live">
-<div class="cover"><img src="covers/chess-demo.webp" alt="" width="960" height="540" loading="lazy"></div>
+<div class="cover">
+<ul class="tags"><li>Browser</li><li>All ages</li></ul>
+<img src="covers/chess-demo.webp" alt="" width="960" height="540" loading="lazy">
+</div>
 <div class="body">
 <h3>Chess Basic</h3>
-<ul class="tags"><li>Browser</li><li>All ages</li></ul>
-<p>Chess against the computer, from beginner to club level.</p>
-<a class="play" href="play/chess-demo/">Play<span class="sr"> Chess Basic</span></a>
+<p class="sr">Chess against the computer, from beginner to club level.</p>
+<a class="play" href="play/chess-demo/"><span class="sr">Play Chess Basic</span></a>
 </div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
 </li>
 <li>
 <div class="card live">
-<div class="cover"><img src="covers/first-novel.webp" alt="" width="960" height="540" loading="lazy"></div>
+<div class="cover">
+<ul class="tags"><li>Story</li><li>All ages</li></ul>
+<img src="covers/first-novel.webp" alt="" width="960" height="540" loading="lazy">
+</div>
 <div class="body">
 <h3>First Novel</h3>
-<ul class="tags"><li>Story</li><li>All ages</li></ul>
-<p>A visual novel that reads like a comic, with a small 3D area to walk around.</p>
-<a class="play" href="play/first-novel/">Play<span class="sr"> First Novel</span></a>
+<p class="sr">A visual novel that reads like a comic, with a small 3D area to walk around.</p>
+<a class="play" href="play/first-novel/"><span class="sr">Play First Novel</span></a>
 </div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
 </li>
 <li>
 <div class="card live">
-<div class="cover"><img src="covers/godot-robot.webp" alt="" width="960" height="540" loading="lazy"></div>
+<div class="cover">
+<ul class="tags"><li>Browser · 3D</li><li>All ages</li></ul>
+<img src="covers/godot-robot.webp" alt="" width="960" height="540" loading="lazy">
+</div>
 <div class="body">
 <h3>Godot Robot</h3>
-<ul class="tags"><li>Browser · 3D</li><li>All ages</li></ul>
-<p>A robot in a 216 m world of nine regions, from a scrapyard with a dead beacon to towers, shops and canyons. Find three spare parts while power, coolant and oil run down. A rough prototype.</p>
-<a class="play" href="play/godot-robot/">Play<span class="sr"> Godot Robot</span></a>
+<p class="sr">A robot in a 216 m world of nine regions, from a scrapyard with a dead beacon to towers, shops and canyons. Find three spare parts while power, coolant and oil run down. A rough prototype.</p>
+<a class="play" href="play/godot-robot/"><span class="sr">Play Godot Robot</span></a>
 </div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
 </li>
 <li>
 <div class="card live">
-<div class="cover"><img src="covers/home-decor-demo.webp" alt="" width="960" height="540" loading="lazy"></div>
+<div class="cover">
+<ul class="tags"><li>Browser · 3D</li><li>All ages</li></ul>
+<img src="covers/home-decor-demo.webp" alt="" width="960" height="540" loading="lazy">
+</div>
 <div class="body">
 <h3>Home Decor Basic</h3>
-<ul class="tags"><li>Browser · 3D</li><li>All ages</li></ul>
-<p>Furnish a flat in Bengaluru and live in it, then rent or buy more homes and let them to guests or tenants.</p>
-<a class="play" href="play/home-decor-demo/">Play<span class="sr"> Home Decor Basic</span></a>
+<p class="sr">Furnish a flat in Bengaluru and live in it, then rent or buy more homes and let them to guests or tenants.</p>
+<a class="play" href="play/home-decor-demo/"><span class="sr">Play Home Decor Basic</span></a>
 </div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
 </li>
 <li>
 <div class="card live">
-<div class="cover"><img src="covers/ludo-demo.webp" alt="" width="960" height="540" loading="lazy"></div>
+<div class="cover">
+<ul class="tags"><li>Browser · 3D</li><li>All ages</li></ul>
+<img src="covers/ludo-demo.webp" alt="" width="960" height="540" loading="lazy">
+</div>
 <div class="body">
 <h3>Ludo Basic</h3>
-<ul class="tags"><li>Browser · 3D</li><li>All ages</li></ul>
-<p>Ludo on a 3D wooden board for two to four players, people or the computer. Roll a 6, race your four pawns home. No real money, no accounts, no ads.</p>
-<a class="play" href="play/ludo-demo/">Play<span class="sr"> Ludo Basic</span></a>
+<p class="sr">Ludo on a 3D wooden board for two to four players, people or the computer. Roll a 6, race your four pawns home. No real money, no accounts, no ads.</p>
+<a class="play" href="play/ludo-demo/"><span class="sr">Play Ludo Basic</span></a>
 </div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
 </li>
 <li>
 <div class="card live">
-<div class="cover"><img src="covers/racing-demo.webp" alt="" width="960" height="540" loading="lazy"></div>
+<div class="cover">
+<ul class="tags"><li>Browser · 3D</li><li>All ages</li></ul>
+<img src="covers/racing-demo.webp" alt="" width="960" height="540" loading="lazy">
+</div>
 <div class="body">
 <h3>Racing Basic</h3>
-<ul class="tags"><li>Browser · 3D</li><li>All ages</li></ul>
-<p>An endless drive through Indian cities. Dodge autos, e-rickshaws and potholes, collect coins and upgrade your car as day turns to night.</p>
-<a class="play" href="play/racing-demo/">Play<span class="sr"> Racing Basic</span></a>
+<p class="sr">An endless drive through Indian cities. Dodge autos, e-rickshaws and potholes, collect coins and upgrade your car as day turns to night.</p>
+<a class="play" href="play/racing-demo/"><span class="sr">Play Racing Basic</span></a>
 </div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
 </li>
 <li>
 <div class="card live">
-<div class="cover"><img src="covers/snakes-n-ladders-demo.webp" alt="" width="960" height="540" loading="lazy"></div>
+<div class="cover">
+<ul class="tags"><li>Browser · 3D</li><li>All ages</li></ul>
+<img src="covers/snakes-n-ladders-demo.webp" alt="" width="960" height="540" loading="lazy">
+</div>
 <div class="body">
 <h3>Snakes and Ladders Basic</h3>
-<ul class="tags"><li>Browser · 3D</li><li>All ages</li></ul>
-<p>Snakes and Ladders on a 3D board: two to four players, people or the computer, a die that tumbles, pawns that climb and slide. No real money, no accounts, no ads.</p>
-<a class="play" href="play/snakes-n-ladders-demo/">Play<span class="sr"> Snakes and Ladders Basic</span></a>
+<p class="sr">Snakes and Ladders on a 3D board: two to four players, people or the computer, a die that tumbles, pawns that climb and slide. No real money, no accounts, no ads.</p>
+<a class="play" href="play/snakes-n-ladders-demo/"><span class="sr">Play Snakes and Ladders Basic</span></a>
 </div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
 </li>
 <li>
 <div class="card live">
-<div class="cover"><img src="covers/starship-demo.webp" alt="" width="960" height="540" loading="lazy"></div>
+<div class="cover">
+<ul class="tags"><li>Browser · 3D</li><li>All ages</li></ul>
+<img src="covers/starship-demo.webp" alt="" width="960" height="540" loading="lazy">
+</div>
 <div class="body">
 <h3>Starship Basic</h3>
-<ul class="tags"><li>Browser · 3D</li><li>All ages</li></ul>
-<p>A 3D space dogfight: fly a fighter, shoot down waves of enemy ships.</p>
-<a class="play" href="play/starship-demo/">Play<span class="sr"> Starship Basic</span></a>
+<p class="sr">A 3D space dogfight: fly a fighter, shoot down waves of enemy ships.</p>
+<a class="play" href="play/starship-demo/"><span class="sr">Play Starship Basic</span></a>
 </div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
 </li>
 <li>
 <div class="card live">
-<div class="cover"><img src="covers/trump-cards-demo.webp" alt="" width="960" height="540" loading="lazy"></div>
+<div class="cover">
+<ul class="tags"><li>Browser · 3D</li><li>All ages</li></ul>
+<img src="covers/trump-cards-demo.webp" alt="" width="960" height="540" loading="lazy">
+</div>
 <div class="body">
 <h3>Trump Cards Basic</h3>
-<ul class="tags"><li>Browser · 3D</li><li>All ages</li></ul>
-<p>Wrestling trump cards: pick the number your top card can win with (a deck has 4 to 8; for some, lowest wins). Watch for jokers. Play the computer, or friends in a room you share by link.</p>
-<a class="play" href="play/trump-cards-demo/">Play<span class="sr"> Trump Cards Basic</span></a>
+<p class="sr">Wrestling trump cards: pick the number your top card can win with (a deck has 4 to 8; for some, lowest wins). Watch for jokers. Play the computer, or friends in a room you share by link.</p>
+<a class="play" href="play/trump-cards-demo/"><span class="sr">Play Trump Cards Basic</span></a>
 </div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
 </li>
 <li>
 <div class="card live">
-<div class="cover"><img src="covers/wild-cards.webp" alt="" width="960" height="540" loading="lazy"></div>
+<div class="cover">
+<ul class="tags"><li>Browser · 3D</li><li>All ages</li></ul>
+<img src="covers/wild-cards.webp" alt="" width="960" height="540" loading="lazy">
+</div>
 <div class="body">
 <h3>Wild Cards</h3>
-<ul class="tags"><li>Browser · 3D</li><li>All ages</li></ul>
-<p>A quick card game for two to four on a 3D table: match the colour or number, play Skip, Reverse and Draw Two, call Last card! No real money, no accounts, no ads.</p>
-<a class="play" href="play/wild-cards/">Play<span class="sr"> Wild Cards</span></a>
+<p class="sr">A quick card game for two to four on a 3D table: match the colour or number, play Skip, Reverse and Draw Two, call Last card! No real money, no accounts, no ads.</p>
+<a class="play" href="play/wild-cards/"><span class="sr">Play Wild Cards</span></a>
 </div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
@@ -391,88 +440,110 @@ footer { margin-top: 88px; padding-top: 24px; padding-bottom: 56px; border-top: 
 <ul class="games">
 <li>
 <div class="card live">
-<div class="cover"><img src="covers/blackjack-demo.webp" alt="" width="960" height="540" loading="lazy"></div>
+<div class="cover">
+<ul class="tags"><li>Browser · 3D</li><li>Mature</li></ul>
+<img src="covers/blackjack-demo.webp" alt="" width="960" height="540" loading="lazy">
+</div>
 <div class="body">
 <h3>Blackjack Basic</h3>
-<ul class="tags"><li>Browser · 3D</li><li>Mature</li></ul>
-<p>Blackjack on a 3D table: hit, stand, double, split, insurance. Play chips only: no real money, ever.</p>
-<a class="play" href="play/blackjack-demo/">Play<span class="sr"> Blackjack Basic</span></a>
+<p class="sr">Blackjack on a 3D table: hit, stand, double, split, insurance. Play chips only: no real money, ever.</p>
+<a class="play" href="play/blackjack-demo/"><span class="sr">Play Blackjack Basic</span></a>
 </div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
 </li>
 <li>
 <div class="card live">
-<div class="cover"><img src="covers/bridges-demo.webp" alt="" width="960" height="540" loading="lazy"></div>
+<div class="cover">
+<ul class="tags"><li>Browser · 3D</li><li>All ages</li></ul>
+<img src="covers/bridges-demo.webp" alt="" width="960" height="540" loading="lazy">
+</div>
 <div class="body">
 <h3>Bridges Basic</h3>
-<ul class="tags"><li>Browser · 3D</li><li>All ages</li></ul>
-<p>Contract bridge for four: bid in pairs, then win the tricks you promised. Play with computer partners and opponents, or friends in a room you share by link, with a hint button that says why.</p>
-<a class="play" href="play/bridges-demo/">Play<span class="sr"> Bridges Basic</span></a>
+<p class="sr">Contract bridge for four: bid in pairs, then win the tricks you promised. Play with computer partners and opponents, or friends in a room you share by link, with a hint button that says why.</p>
+<a class="play" href="play/bridges-demo/"><span class="sr">Play Bridges Basic</span></a>
 </div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
 </li>
 <li>
 <div class="card live">
-<div class="cover"><img src="covers/match-demo.webp" alt="" width="960" height="540" loading="lazy"></div>
+<div class="cover">
+<ul class="tags"><li>Browser</li><li>All ages</li></ul>
+<img src="covers/match-demo.webp" alt="" width="960" height="540" loading="lazy">
+</div>
 <div class="body">
 <h3>Match Basic</h3>
-<ul class="tags"><li>Browser</li><li>All ages</li></ul>
-<p>Drag matching playing cards together to make the next one, from the 2 up to the Ace.</p>
-<a class="play" href="play/match-demo/">Play<span class="sr"> Match Basic</span></a>
+<p class="sr">Drag matching playing cards together to make the next one, from the 2 up to the Ace.</p>
+<a class="play" href="play/match-demo/"><span class="sr">Play Match Basic</span></a>
 </div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
 </li>
 <li>
 <div class="card live">
-<div class="cover"><img src="covers/mono-card-demo.webp" alt="" width="960" height="540" loading="lazy"></div>
+<div class="cover">
+<ul class="tags"><li>Browser · 3D</li><li>All ages</li></ul>
+<img src="covers/mono-card-demo.webp" alt="" width="960" height="540" loading="lazy">
+</div>
 <div class="body">
 <h3>Mono Card Basic</h3>
-<ul class="tags"><li>Browser · 3D</li><li>All ages</li></ul>
-<p>Build three full bazaar streets first: collect shops, charge rent, barter and block. A card game for two to five, against the computer or friends in a room. No real money, no accounts, no ads.</p>
-<a class="play" href="play/mono-card-demo/">Play<span class="sr"> Mono Card Basic</span></a>
+<p class="sr">Build three full bazaar streets first: collect shops, charge rent, barter and block. A card game for two to five, against the computer or friends in a room. No real money, no accounts, no ads.</p>
+<a class="play" href="play/mono-card-demo/"><span class="sr">Play Mono Card Basic</span></a>
 </div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
 </li>
 <li>
 <div class="card live">
-<div class="cover"><img src="covers/poker-demo.webp" alt="" width="960" height="540" loading="lazy"></div>
+<div class="cover">
+<ul class="tags"><li>Browser · 3D</li><li>Mature</li></ul>
+<img src="covers/poker-demo.webp" alt="" width="960" height="540" loading="lazy">
+</div>
 <div class="body">
 <h3>Poker Basic</h3>
-<ul class="tags"><li>Browser · 3D</li><li>Mature</li></ul>
-<p>Texas Hold&#39;em: practice against the computer, or play with friends in a room you share by link. Play chips only: no real money, ever.</p>
-<a class="play" href="play/poker-demo/">Play<span class="sr"> Poker Basic</span></a>
+<p class="sr">Texas Hold&#39;em: practice against the computer, or play with friends in a room you share by link. Play chips only: no real money, ever.</p>
+<a class="play" href="play/poker-demo/"><span class="sr">Play Poker Basic</span></a>
 </div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
 </li>
 <li>
 <div class="card live">
-<div class="cover"><img src="covers/roulette-demo.webp" alt="" width="960" height="540" loading="lazy"></div>
+<div class="cover">
+<ul class="tags"><li>Browser · 3D</li><li>Mature</li></ul>
+<img src="covers/roulette-demo.webp" alt="" width="960" height="540" loading="lazy">
+</div>
 <div class="body">
 <h3>Roulette Basic</h3>
-<ul class="tags"><li>Browser · 3D</li><li>Mature</li></ul>
-<p>European roulette on a 3D wheel with a marble ball. Play chips only: no real money, ever.</p>
-<a class="play" href="play/roulette-demo/">Play<span class="sr"> Roulette Basic</span></a>
+<p class="sr">European roulette on a 3D wheel with a marble ball. Play chips only: no real money, ever.</p>
+<a class="play" href="play/roulette-demo/"><span class="sr">Play Roulette Basic</span></a>
 </div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
 </li>
 <li>
 <div class="card live">
-<div class="cover"><img src="covers/slots-demo.webp" alt="" width="960" height="540" loading="lazy"></div>
+<div class="cover">
+<ul class="tags"><li>Browser</li><li>Mature</li></ul>
+<img src="covers/slots-demo.webp" alt="" width="960" height="540" loading="lazy">
+</div>
 <div class="body">
 <h3>Slots Basic</h3>
-<ul class="tags"><li>Browser</li><li>Mature</li></ul>
-<p>A five-reel, ten-line video slot with wilds, scatters and free spins. Play chips only: no real money, ever.</p>
-<a class="play" href="play/slots-demo/">Play<span class="sr"> Slots Basic</span></a>
+<p class="sr">A five-reel, ten-line video slot with wilds, scatters and free spins. Play chips only: no real money, ever.</p>
+<a class="play" href="play/slots-demo/"><span class="sr">Play Slots Basic</span></a>
 </div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
 </li>
+</ul>
+</section>
+<section class="fresh" aria-labelledby="fresh">
+<h2 id="fresh">Recently added</h2>
+<ul class="tiles">
+<li><a class="tile" href="play/bridges-demo/"><img src="covers/bridges-demo.webp" alt="" width="960" height="540" loading="lazy"><span class="sr">Bridges Basic</span></a></li>
+<li><a class="tile" href="play/mono-card-demo/"><img src="covers/mono-card-demo.webp" alt="" width="960" height="540" loading="lazy"><span class="sr">Mono Card Basic</span></a></li>
+<li><a class="tile" href="play/trump-cards-demo/"><img src="covers/trump-cards-demo.webp" alt="" width="960" height="540" loading="lazy"><span class="sr">Trump Cards Basic</span></a></li>
 </ul>
 </section>
 </main>
@@ -501,7 +572,7 @@ footer { margin-top: 88px; padding-top: 24px; padding-bottom: 56px; border-top: 
     if (document.querySelector('.tilt')) {
       gsap.fromTo('.tilt', { rotateX: 30, scale: 0.92, opacity: 0.85 }, {
         rotateX: 0, scale: 1, opacity: 1, ease: 'none',
-        scrollTrigger: { trigger: '.stage', start: 0, end: 'center center', scrub: 0.3, invalidateOnRefresh: true },
+        scrollTrigger: { trigger: '.hero', start: 0, end: '+=300', scrub: 0.3, invalidateOnRefresh: true },
       });
     }
 
