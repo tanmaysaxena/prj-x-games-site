@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 160" width="420" height="160">
+<g transform="translate(210 34) scale(0.6)"><circle r="44" fill="#ffd166"/><path d="M0 0L0-44A44 44 0 0 1 38-22ZM0 0L38 22A44 44 0 0 1 0 44ZM0 0L-38 22A44 44 0 0 1 -38-22Z" fill="#ef476f"/><circle r="9" fill="#fff8e8"/><path d="M-9-52H9L0-34Z" fill="#fff8e8"/></g>
+<text x="210" y="108" font-family="Georgia, serif" font-size="46" font-weight="bold" text-anchor="middle" fill="#ffd166" stroke="#251036" stroke-width="7" paint-order="stroke">Daily Spin</text>
+<text x="210" y="146" font-family="Georgia, serif" font-size="24" letter-spacing="6" text-anchor="middle" fill="#ffffff" stroke="#251036" stroke-width="5" paint-order="stroke">THREE A DAY</text>
+</svg>

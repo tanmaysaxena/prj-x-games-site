@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 160" width="420" height="160">
+<g transform="translate(210 34) scale(0.6)"><path d="M-46-26H46V-9A9 9 0 0 0 46 9V26H-46V9A9 9 0 0 0-46-9Z" fill="#ffd166"/><path d="M0-17L5-5L18-4L8 4L11 17L0 10L-11 17L-8 4L-18-4L-5-5Z" fill="#ef476f"/></g>
+<text x="210" y="108" font-family="Georgia, serif" font-size="46" font-weight="bold" text-anchor="middle" fill="#ffd166" stroke="#062a2d" stroke-width="7" paint-order="stroke">Daily Scratch</text>
+<text x="210" y="146" font-family="Georgia, serif" font-size="24" letter-spacing="6" text-anchor="middle" fill="#ffffff" stroke="#062a2d" stroke-width="5" paint-order="stroke">THREE A DAY</text>
+</svg>

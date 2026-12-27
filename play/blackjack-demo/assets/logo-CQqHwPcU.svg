@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 160" width="420" height="160">
+<g transform="translate(210 34) scale(0.6)"><rect x="-30" y="-44" width="60" height="88" rx="8" fill="#fff8e8" stroke="#8fe3e0" stroke-width="5"/><path d="M0-22C10-8 24-2 20 10C17 20 6 18 3 13L8 28H-8L-3 13C-6 18-17 20-20 10C-24-2-10-8 0-22Z" fill="#e76f51"/></g>
+<text x="210" y="108" font-family="Georgia, serif" font-size="46" font-weight="bold" text-anchor="middle" fill="#8fe3e0" stroke="#0b162d" stroke-width="7" paint-order="stroke">Weekly Deal</text>
+<text x="210" y="146" font-family="Georgia, serif" font-size="24" letter-spacing="6" text-anchor="middle" fill="#ffffff" stroke="#0b162d" stroke-width="5" paint-order="stroke">MONDAY TO SUNDAY</text>
+</svg>

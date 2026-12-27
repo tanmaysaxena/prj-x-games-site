@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<rect width="512" height="512" rx="28" fill="#1d3461"/><rect x="24" y="24" width="464" height="464" rx="18" fill="#0b162d" stroke="#8fe3e0" stroke-width="8"/><circle cx="256" cy="232" r="150" fill="#2f4f87"/><g transform="translate(256 232) scale(2.6)"><rect x="-30" y="-44" width="60" height="88" rx="8" fill="#fff8e8" stroke="#8fe3e0" stroke-width="5"/><path d="M0-22C10-8 24-2 20 10C17 20 6 18 3 13L8 28H-8L-3 13C-6 18-17 20-20 10C-24-2-10-8 0-22Z" fill="#e76f51"/></g><text x="256" y="452" font-family="Georgia, serif" font-size="38" text-anchor="middle" fill="#ffffff">First deal</text>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 160" width="420" height="160">
+<g transform="translate(210 34) scale(0.6)"><path d="M0-48L26-10H12L34 24H8V44H-8V24H-34L-12-10H-26Z" fill="#f4c84f"/><circle cx="-9" cy="8" r="5" fill="#1f6b46"/><circle cx="12" cy="16" r="5" fill="#1f6b46"/><circle cx="2" cy="-18" r="5" fill="#1f6b46"/></g>
+<text x="210" y="108" font-family="Georgia, serif" font-size="46" font-weight="bold" text-anchor="middle" fill="#f4c84f" stroke="#3d0d16" stroke-width="7" paint-order="stroke">Holiday Pairs</text>
+<text x="210" y="146" font-family="Georgia, serif" font-size="24" letter-spacing="6" text-anchor="middle" fill="#ffffff" stroke="#3d0d16" stroke-width="5" paint-order="stroke">BLACKJACK</text>
+</svg>

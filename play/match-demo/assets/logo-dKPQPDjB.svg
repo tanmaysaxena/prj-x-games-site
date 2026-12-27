@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 160" width="420" height="160">
+<g transform="translate(210 34) scale(0.6)"><g stroke="#f4c84f" stroke-width="7" stroke-linecap="round" fill="none"><path transform="rotate(0)" d="M0-44V44M-12-34L0-24L12-34M-12 34L0 24L12 34"/><path transform="rotate(60)" d="M0-44V44M-12-34L0-24L12-34M-12 34L0 24L12 34"/><path transform="rotate(120)" d="M0-44V44M-12-34L0-24L12-34M-12 34L0 24L12 34"/></g></g>
+<text x="210" y="108" font-family="Georgia, serif" font-size="46" font-weight="bold" text-anchor="middle" fill="#f4c84f" stroke="#0a2038" stroke-width="7" paint-order="stroke">Winter Fest</text>
+<text x="210" y="146" font-family="Georgia, serif" font-size="24" letter-spacing="6" text-anchor="middle" fill="#ffffff" stroke="#0a2038" stroke-width="5" paint-order="stroke">CARD MERGE</text>
+</svg>
