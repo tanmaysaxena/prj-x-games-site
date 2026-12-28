@@ -31,5 +31,5 @@ This repo holds only the built files that page is served from: the landing page 
 - Progress is saved in your browser only. Clearing this site's data erases it.
 - A game you have opened once also opens without a connection, and brings itself up to date the next time you are online.
 - Each game asks **Save your game?** before it closes, and the menu can open a save again.
-- The landing page wears the Camo theme. The menu of the Basic games has a **Camo theme** switch, off until you turn it on.
+- The landing page wears the Camo theme. The games wear a brass skin.
 - The landing page is drawn with Camo (Apache-2.0) and moved by GSAP (its own no-charge licence).
