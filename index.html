@@ -1221,6 +1221,29 @@ section h2 { margin: 0 0 24px; text-align: center; font-size: clamp(1.15rem, 2.5
 .games { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .games > li { display: flex; min-width: 0; }
 
+/* The banner: the page's card, as wide as the whole grid, one to a view. The row snaps, so a finger can swipe it. */
+.promo { margin-bottom: 24px; }
+.slides { list-style: none; margin: 0; padding: 0; display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.slides > li { flex: 0 0 100%; display: flex; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+/* The ring is drawn inside: the row would cut one drawn around the card. */
+.card.feature { flex-direction: row; }
+.card.feature:focus-within { outline-offset: calc(-1 * var(--ring-width)); }
+.shot { flex: 0 0 58%; min-width: 0; }
+.shot img { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.words { display: flex; flex: 1; flex-direction: column; justify-content: center; align-items: center; gap: 10px; min-width: 0; padding: 20px 24px; text-align: center; }
+.words h3 { margin: 0; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.15; }
+.words p { margin: 0; }
+.kicker { font: 700 0.75rem var(--font-display); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-action-primary); }
+.pitch { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: 1rem; color: var(--color-content-secondary); }
+.go { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 28px; font: 700 1rem var(--font-display); color: var(--color-action-primary-ink); background: var(--color-action-primary); border-radius: var(--radius-pill); }
+.turn { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 12px; }
+.turn[hidden] { display: none; }
+.turn button { width: 44px; height: 44px; padding: 0 0 4px; font: 700 1.6rem/1 var(--font-display); color: var(--color-content-primary); background: transparent; border: 1px solid var(--color-stroke-subtle); border-radius: var(--radius-pill); cursor: pointer; }
+.turn button:hover { border-color: var(--color-stroke-hard); }
+.dots { display: flex; gap: 8px; }
+.dots i { width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--color-stroke-hard); }
+.dots i.on { background: var(--color-action-primary); }
+
 /* The three newest games, on a phone only. */
 .fresh { display: none; }
 .tiles { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1323,6 +1346,9 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
   section, footer { margin-top: 48px; }
   .casino { padding-block: 28px 32px; }
   .games { gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card.feature { flex-direction: column; }
+  .shot { flex: none; }
+  .words { padding: 14px 12px; }
   .cover { aspect-ratio: 4 / 3; }
   .tags { inset: auto 6px 6px; gap: 4px; }
   .tags li { padding-inline: 6px; }
@@ -1334,6 +1360,14 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 /* No zoom from fast or double taps, as in the games (CLAUDE.md rule 15). */
 :where(html, html *) {
   touch-action: manipulation;
+}
+
+/* A phone held sideways is too short to stack the banner: it stays side by side, and tighter. */
+@media (pointer: coarse) and (max-height: 500px) {
+  .card.feature { flex-direction: row; }
+  .shot { flex: 0 0 48%; }
+  .words { gap: 6px; padding: 10px 12px; }
+  .pitch { -webkit-line-clamp: 2; }
 }
 </style>
 </head>
@@ -1350,6 +1384,47 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 </div>
 <section aria-labelledby="games">
 <h2 class="split" id="games">Games</h2>
+<div class="promo" role="region" aria-roledescription="carousel" aria-label="Top games to try">
+<ul class="slides">
+<li aria-label="1 of 3">
+<div class="card feature">
+<div class="shot"><img src="covers/racing-demo.webp" alt="" width="960" height="540"></div>
+<div class="words">
+<p class="kicker">Top game to try</p>
+<h3>Racing Basic</h3>
+<p class="pitch">An endless drive through Indian cities. Dodge autos, e-rickshaws and potholes, collect coins and upgrade your car as day turns to night.</p>
+<span class="go" aria-hidden="true">Play now</span>
+<a class="play" href="play/racing-demo/"><span class="sr">Play Racing Basic</span></a>
+</div>
+</div>
+</li>
+<li aria-label="2 of 3">
+<div class="card feature">
+<div class="shot"><img src="covers/bridges-demo.webp" alt="" width="960" height="540"></div>
+<div class="words">
+<p class="kicker">Top game to try</p>
+<h3>Bridges Basic</h3>
+<p class="pitch">Contract bridge for four: bid in pairs, then win the tricks you promised. Play with computer partners and opponents, or friends in a room you share by link, with a hint button that says why.</p>
+<span class="go" aria-hidden="true">Play now</span>
+<a class="play" href="play/bridges-demo/"><span class="sr">Play Bridges Basic</span></a>
+</div>
+</div>
+</li>
+<li aria-label="3 of 3">
+<div class="card feature">
+<div class="shot"><img src="covers/trump-cards-demo.webp" alt="" width="960" height="540"></div>
+<div class="words">
+<p class="kicker">Top game to try</p>
+<h3>Trump Cards Basic</h3>
+<p class="pitch">Wrestling trump cards: pick the number your top card can win with (a deck has 4 to 8; for some, lowest wins). Watch for jokers. Play the computer, or friends in a room you share by link.</p>
+<span class="go" aria-hidden="true">Play now</span>
+<a class="play" href="play/trump-cards-demo/"><span class="sr">Play Trump Cards Basic</span></a>
+</div>
+</div>
+</li>
+</ul>
+<div class="turn" hidden><button class="control-glass prev" type="button" aria-label="Previous game"><span aria-hidden="true">&#8249;</span></button><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><button class="control-glass next" type="button" aria-label="Next game"><span aria-hidden="true">&#8250;</span></button></div>
+</div>
 <ul class="games">
 <li>
 <div class="card live">
@@ -1751,14 +1826,6 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Looks: change the table, card faces, card backs and chips from the menu.</li>
 </ul>
 </details>
-<details name="log-blackjack-demo">
-<summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>A new opening: the Lab of Labs splash, then a loading bar. Tap to skip the splash.</li>
-<li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
-</ul>
-</details>
 </div>
 </div>
 </dialog>
@@ -1967,14 +2034,6 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Looks: a <strong>Looks</strong> button on the menu changes colours and pieces.</li>
 </ul>
 </details>
-<details name="log-chess-demo">
-<summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>A new opening: the Lab of Labs splash, then a loading bar. Tap to skip the splash.</li>
-<li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
-</ul>
-</details>
 </div>
 </div>
 </dialog>
@@ -2085,14 +2144,6 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Looks: pick a new set of colours from the menu.</li>
 </ul>
 </details>
-<details name="log-first-novel">
-<summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>A new opening: the Lab of Labs splash, then a loading bar. Tap to skip the splash.</li>
-<li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
-</ul>
-</details>
 </div>
 </div>
 </dialog>
@@ -2171,14 +2222,6 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <h3>This game</h3>
 <ul>
 <li>Looks: pick a new set of colours from the menu.</li>
-</ul>
-</details>
-<details name="log-godot-robot">
-<summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>A new opening: the Lab of Labs splash, then a loading bar. Tap to skip the splash.</li>
-<li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
 </ul>
 </details>
 </div>
@@ -2284,14 +2327,6 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Rent a home, buy and sell homes, take a loan, and let a home to guests or a tenant.</li>
 <li>A market where prices move every week, and goals to reach.</li>
 <li>Invite friends to visit a copy of your home with a link or QR code.</li>
-</ul>
-</details>
-<details name="log-home-decor-demo">
-<summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>A new opening: the Lab of Labs splash, then a loading bar. Tap to skip the splash.</li>
-<li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
 </ul>
 </details>
 </div>
@@ -2406,14 +2441,6 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <ul>
 <li>Looks: a <strong>Looks</strong> button on the menu changes colours and pieces.</li>
 <li>Fixed: the counters in the yards were hard to read.</li>
-</ul>
-</details>
-<details name="log-ludo-demo">
-<summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>A new opening: the Lab of Labs splash, then a loading bar. Tap to skip the splash.</li>
-<li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
 </ul>
 </details>
 </div>
@@ -2540,14 +2567,6 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <h3>This game</h3>
 <ul>
 <li>Reward pages: every top card breaks a piece of a crystal, and six pieces open the next batch of pages in a full-screen reader.</li>
-</ul>
-</details>
-<details name="log-match-demo">
-<summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>A new opening: the Lab of Labs splash, then a loading bar. Tap to skip the splash.</li>
-<li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
 </ul>
 </details>
 </div>
@@ -2761,14 +2780,6 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Fixed: the enlarged QR code could open behind the lobby.</li>
 </ul>
 </details>
-<details name="log-poker-demo">
-<summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>A new opening: the Lab of Labs splash, then a loading bar. Tap to skip the splash.</li>
-<li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
-</ul>
-</details>
 </div>
 </div>
 </dialog>
@@ -2901,14 +2912,6 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
 </ul>
 </details>
-<details name="log-racing-demo">
-<summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>A new opening: the Lab of Labs splash, then a loading bar. Tap to skip the splash.</li>
-<li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
-</ul>
-</details>
 </div>
 </div>
 </dialog>
@@ -3018,14 +3021,6 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <h3>This game</h3>
 <ul>
 <li>Looks: a <strong>Looks</strong> button on the menu changes colours and pieces.</li>
-</ul>
-</details>
-<details name="log-roulette-demo">
-<summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>A new opening: the Lab of Labs splash, then a loading bar. Tap to skip the splash.</li>
-<li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
 </ul>
 </details>
 </div>
@@ -3139,14 +3134,6 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Looks: a <strong>Looks</strong> button on the menu changes colours and pieces.</li>
 </ul>
 </details>
-<details name="log-slots-demo">
-<summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>A new opening: the Lab of Labs splash, then a loading bar. Tap to skip the splash.</li>
-<li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
-</ul>
-</details>
 </div>
 </div>
 </dialog>
@@ -3254,14 +3241,6 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Looks: a <strong>Looks</strong> button on the menu changes colours and pieces.</li>
 </ul>
 </details>
-<details name="log-snakes-n-ladders-demo">
-<summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>A new opening: the Lab of Labs splash, then a loading bar. Tap to skip the splash.</li>
-<li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
-</ul>
-</details>
 </div>
 </div>
 </dialog>
@@ -3363,14 +3342,6 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <h3>This game</h3>
 <ul>
 <li>Looks: pick a new set of colours from the menu.</li>
-</ul>
-</details>
-<details name="log-starship-demo">
-<summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>A new opening: the Lab of Labs splash, then a loading bar. Tap to skip the splash.</li>
-<li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
 </ul>
 </details>
 </div>
@@ -3500,14 +3471,6 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>120 made-up wrestlers and 30 special cards.</li>
 </ul>
 </details>
-<details name="log-trump-cards-demo">
-<summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>A new opening: the Lab of Labs splash, then a loading bar. Tap to skip the splash.</li>
-<li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
-</ul>
-</details>
 </div>
 </div>
 </dialog>
@@ -3615,14 +3578,6 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Looks: change the table, card faces, card backs and chips from the menu.</li>
 </ul>
 </details>
-<details name="log-wild-cards">
-<summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>A new opening: the Lab of Labs splash, then a loading bar. Tap to skip the splash.</li>
-<li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
-</ul>
-</details>
 </div>
 </div>
 </dialog>
@@ -3717,6 +3672,40 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
       });
     });
   });
+})();
+
+// The banner over the games. It turns every six seconds until the reader uses it, waits while the pointer or the keyboard
+// is on it, and never turns where less motion is asked for.
+(function () {
+  var promo = document.querySelector('.promo');
+  var turn = promo && promo.querySelector('.turn');
+  if (!turn) return;
+  var track = promo.querySelector('.slides');
+  var count = track.children.length;
+  var dots = turn.querySelectorAll('.dots i');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var at = function () { return Math.round(track.scrollLeft / track.clientWidth) || 0; };
+  var show = function (index) {
+    track.scrollTo({ left: ((index + count) % count) * track.clientWidth, behavior: calm.matches ? 'auto' : 'smooth' });
+  };
+  var mark = function () { dots.forEach(function (dot, index) { dot.classList.toggle('on', index === at()); }); };
+  turn.hidden = false;
+  track.addEventListener('scroll', mark, { passive: true });
+  mark();
+  turn.querySelector('.prev').addEventListener('click', function () { show(at() - 1); });
+  turn.querySelector('.next').addEventListener('click', function () { show(at() + 1); });
+  var hovered = false;
+  var seen = true;
+  var timer = setInterval(function () {
+    if (hovered || !seen || calm.matches || document.hidden || promo.contains(document.activeElement) || document.querySelector('dialog[open]')) return;
+    show(at() + 1);
+  }, 6000);
+  ['pointerdown', 'wheel', 'keydown'].forEach(function (name) {
+    promo.addEventListener(name, function () { clearInterval(timer); }, { passive: true });
+  });
+  promo.addEventListener('pointerenter', function (event) { if (event.pointerType === 'mouse') hovered = true; });
+  promo.addEventListener('pointerleave', function () { hovered = false; });
+  if (window.IntersectionObserver) new IntersectionObserver(function (entries) { seen = entries[0].isIntersecting; }, { threshold: 0.5 }).observe(promo);
 })();
 </script>
 </body>
