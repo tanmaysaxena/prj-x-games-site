@@ -15,6 +15,152 @@
   --color-surface-secondary-inv: #101010;
   --color-surface-pill-light: #fefefe;
   --color-surface-glass: #000000b8;
+  --color-content-primary: #fefefe;
+  --color-content-secondary: #ffffffad;
+  --color-content-tertiary: #ffffff75;
+  --color-content-disabled: #ffffff5c;
+  --color-content-primary-inv: #101010;
+  --color-content-failure: #ff5252;
+  --color-stroke-subtle: #2a2a2a;
+  --color-stroke-hard: #444444;
+  --color-stroke-dashed: #454545;
+  --color-stroke-light: #d6d6d6;
+  --color-stroke-glass: #ffffff;
+  --color-action-primary: #39ff14;
+  --color-action-primary-ink: #0a0a0a;
+  --color-action-primary-deep: #071e02;
+  --color-indicator-active: #39ff14;
+  --color-indicator-error: #ff3b3b;
+  --color-info-warning: #ff9f1c;
+  --color-info-critical: #ff3b3b;
+  --color-info-success: #00bd16;
+  --color-toggle-track-on: #00bd16;
+  --color-toggle-track-off: #202020;
+  --color-toggle-track-error: #ff0202;
+  --color-toggle-thumb: #fefefe;
+  --color-toggle-thumb-on: #101010;
+  --color-focus-ring: #39ff14;
+  --ring-width: 2px;
+  --ring-offset: 2px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-tile: 20px;
+  --radius-pill: 999px;
+  --radius-card: 12px;
+  --gradient-nav-pill-glass: linear-gradient(145deg, #000000 0%, #051F00 100%);
+  --gradient-nav-pill-border-angle: 145deg;
+  --gradient-nav-pill-border-stops: #ffffff 0%, rgba(255, 255, 255, 0) 52%, #ffffff 100%;
+  --gradient-nav-pill-border: linear-gradient(var(--gradient-nav-pill-border-angle), var(--gradient-nav-pill-border-stops));
+  --gradient-accent-wash-success: linear-gradient(90deg, rgba(0, 189, 22, 0) 0%, rgba(0, 189, 22, 0.12) 50%, rgba(0, 189, 22, 0) 100%);
+  --gradient-accent-wash-critical: linear-gradient(90deg, rgba(255, 2, 2, 0) 0%, rgba(255, 2, 2, 0.28) 50%, rgba(255, 2, 2, 0) 100%);
+  --gradient-scrim-modal: linear-gradient(180deg, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 1) 50%);
+  --gradient-scrim-footer: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 100%);
+  --gradient-scrim-header: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 100%);
+  --gradient-accent-band-dark: linear-gradient(145deg, #000000 0%, rgba(57, 255, 20, 0.2) 52%, #000000 100%);
+  --gradient-light-sweep: linear-gradient(100deg, transparent 20%, color-mix(in srgb, var(--color-content-primary) 55%, transparent) 50%, transparent 80%);
+  --blur-sm: 3px;
+  --blur-lg: 5px;
+  --blur-control: 8px;
+  --blur-glass: 6px;
+  --blur-scrim: 8px;
+  --blur-hero-glow: 160px;
+  --elevation-glass-raised: #fefefe1f;
+  --elevation-glass-nested: #fefefe0f;
+  --elevation-chip-neutral: #ffffff1f;
+  --elevation-chip-fill: #00000099;
+  --font-display: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-ui-accent: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-ui-native: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --font-reading-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --text-display-hero: 40px;
+  --text-display-hero--line-height: 44px;
+  --text-display-hero--letter-spacing: -0.01em;
+  --text-h1-section: 28px;
+  --text-h1-section--line-height: 32px;
+  --text-h1-section--letter-spacing: -0.005em;
+  --text-h2-card: 18px;
+  --text-h2-card--line-height: 24px;
+  --text-body-md: 15px;
+  --text-body-md--line-height: 22px;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 20px;
+  --text-cap-label: 11px;
+  --text-cap-label--line-height: 16px;
+  --text-cap-label--letter-spacing: 0.08em;
+  --text-cap-micro: 10px;
+  --text-cap-micro--line-height: 14px;
+  --text-cap-micro--letter-spacing: 0.06em;
+  --text-reading-body: 16px;
+  --text-reading-body--line-height: 24px;
+  --text-ui-accent-sm: 12px;
+  --text-ui-accent-sm--letter-spacing: 0.02em;
+  --text-ui-accent-md: 14px;
+  --text-ui-accent-md--letter-spacing: 0.02em;
+  --text-ui-accent-lg: 16px;
+  --text-ui-accent-lg--letter-spacing: 0.02em;
+  --text-field: 1rem;
+  --space-2xs: 2px;
+  --space-xs: 4px;
+  --space-sm: 6px;
+  --space-md: 8px;
+  --space-lg: 12px;
+  --space-xl: 16px;
+  --space-2xl: 24px;
+  --space-3xl: 32px;
+  --space-4xl: 48px;
+  --space-5xl: 64px;
+  --group-gap-component: 0px;
+  --group-gap-form: 2px;
+  --sheet-inset: 1.25rem;
+  --sheet-max-height: 80dvh;
+  --sheet-max-height-tall: 90dvh;
+  --z-index-base: 0;
+  --z-index-raised: 10;
+  --z-index-sticky-nav: 100;
+  --z-index-scrim: 200;
+  --z-index-sheet: 300;
+  --z-index-toast: 400;
+  --breakpoint-camo-compact: 480px;
+  --breakpoint-camo-regular: 768px;
+  --breakpoint-camo-wide: 1000px;
+  --breakpoint-camo-extra-wide: 1280px;
+  --container-shell: 1000px;
+  --container-wide: 1280px;
+  --motion-duration-page-transition: 320ms;
+  --motion-easing-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-scale-push: 1.06;
+  --motion-scale-pull: 0.94;
+  --motion-duration-sheet: 0.3s;
+  --motion-duration-scrim: 0.4s;
+  --motion-delay-sheet-stagger: 0.1s;
+  --motion-duration-shimmer: 1.6s;
+  --motion-duration-card-tilt: 220ms;
+  --motion-duration-snackbar: 0.25s;
+  --motion-easing-out: ease-out;
+  --motion-easing-in: ease-in;
+  --motion-duration-state: 150ms;
+  --motion-easing-state: cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-duration-shader-fade: 500ms;
+  --motion-duration-ticker: 12s;
+  --motion-duration-light-sweep-pass: 0.7s;
+  --motion-duration-light-sweep-period: 5s;
+  --motion-delay-light-sweep-gap: 0.18s;
+  --motion-duration-collapse: 0.3s;
+  --card-fx-perspective: 900px;
+  --card-fx-sheen-strength: 10%;
+  --card-fx-sheen-reach: 55%;
+}
+
+/* Made by `pnpm camo:build` from camo.tokens.json (Camo, Apache-2.0). Do not edit by hand. */
+:root {
+  --color-surface-base: #000000;
+  --color-surface-primary: #141414;
+  --color-surface-secondary: #1c1c1c;
+  --color-surface-secondary-inv: #101010;
+  --color-surface-pill-light: #fefefe;
+  --color-surface-glass: #000000b8;
   --color-band-casino: #f5ec3d;
   --color-content-primary: #fefefe;
   --color-content-secondary: #ffffffad;
@@ -151,6 +297,874 @@
   --card-fx-sheen-strength: 10%;
   --card-fx-sheen-reach: 55%;
 }
+
+/*
+ * camo-base.css -- the portable design-system base: every design token
+ * (declared once, in a single `@theme static` block) plus the generic
+ * compound classes built on them (typography, glass and paper surfaces,
+ * groups, content-card hover, skeleton shimmer, form-field floor).
+ *
+ * Import order, in the consuming app's entry stylesheet:
+ *
+ *   @import "tailwindcss";
+ *   @import "./camo-base.css";
+ *   @import "./camo-ui-override.css";
+ *
+ * 1. tailwindcss comes first. This file does not import it.
+ * 2. camo-base.css declares the tokens and the generic classes.
+ * 3. camo-ui-override.css (generated by the camo CLI from the project's
+ *    camo.config.json) carries only the project's deltas.
+ *
+ * Overrides must be UNLAYERED. `@theme` compiles into `@layer theme`, and
+ * under the CSS cascade any unlayered rule beats any layered one regardless
+ * of selector specificity, so a plain `:root { --color-surface-base: ... }`
+ * written after this file wins without `!important` or a specificity trick.
+ * Do not nest an override inside `@theme` (it only accepts flat
+ * declarations) and do not wrap it in `@layer`.
+ *
+ * Why `@theme static`: Tailwind v4 compiles away a theme variable that no
+ * CSS rule references and no scanned source file names, and many tokens
+ * here are read only from JavaScript (animation durations, shader colors).
+ * `static` emits every variable regardless of what the scanner sees.
+ *
+ * The token values below mirror camo.tokens.json. Edit the JSON first and
+ * keep the two in step; the package's consistency test fails on any drift.
+ *
+ * Runtime assets: `--texture-paper-grain` (further down) points at
+ * /textures/paper-grain.webp, a tile shipped as assets/paper-grain.webp that
+ * the consuming app copies into its public folder (docs/paper-grain.md).
+ * No font files ship with the package; font roles are plain variables.
+ */
+
+@theme static {
+  /* Colors. Surfaces, darkest first. The default theme is dark. */
+  --color-surface-base: #000000;
+  --color-surface-primary: #141414;
+  --color-surface-secondary: #1c1c1c;
+
+  /* A third card surface, deliberately distinct from surface-primary. */
+  --color-surface-secondary-inv: #101010;
+
+  /* Flat fill for high-emphasis inverted pills floating on the dark page. */
+  --color-surface-pill-light: #fefefe;
+
+  /* Fill of .surface-glass (black at 72% alpha, rounded to 1/255). */
+  --color-surface-glass: #000000b8;
+
+  /* Content (text and glyph) colors. Secondary, tertiary and disabled are
+     white at reduced opacity, written as #rrggbbaa (alpha rounded to 1/255). */
+  --color-content-primary: #fefefe;
+  --color-content-secondary: #ffffffad;
+
+  /* 0.46 is the lowest alpha that clears WCAG AA 4.5:1 on the base surface. */
+  --color-content-tertiary: #ffffff75;
+  --color-content-disabled: #ffffff5c;
+
+  /* Text on top of a light surface such as the inverted pill. */
+  --color-content-primary-inv: #101010;
+  --color-content-failure: #ff5252;
+
+  /* Strokes. Subtle, hard and dashed sit on card surfaces; light and glass sit
+     directly on the page background. */
+  --color-stroke-subtle: #2a2a2a;
+  --color-stroke-hard: #444444;
+  --color-stroke-dashed: #454545;
+  --color-stroke-light: #d6d6d6;
+  --color-stroke-glass: #ffffff;
+
+  /* Actions and status. */
+  --color-action-primary: #39ff14;
+  --color-action-primary-ink: #0a0a0a;
+  --color-action-primary-deep: #071e02;
+  --color-indicator-active: #39ff14;
+  --color-indicator-error: #ff3b3b;
+  --color-info-warning: #ff9f1c;
+  --color-info-critical: #ff3b3b;
+  --color-info-success: #00bd16;
+
+  /* Toggle switch: flat tri-state tracks and one shared thumb. */
+  --color-toggle-track-on: #00bd16;
+  --color-toggle-track-off: #202020;
+  --color-toggle-track-error: #ff0202;
+  --color-toggle-thumb: #fefefe;
+  /* The thumb on the green track is dark. */
+  --color-toggle-thumb-on: #101010;
+
+  /* Focus ring. Buttons, links and tiles draw it; text fields do not. */
+  --color-focus-ring: #39ff14;
+  --ring-width: 2px;
+  --ring-offset: 2px;
+
+  /* Radii. */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-tile: 20px;
+  --radius-pill: 999px;
+  --radius-card: 12px;
+
+  /* Gradients. A linear-gradient() is a valid custom-property value; Tailwind
+     generates no utility for this namespace, so consume them with an
+     arbitrary value such as bg-[image:var(--gradient-scrim-modal)] or a
+     compound class. The nav-pill border is split into angle + stops so the
+     angle can be offset at runtime with calc(); the combined value is
+     derived from the two. */
+  --gradient-nav-pill-glass: linear-gradient(145deg, #000000 0%, #051F00 100%);
+  --gradient-nav-pill-border-angle: 145deg;
+  --gradient-nav-pill-border-stops: #ffffff 0%, rgba(255, 255, 255, 0) 52%, #ffffff 100%;
+  --gradient-nav-pill-border: linear-gradient(var(--gradient-nav-pill-border-angle), var(--gradient-nav-pill-border-stops));
+  --gradient-accent-wash-success: linear-gradient(90deg, rgba(0, 189, 22, 0) 0%, rgba(0, 189, 22, 0.12) 50%, rgba(0, 189, 22, 0) 100%);
+  --gradient-accent-wash-critical: linear-gradient(90deg, rgba(255, 2, 2, 0) 0%, rgba(255, 2, 2, 0.28) 50%, rgba(255, 2, 2, 0) 100%);
+  --gradient-scrim-modal: linear-gradient(180deg, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 1) 50%);
+  --gradient-scrim-footer: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 100%);
+
+  /* Mirror image of scrim-footer: opaque at the top edge, fading to transparent. */
+  --gradient-scrim-header: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 100%);
+
+  /* Dark-edged diagonal band with the action color at 20% in the middle. */
+  --gradient-accent-band-dark: linear-gradient(145deg, #000000 0%, rgba(57, 255, 20, 0.2) 52%, #000000 100%);
+
+  /* Highlight band for an attention sweep across an actionable control. */
+  --gradient-light-sweep: linear-gradient(100deg, transparent 20%, color-mix(in srgb, var(--color-content-primary) 55%, transparent) 50%, transparent 80%);
+
+  /* backdrop-filter blur() strengths, always paired with a scrim color or
+     gradient on the same element (except hero-glow, an ambient glow). */
+  --blur-sm: 3px;
+  --blur-lg: 5px;
+  --blur-control: 8px;
+
+  /* Blur of .surface-glass. Sheet backgrounds must blur by at least 6px. */
+  --blur-glass: 6px;
+  /* Behind a sheet or a dialog. */
+  --blur-scrim: 8px;
+  --blur-hero-glow: 160px;
+
+  /* Translucent white-on-black elevation overlays (the "paper" mechanic).
+     Plain background-color values, not gradients. Alpha rounded to 1/255. */
+  --elevation-glass-raised: #fefefe1f;
+  --elevation-glass-nested: #fefefe0f;
+  --elevation-chip-neutral: #ffffff1f;
+  --elevation-chip-fill: #00000099;
+
+  /* Font roles, each with system fallbacks. No font files ship with this package:
+     a project points a role at its own family through an override. */
+  --font-display: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-ui-accent: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-ui-native: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --font-reading-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+
+  /* Type scale. The --text-<name>--line-height and --text-<name>--letter-spacing
+     companions are Tailwind v4's own mechanism for bundling those properties
+     into the matching text-<name> utility. The ui-accent steps carry no
+     line-height on purpose: call sites differ, so the compound class leaves it alone. */
+  --text-display-hero: 40px;
+  --text-display-hero--line-height: 44px;
+  --text-display-hero--letter-spacing: -0.01em;
+  --text-h1-section: 28px;
+  --text-h1-section--line-height: 32px;
+  --text-h1-section--letter-spacing: -0.005em;
+  --text-h2-card: 18px;
+  --text-h2-card--line-height: 24px;
+  --text-body-md: 15px;
+  --text-body-md--line-height: 22px;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 20px;
+  --text-cap-label: 11px;
+  --text-cap-label--line-height: 16px;
+  --text-cap-label--letter-spacing: 0.08em;
+  --text-cap-micro: 10px;
+  --text-cap-micro--line-height: 14px;
+  --text-cap-micro--letter-spacing: 0.06em;
+  --text-reading-body: 16px;
+  --text-reading-body--line-height: 24px;
+  --text-ui-accent-sm: 12px;
+  --text-ui-accent-sm--letter-spacing: 0.02em;
+  --text-ui-accent-md: 14px;
+  --text-ui-accent-md--letter-spacing: 0.02em;
+  --text-ui-accent-lg: 16px;
+  --text-ui-accent-lg--letter-spacing: 0.02em;
+
+  /* Text-field font size. Never below 1rem: a smaller size makes iOS and
+     Android zoom the page when a field gains focus. The form-field floor
+     rule near the end of this file reads it. */
+  --text-field: 1rem;
+
+  /* Spacing scale, named --space-<role> and not --spacing-<role>: Tailwind v4
+     reads a named --spacing-<suffix> as a fallback for w-, max-w- and min-w-
+     utilities as well, so a --spacing-sm would silently change max-w-sm. Consume
+     with an arbitrary value, for example p-[var(--space-md)]. */
+  --space-2xs: 2px;
+  --space-xs: 4px;
+  --space-sm: 6px;
+  --space-md: 8px;
+  --space-lg: 12px;
+  --space-xl: 16px;
+  --space-2xl: 24px;
+  --space-3xl: 32px;
+  --space-4xl: 48px;
+  --space-5xl: 64px;
+
+  /* Group gaps: the one gap each kind of group owns. */
+  --group-gap-component: 0px;
+  --group-gap-form: 2px;
+
+  /* Sheet geometry: the side inset of a sheet's content, and the two maxima a
+     sheet may grow to (regular and tall), as shares of the screen height. */
+  --sheet-inset: 1.25rem;
+  --sheet-max-height: 80dvh;
+  --sheet-max-height-tall: 90dvh;
+
+  /* Z-index ladder (Tailwind v4's --z-index-* theme namespace). */
+  --z-index-base: 0;
+  --z-index-raised: 10;
+  --z-index-sticky-nav: 100;
+  --z-index-scrim: 200;
+  --z-index-sheet: 300;
+  --z-index-toast: 400;
+
+  /* Breakpoints (used inside media queries, so they are fixed at build time)
+     and container caps. Camo's own names (variants camo-compact: and so on);
+     Tailwind's stock sm/md/lg/xl breakpoints are left untouched. */
+  --breakpoint-camo-compact: 480px;
+  --breakpoint-camo-regular: 768px;
+  --breakpoint-camo-wide: 1000px;
+  --breakpoint-camo-extra-wide: 1280px;
+  --container-shell: 1000px;
+  --container-wide: 1280px;
+
+  /* Motion tokens. A JavaScript animation engine reads most of these through
+     getComputedStyle, and Tailwind compiles away a theme variable that no CSS
+     rule or scanned file references; `@theme static` keeps all of them. */
+  --motion-duration-page-transition: 320ms;
+  --motion-easing-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-scale-push: 1.06;
+  --motion-scale-pull: 0.94;
+
+  /* Sheet enter/exit: the scrim fades first and the sheet follows after the
+     stagger delay, so both finish together; on close the order reverses. */
+  --motion-duration-sheet: 0.3s;
+  --motion-duration-scrim: 0.4s;
+  --motion-delay-sheet-stagger: 0.1s;
+  --motion-duration-shimmer: 1.6s;
+  --motion-duration-card-tilt: 220ms;
+  --motion-duration-snackbar: 0.25s;
+  --motion-easing-out: ease-out;
+  --motion-easing-in: ease-in;
+  --motion-duration-state: 150ms;
+  --motion-easing-state: cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-duration-shader-fade: 500ms;
+  --motion-duration-ticker: 12s;
+  --motion-duration-light-sweep-pass: 0.7s;
+  --motion-duration-light-sweep-period: 5s;
+  --motion-delay-light-sweep-gap: 0.18s;
+  --motion-duration-collapse: 0.3s;
+
+  /* Content-card hover (.card-fx): perspective depth of the tilt, and the
+     strength and reach of the light that follows the pointer. */
+  --card-fx-perspective: 900px;
+  --card-fx-sheen-strength: 10%;
+  --card-fx-sheen-reach: 55%;
+}
+
+/*
+ * Compound text-style classes. Each bundles family, weight, size, line
+ * height, letter spacing and case on top of the type-scale theme variables
+ * declared above, so the numbers live in exactly one place.
+ *
+ * They sit in `@layer components`, below Tailwind's `utilities` layer, on
+ * purpose: they are typography macros that a caller may still compose with
+ * a plain utility (a color class, or font-normal / font-bold where one call
+ * site diverges from a class's default weight). The utility wins on the one
+ * property it targets and everything else still comes from the ds-* class.
+ *
+ * The default weights are the majority convention of the call sites each
+ * step was designed against. Display and h1 default to 400.
+ */
+@layer components {
+  .ds-display-hero {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-display-hero);
+    line-height: var(--text-display-hero--line-height);
+    letter-spacing: var(--text-display-hero--letter-spacing);
+  }
+  .ds-h1-section {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-h1-section);
+    line-height: var(--text-h1-section--line-height);
+    letter-spacing: var(--text-h1-section--letter-spacing);
+  }
+  .ds-h2-card {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: var(--text-h2-card);
+    line-height: var(--text-h2-card--line-height);
+  }
+  .ds-body-md {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: var(--text-body-md);
+    line-height: var(--text-body-md--line-height);
+  }
+  .ds-body-sm {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: var(--text-body-sm);
+    line-height: var(--text-body-sm--line-height);
+  }
+  .ds-cap-label {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: var(--text-cap-label);
+    line-height: var(--text-cap-label--line-height);
+    letter-spacing: var(--text-cap-label--letter-spacing);
+    text-transform: uppercase;
+  }
+  .ds-cap-micro {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: var(--text-cap-micro);
+    line-height: var(--text-cap-micro--line-height);
+    letter-spacing: var(--text-cap-micro--letter-spacing);
+    text-transform: uppercase;
+  }
+
+  /* The pill, tab and call-to-action label role at 12, 14 and 16px. Bold
+     and uppercase are the majority convention, so the minority composes
+     `normal-case` or `font-semibold` on top. There is deliberately no
+     line-height here: call sites split between an explicit leading-* and
+     the browser default, so leaving it alone moves no pixels. */
+  .ds-ui-accent-sm {
+    font-family: var(--font-ui-accent);
+    font-weight: 700;
+    font-size: var(--text-ui-accent-sm);
+    letter-spacing: var(--text-ui-accent-sm--letter-spacing);
+    text-transform: uppercase;
+  }
+  .ds-ui-accent-md {
+    font-family: var(--font-ui-accent);
+    font-weight: 700;
+    font-size: var(--text-ui-accent-md);
+    letter-spacing: var(--text-ui-accent-md--letter-spacing);
+    text-transform: uppercase;
+  }
+  .ds-ui-accent-lg {
+    font-family: var(--font-ui-accent);
+    font-weight: 700;
+    font-size: var(--text-ui-accent-lg);
+    letter-spacing: var(--text-ui-accent-lg--letter-spacing);
+    text-transform: uppercase;
+  }
+
+  /* A single-axis, family-agnostic utility: the cap-label size and line
+     height without its family, weight, case or tracking. For 11px copy
+     that must not be forced to uppercase. A call site with no explicit
+     line-height picks up 16px instead of the browser default of 1.5. */
+  .ds-text-11 {
+    font-size: var(--text-cap-label);
+    line-height: var(--text-cap-label--line-height);
+  }
+
+  /* Reading content at 16px / 24px, light. The family is not bundled: apply
+     the reading font separately alongside this class. */
+  .ds-body-reading {
+    font-weight: 300;
+    font-size: var(--text-reading-body);
+    line-height: var(--text-reading-body--line-height);
+  }
+}
+
+/* Paper grain: a seamlessly tileable 160px white-with-alpha image tile.
+   The package ships it as assets/paper-grain.webp; copy it into the app's
+   public folder at textures/paper-grain.webp (see docs/paper-grain.md) so
+   it is served at the URL below, or point the variable at another path
+   with an unlayered override. Subtle by design; the strength
+   lives in the baked alpha of the tile, not here. Used by content cards
+   (.card-fx) only; glass surfaces carry no grain. Plain CSS, so it costs
+   one small decoded image and no WebGL. This rule is unlayered. */
+:root {
+  --texture-paper-grain: url("/textures/paper-grain.webp");
+  --texture-paper-grain-size: 160px 160px;
+}
+
+/*
+ * Compound glass and paper surface classes. They bundle several theme
+ * tokens into reusable combinations; a stylesheet rule cannot be expressed
+ * as a single token. Only the standard `backdrop-filter` is written, never
+ * a hand-authored `-webkit-backdrop-filter` of the same value: Lightning
+ * CSS's minifier can drop the standard property when a vendor-prefixed twin
+ * sits beside it, so the prefixed line has to come from autoprefixing.
+ */
+
+/* A bottom sheet's full-screen dimming scrim. */
+.scrim-modal {
+  background-image: var(--gradient-scrim-modal);
+  backdrop-filter: blur(var(--blur-scrim));
+}
+
+/* The under-blur strip beneath a floating bottom bar. */
+.scrim-footer {
+  background-image: var(--gradient-scrim-footer);
+  backdrop-filter: blur(var(--blur-lg));
+}
+
+/* The under-blur strip behind a fixed, transparent header: the
+   top-anchored mirror of .scrim-footer at the same strength. */
+.scrim-header {
+  background-image: var(--gradient-scrim-header);
+  backdrop-filter: blur(var(--blur-lg));
+}
+
+/* A bottom-sheet container, or a segmented-control background. Fill and
+   blur have their own tokens (surface-glass, blur-glass), separate from the
+   shared blur tokens, so changing those cannot weaken it; keep the blur at
+   6px or more. Border color and opacity differ between the two uses, so
+   apply border-* utilities at the call site. */
+.surface-glass {
+  background-color: var(--color-surface-glass);
+  backdrop-filter: blur(var(--blur-glass));
+}
+
+/* Interactive input components: buttons, icon buttons, the chrome that owns
+   a text field's visible box, segmented tabs. Not cards. The fill is
+   whatever the component already has; blur only shows through a
+   translucent one. Put it on the element that owns the visible box. */
+.control-glass {
+  backdrop-filter: blur(var(--blur-control));
+}
+
+/* Card-style accordion open state. Three stacked background layers, with
+   `background-clip` painting the fill and the border gradient apart:
+   - the accent band, clipped to the padding box;
+   - an opaque base-surface layer, which is the load-bearing middle one: the
+     border gradient paints the whole border box, so without an opaque layer
+     between them it would show straight through the translucent band;
+   - the nav-pill border gradient, clipped to the border box.
+   Pair with `border border-transparent` at the call site, or the actual
+   border color paints over the gradient. A solid color has to be written as
+   a gradient to act as a background-image layer. */
+.accordion-open-glass {
+  background-image:
+    var(--gradient-accent-band-dark),
+    linear-gradient(var(--color-surface-base), var(--color-surface-base)),
+    var(--gradient-nav-pill-border);
+  background-origin: border-box;
+  background-clip: padding-box, padding-box, border-box;
+}
+
+/* A card or row header, raised one level off the black base. */
+.surface-raised {
+  background-color: var(--elevation-glass-raised);
+}
+
+/* Content nested one level further inside a raised card: one step subtler
+   than .surface-raised, never the same opacity. */
+.surface-nested {
+  background-color: var(--elevation-glass-nested);
+}
+
+/* Content cards: paper grain, plus, on a mouse or pen and never touch, a
+   soft light that follows the pointer and a subtle credit-card tilt toward
+   it. The class is CSS only. A controller script writes --fx-x and --fx-y
+   (light position, percent) and eases --fx-rx and --fx-ry (tilt, degrees)
+   and --fx-glow (light strength, 0 to 1), and sets `data-fx-live` while the
+   pointer is on the card and `data-fx-settling` while the tilt eases back to
+   flat, on the one card involved. A card needs nothing but this class.
+
+   There is no `transition` here on purpose: the controller already eases
+   every value, and a CSS transition on `transform` would re-ease each frame
+   (a laggy, rubbery tilt). The light is `opacity: var(--fx-glow)` because a
+   script cannot reach a pseudo-element.
+
+   Layering: `isolation: isolate` makes the card its own stacking context, so
+   the `::before` sheen at z-index -1 paints above the card's own fill and
+   grain but below its content, and `pointer-events: none` keeps it from
+   catching a tap. A card at rest has no transform, so no permanent
+   compositor layer per card in a long list; the tilt exists only while
+   `data-fx-live` or `data-fx-settling` is set, and `z-index: 1` lifts the
+   live card over its neighbours. Only `background-image` is set, never a
+   color, so it composes with a background-color utility. */
+.card-fx {
+  position: relative;
+  isolation: isolate;
+  background-image: var(--texture-paper-grain);
+  background-size: var(--texture-paper-grain-size);
+  --fx-x: 50%;
+  --fx-y: 50%;
+  --fx-rx: 0deg;
+  --fx-ry: 0deg;
+  --fx-glow: 0;
+}
+.card-fx::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--fx-glow);
+  background-image: radial-gradient(
+    circle at var(--fx-x) var(--fx-y),
+    color-mix(in srgb, var(--color-content-primary) var(--card-fx-sheen-strength), transparent),
+    transparent var(--card-fx-sheen-reach)
+  );
+}
+.card-fx[data-fx-live] {
+  z-index: 1;
+  will-change: transform;
+}
+.card-fx[data-fx-live],
+.card-fx[data-fx-settling] {
+  transform: perspective(var(--card-fx-perspective)) rotateX(var(--fx-rx)) rotateY(var(--fx-ry));
+}
+
+/* An expanded accordion keeps .accordion-open-glass's layers and their
+   clip and origin, and gains the grain. The grain sits above the opaque
+   base layer and below the accent band, so it reads as the card's paper with
+   the glow over it, the same relationship a closed card has. */
+.card-fx.accordion-open-glass {
+  background-image:
+    var(--gradient-accent-band-dark),
+    var(--texture-paper-grain),
+    linear-gradient(var(--color-surface-base), var(--color-surface-base)),
+    var(--gradient-nav-pill-border);
+  background-size: auto, var(--texture-paper-grain-size), auto, auto;
+  background-origin: border-box, padding-box, border-box, border-box;
+  background-clip: padding-box, padding-box, padding-box, border-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* The grain is static and stays; the light and the tilt go. */
+  .card-fx::before {
+    display: none;
+  }
+  .card-fx[data-fx-live],
+  .card-fx[data-fx-settling] {
+    transform: none;
+    will-change: auto;
+  }
+}
+
+/* Zero-radius override for a component stacked inside a multi-component
+   grouped container. The container owns the visible corner radius (paired
+   with `overflow-hidden` to clip its children to that shape); a component
+   keeps its own `rounded-*` shape only when used on its own. Unlayered so
+   it always beats a component's own layered radius utility, regardless of
+   class order at the call site. */
+.no-radius {
+  border-radius: 0;
+}
+
+/* Groups. Each kind owns exactly one gap and nothing else:
+   - .component-group: same-kind siblings read as one unit (a card list or
+     grid). Gap 0; children keep their own style.
+   - .form-group: input elements grouped, with or without other element
+     types. Gap 2px.
+   Unlayered like .no-radius, so a stray `gap-*` utility at a call site
+   cannot override the group's gap. `.form-group-joined` is the joined-form
+   shape: the container owns the corner radius (the caller supplies it) and
+   clips its children to it; direct children are squared. Leave it off for
+   a form group with its own pill chrome, such as segmented tabs. */
+.component-group {
+  gap: var(--group-gap-component);
+}
+.form-group {
+  gap: var(--group-gap-form);
+}
+.form-group-joined {
+  overflow: hidden;
+}
+.form-group-joined > * {
+  border-radius: 0;
+}
+
+/* Tables. A real <table> dressed as a quiet list: thin dividers above, between
+   and below the rows, no vertical rules, no fills. Header cells take the
+   caption-label voice; body cells read at body-md.
+   - .ds-table-scroll: optional wrapper that scrolls a wide table sideways
+     instead of widening the page.
+   - .ds-table: the table itself.
+   - .ds-table-label-first: a modifier that turns the first column into a
+     fixed-width muted label column (a timecode, a date, a short key) beside
+     the text columns.
+   Classes sit in `@layer components` like the ds-* text styles, so a caller's
+   plain utility (a color, a weight) still wins on the one property it names.
+   Colors come from tokens only; the divider is the light stroke at low alpha. */
+@layer components {
+  .ds-table-scroll {
+    overflow-x: auto;
+    margin-bottom: 1rem;
+  }
+  .ds-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    border-block: 1px solid color-mix(in srgb, var(--color-stroke-light) 20%, transparent);
+    font-family: var(--font-body);
+    font-size: var(--text-body-md);
+    line-height: var(--text-body-md--line-height);
+    color: var(--color-content-primary);
+  }
+  .ds-table th,
+  .ds-table td {
+    padding: 0.75rem 1rem 0.75rem 0;
+    vertical-align: top;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-stroke-light) 20%, transparent);
+  }
+  .ds-table tbody tr:last-child > th,
+  .ds-table tbody tr:last-child > td {
+    border-bottom: 0;
+  }
+  .ds-table th {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: var(--text-cap-label);
+    line-height: var(--text-cap-label--line-height);
+    letter-spacing: var(--text-cap-label--letter-spacing);
+    text-transform: uppercase;
+    color: var(--color-content-tertiary);
+  }
+  .ds-table th:last-child,
+  .ds-table td:last-child {
+    padding-right: 0;
+  }
+  .ds-table-label-first th:first-child,
+  .ds-table-label-first td:first-child {
+    width: 7rem;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: var(--text-cap-label);
+    line-height: var(--text-cap-label--line-height);
+    letter-spacing: var(--text-cap-label--letter-spacing);
+    text-transform: uppercase;
+    color: var(--color-content-tertiary);
+  }
+}
+
+/* Sheet close pill. The floating pill that dismisses a sheet, whatever word it
+   carries: a high-emphasis inverted pill that stays slim, so the sheet keeps
+   the room. Pair it with a ds-* text style. The ::before is the touch area: it
+   grows the tap target to 44px above and below without taking layout height,
+   and does nothing once the pill itself is that tall. In `@layer components`,
+   so a caller's plain utility still wins on the one property it names. */
+@layer components {
+  .ds-sheet-close {
+    position: relative;
+    padding: 0.25rem 1rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface-pill-light);
+    color: var(--color-content-primary-inv);
+  }
+  .ds-sheet-close::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: min(0px, calc((100% - 2.75rem) / 2));
+    bottom: min(0px, calc((100% - 2.75rem) / 2));
+  }
+}
+
+/* Sheet content inset and automatic height. `ds-sheet-inset` puts the one shared
+   side inset on a sheet's content. `ds-sheet-auto` lets the sheet card take its
+   height from its content, up to the regular maximum; `ds-sheet-auto-tall` is
+   the same with the tall maximum. Both stop at their maximum and set
+   `min-height: 0`, so a flex column inside can scroll its own overflow instead
+   of pushing the card past the screen. In `@layer components`, so a caller's
+   plain utility still wins on the one property it names. */
+@layer components {
+  .ds-sheet-inset {
+    padding-inline: var(--sheet-inset);
+  }
+  .ds-sheet-auto,
+  .ds-sheet-auto-tall {
+    height: auto;
+    min-height: 0;
+  }
+  .ds-sheet-auto {
+    max-height: var(--sheet-max-height);
+  }
+  .ds-sheet-auto-tall {
+    max-height: var(--sheet-max-height-tall);
+  }
+}
+
+/* Light-sweep capability: a light band a script moves left to right across
+   whatever `.light-sweep-host` it is dropped into. The host supplies the
+   positioning context and clips the band to its own shape; `.light-sweep`
+   is moved with `transform` only, never a CSS transition or animation, so
+   the script is its sole owner. At rest it sits fully offscreen and
+   invisible. */
+.light-sweep-host {
+  position: relative;
+  overflow: hidden;
+}
+.light-sweep {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 60%;
+  background-image: var(--gradient-light-sweep);
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+
+/* Loading placeholder shimmer. The base fill stays a utility at the call
+   site (for example `bg-content-tertiary/20`); this class only adds a soft
+   highlight that sweeps across it. The sweep is a `transform` on a
+   pseudo-element, so it runs on the compositor and never repaints the page
+   (a background-position animation would repaint every frame). Pure CSS on
+   purpose: a loader must move before scripts load and while the main thread
+   is busy. The highlight is the primary content color at low alpha, never a
+   hex. Reduced motion removes the sweep and leaves the flat fill. */
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    100deg,
+    transparent 20%,
+    color-mix(in srgb, var(--color-content-primary) 9%, transparent) 50%,
+    transparent 80%
+  );
+  transform: translateX(-100%);
+  animation: skeleton-shimmer-sweep var(--motion-duration-shimmer) ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes skeleton-shimmer-sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer::after {
+    display: none;
+  }
+}
+
+/* Form-field floor. No text field may ever zoom the page on focus: iOS
+   Safari and Android Chrome auto-zoom any focused field whose computed font
+   size is under 16px, so on touch devices every field takes the field-size
+   token (never below 1rem). `!important` is deliberate: it must beat any
+   ds-* or text-* utility. A field designed smaller than 16px should scale
+   a 16px element down inside a clipped wrapper, so this floor never fights
+   it. Text fields draw no focus ring; buttons, links and tiles do. */
+@media (hover: none) and (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: var(--text-field) !important;
+  }
+}
+
+/* Toggle buttons: a view switch, a filter, a tab, one of a set. The chosen one is marked by an outline and text in
+   the primary content color, with no fill. The state is read from the element itself (aria-pressed or
+   aria-selected), so what is seen and what is announced cannot differ. The border is always there, transparent
+   until chosen, so nothing moves on selection. Set the shape at the call site. */
+@layer components {
+  .ds-toggle {
+    border: 1px solid transparent;
+    color: var(--color-content-secondary);
+  }
+  .ds-toggle:hover {
+    color: var(--color-content-primary);
+    background-color: var(--elevation-glass-nested);
+  }
+  .ds-toggle[aria-pressed="true"],
+  .ds-toggle[aria-selected="true"] {
+    border-color: var(--color-content-primary);
+    color: var(--color-content-primary);
+  }
+}
+
+/* The scrim behind every native dialog, sheets built on one included: the same blur as .scrim-modal, so nothing has
+   to be said at the call site. */
+@layer components {
+  dialog::backdrop {
+    background-color: var(--color-surface-glass);
+    backdrop-filter: blur(var(--blur-scrim));
+  }
+}
+
+/* Toggle switch: a button with role="switch". aria-checked says on; aria-invalid="true" is the error state, which sits
+   at the on side in red. */
+@layer components {
+  .ds-switch {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    width: 52px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-toggle-track-off);
+    cursor: pointer;
+  }
+  .ds-switch::after {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    width: 24px;
+    height: 14px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-toggle-thumb);
+    transition: translate 0.2s ease, background-color 0.2s ease;
+  }
+  .ds-switch[aria-checked="true"] {
+    background-color: var(--color-toggle-track-on);
+  }
+  .ds-switch[aria-checked="true"]::after {
+    translate: 18px;
+    background-color: var(--color-toggle-thumb-on);
+  }
+  .ds-switch[aria-invalid="true"] {
+    background-color: var(--color-toggle-track-error);
+  }
+  .ds-switch[aria-invalid="true"]::after {
+    translate: 18px;
+    background-color: var(--color-toggle-thumb);
+  }
+  .ds-switch:disabled {
+    cursor: default;
+    opacity: 0.4;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-switch::after { transition: none; }
+  }
+}
+
+/* Status strip: a quiet bar across the top that says something is happening, such as an update. The tone is its
+   category: the accent for good news (the default), caution for something that will interrupt, critical for a
+   failure, neutral for plain information. The words must say the same; colour never says it alone. */
+@layer components {
+  .ds-strip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--color-stroke-subtle);
+    background-color: color-mix(in srgb, var(--color-action-primary) 12%, transparent);
+    color: var(--color-content-primary);
+  }
+  .ds-strip[data-tone="caution"] {
+    background-color: color-mix(in srgb, var(--color-info-warning) 12%, transparent);
+  }
+  .ds-strip[data-tone="critical"] {
+    background-color: color-mix(in srgb, var(--color-info-critical) 12%, transparent);
+  }
+  .ds-strip[data-tone="neutral"] {
+    background-color: color-mix(in srgb, var(--color-content-tertiary) 12%, transparent);
+  }
+}
 /* The Camo theme: the whole page wears it. Camo's own tokens are put in front of this sheet when the page is built. */
 /* Jura for titles, Crimson Pro for text: both OFL, copied next to this page by pnpm site:build. */
 @font-face { font-family: 'Jura'; font-style: normal; font-weight: 300 700; font-display: swap; src: url('fonts/Jura.ttf') format('truetype'); }
@@ -238,14 +1252,39 @@ section h2 { margin: 0 0 24px; text-align: center; font-size: clamp(1.15rem, 2.5
 .body .stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; margin: 0; font-size: 0.8rem; line-height: 1.5; color: var(--color-content-secondary); }
 .stats span { white-space: nowrap; }
 
-/* The changelog: its button sits above the card's link, and its window scrolls inside itself. */
+/* The changelog's button sits above the card's link. */
 .log { position: relative; z-index: var(--z-index-raised); min-height: 44px; min-width: 44px; padding: 0 12px; font: 700 0.85rem var(--font-display); color: var(--color-action-primary); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.changes { width: min(560px, calc(100vw - 24px)); max-height: 85vh; max-height: 85dvh; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px 16px; text-align: left; overflow-wrap: anywhere; color: var(--color-content-primary); background: var(--color-surface-primary); border: 1px solid var(--color-stroke-hard); border-radius: var(--radius-lg); }
-.changes::backdrop { background: color-mix(in srgb, var(--color-surface-base) 80%, transparent); }
-.changes form { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; background: var(--color-surface-primary); }
-.changes h2 { margin: 0; font-size: 1.15rem; line-height: 1.2; }
-.changes form button { flex: none; min-height: 44px; padding: 0 16px; font: 700 0.85rem var(--font-display); color: var(--color-action-primary-ink); background: var(--color-action-primary); border: 0; border-radius: var(--radius-pill); cursor: pointer; }
-.changes details { border-top: 1px solid var(--color-stroke-subtle); }
+
+/* The changelog's bottom sheet. Scrim, glass card, Close pill and open fold are Camo's classes (camo-base.css); this
+   only places them: the pill floating over a card that rises from the bottom, 480px wide where there is room. */
+html:has(.changes[open]), html:has(.changes[open]) body { overflow: hidden; }
+html:has(.changes[open]) { scrollbar-gutter: stable; }
+.changes { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: transparent; color: var(--color-content-primary); }
+.changes[open] { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.changes::backdrop { background: transparent; backdrop-filter: none; }
+.changes-scrim { position: absolute; inset: 0; touch-action: none; opacity: 0; }
+.changes-panel { position: relative; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; max-width: 480px; max-height: 100%; min-height: 0; padding: 12px 0 24px; transform: translateY(100%); opacity: 0; }
+.changes-panel form { display: flex; margin: 0; }
+.changes .ds-sheet-close { border: 0; cursor: pointer; }
+.changes-card { box-sizing: border-box; width: 100%; overflow-y: auto; overscroll-behavior: contain; padding-block: 24px 32px; text-align: left; overflow-wrap: anywhere; border: 0 solid color-mix(in srgb, var(--color-stroke-light) 32%, transparent); border-top-width: 1px; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+@media (min-width: 768px) { .changes-card { border-width: 1px; border-radius: var(--radius-lg); } }
+.changes[open] .changes-scrim { opacity: 1; }
+.changes[open] .changes-panel { transform: none; opacity: 1; }
+@starting-style {
+  .changes[open] .changes-scrim { opacity: 0; }
+  .changes[open] .changes-panel { transform: translateY(100%); opacity: 0; }
+}
+/* Camo's sheet timing: the scrim leads in and leaves last, the card follows it by the stagger. */
+@media (prefers-reduced-motion: no-preference) {
+  .changes { transition: display var(--motion-duration-scrim) allow-discrete, overlay var(--motion-duration-scrim) allow-discrete; }
+  .changes-scrim { transition: opacity var(--motion-duration-scrim) var(--motion-easing-standard) var(--motion-delay-sheet-stagger); }
+  .changes[open] .changes-scrim { transition-delay: 0s; }
+  .changes-panel { transition: transform var(--motion-duration-sheet) var(--motion-easing-standard), opacity var(--motion-duration-sheet) var(--motion-easing-standard); }
+  .changes[open] .changes-panel { transition-delay: var(--motion-delay-sheet-stagger); }
+}
+.changes h2 { margin: 0 0 16px; font-size: 1.15rem; line-height: 1.2; text-align: center; }
+.changes details { margin-bottom: 8px; padding: 0 12px; border: 1px solid var(--color-stroke-subtle); border-radius: var(--radius-sm); }
+.changes details.accordion-open-glass { border-color: transparent; }
 /* A list item keeps the fold arrow; the padding makes the 44 px tap target. */
 .changes summary { padding: 11px 0; font: 700 0.95rem/22px var(--font-display); cursor: pointer; }
 .changes h3 { margin: 8px 0 4px; font-size: 0.85rem; color: var(--color-content-secondary); }
@@ -599,8 +1638,12 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 </section>
 </main>
 <dialog class="changes" id="log-blackjack-demo" aria-labelledby="log-blackjack-demo-title">
-<form method="dialog"><h2 id="log-blackjack-demo-title">Blackjack Basic: changelog</h2><button autofocus>Close</button></form>
-<details open>
+<div class="scrim-modal changes-scrim" aria-hidden="true"></div>
+<div class="changes-panel">
+<form method="dialog"><button class="control-glass ds-ui-accent-md ds-sheet-close" autofocus>Close</button></form>
+<div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
+<h2 id="log-blackjack-demo-title">Blackjack Basic: changelog</h2>
+<details name="log-blackjack-demo" class="accordion-open-glass" open>
 <summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -608,7 +1651,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The Camo theme switch is gone for now.</li>
 </ul>
 </details>
-<details>
+<details name="log-blackjack-demo">
 <summary>0.87.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -616,7 +1659,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The cards panel, result banner and bet circle have it too.</li>
 </ul>
 </details>
-<details>
+<details name="log-blackjack-demo">
 <summary>0.85.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -625,14 +1668,14 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>An <strong>Events</strong> tile appears on the menu while something is running.</li>
 </ul>
 </details>
-<details>
+<details name="log-blackjack-demo">
 <summary>0.84.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The play screen has been redrawn, with the main controls under your thumbs.</li>
 </ul>
 </details>
-<details>
+<details name="log-blackjack-demo">
 <summary>0.83.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -641,14 +1684,14 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>New table: chips and bet at the top, Menu bottom left, your bet and Deal bottom right.</li>
 </ul>
 </details>
-<details>
+<details name="log-blackjack-demo">
 <summary>0.79.1 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>Games named "Demo" are now called "Basic". Your saves are unchanged.</li>
 </ul>
 </details>
-<details>
+<details name="log-blackjack-demo">
 <summary>0.78.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -656,49 +1699,49 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Two new transitions: blast doors and camera iris.</li>
 </ul>
 </details>
-<details>
+<details name="log-blackjack-demo">
 <summary>0.77.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>The game now has sounds, with <strong>Sound: on / off</strong> on the menu.</li>
 </ul>
 </details>
-<details>
+<details name="log-blackjack-demo">
 <summary>0.75.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The screen transition now starts once the new screen is ready.</li>
 </ul>
 </details>
-<details>
+<details name="log-blackjack-demo">
 <summary>0.75.0 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The screen transition is now a see-through video: bullet holes through a steel plate, which then blows open.</li>
 </ul>
 </details>
-<details>
+<details name="log-blackjack-demo">
 <summary>0.74.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
 </ul>
 </details>
-<details>
+<details name="log-blackjack-demo">
 <summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
 </ul>
 </details>
-<details>
+<details name="log-blackjack-demo">
 <summary>0.61.0 · <time datetime="2026-12-21">21 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>Looks: change the table, card faces, card backs and chips from the menu.</li>
 </ul>
 </details>
-<details>
+<details name="log-blackjack-demo">
 <summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -706,17 +1749,16 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
 </ul>
 </details>
-<details>
-<summary>0.56.0 · <time datetime="2026-12-19">19 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>The start menu has <strong>Support on Patreon</strong> and <strong>Back to games</strong>, which asks to save first.</li>
-</ul>
-</details>
+</div>
+</div>
 </dialog>
 <dialog class="changes" id="log-bridges-demo" aria-labelledby="log-bridges-demo-title">
-<form method="dialog"><h2 id="log-bridges-demo-title">Bridges Basic: changelog</h2><button autofocus>Close</button></form>
-<details open>
+<div class="scrim-modal changes-scrim" aria-hidden="true"></div>
+<div class="changes-panel">
+<form method="dialog"><button class="control-glass ds-ui-accent-md ds-sheet-close" autofocus>Close</button></form>
+<div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
+<h2 id="log-bridges-demo-title">Bridges Basic: changelog</h2>
+<details name="log-bridges-demo" class="accordion-open-glass" open>
 <summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -724,21 +1766,21 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The Camo theme switch is gone for now.</li>
 </ul>
 </details>
-<details>
+<details name="log-bridges-demo">
 <summary>0.87.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>A new drawn look: menus, buttons, pop-ups and counters in dark lacquer with brass and gold.</li>
 </ul>
 </details>
-<details>
+<details name="log-bridges-demo">
 <summary>0.84.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The play screen has been redrawn, with the main controls under your thumbs.</li>
 </ul>
 </details>
-<details>
+<details name="log-bridges-demo">
 <summary>0.83.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -746,14 +1788,14 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The shop, your cards, the gallery, the season ladder and rewards share one screen design with tabs.</li>
 </ul>
 </details>
-<details>
+<details name="log-bridges-demo">
 <summary>0.79.1 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>Games named "Demo" are now called "Basic". Your saves are unchanged.</li>
 </ul>
 </details>
-<details>
+<details name="log-bridges-demo">
 <summary>0.78.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -761,42 +1803,42 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Two new transitions: blast doors and camera iris.</li>
 </ul>
 </details>
-<details>
+<details name="log-bridges-demo">
 <summary>0.77.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>The game now has sounds, with <strong>Sound: on / off</strong> on the menu.</li>
 </ul>
 </details>
-<details>
+<details name="log-bridges-demo">
 <summary>0.75.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The screen transition now starts once the new screen is ready.</li>
 </ul>
 </details>
-<details>
+<details name="log-bridges-demo">
 <summary>0.75.0 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The screen transition is now a see-through video: bullet holes through a steel plate, which then blows open.</li>
 </ul>
 </details>
-<details>
+<details name="log-bridges-demo">
 <summary>0.74.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
 </ul>
 </details>
-<details>
+<details name="log-bridges-demo">
 <summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
 </ul>
 </details>
-<details>
+<details name="log-bridges-demo">
 <summary>0.71.0 · <time datetime="2026-12-22">22 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -804,10 +1846,16 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>A guided first game, replayable from <strong>Guide</strong> on the menu.</li>
 </ul>
 </details>
+</div>
+</div>
 </dialog>
 <dialog class="changes" id="log-chess-demo" aria-labelledby="log-chess-demo-title">
-<form method="dialog"><h2 id="log-chess-demo-title">Chess Basic: changelog</h2><button autofocus>Close</button></form>
-<details open>
+<div class="scrim-modal changes-scrim" aria-hidden="true"></div>
+<div class="changes-panel">
+<form method="dialog"><button class="control-glass ds-ui-accent-md ds-sheet-close" autofocus>Close</button></form>
+<div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
+<h2 id="log-chess-demo-title">Chess Basic: changelog</h2>
+<details name="log-chess-demo" class="accordion-open-glass" open>
 <summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -815,21 +1863,21 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The Camo theme switch is gone for now.</li>
 </ul>
 </details>
-<details>
+<details name="log-chess-demo">
 <summary>0.87.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>A new drawn look: menus, buttons, pop-ups and counters in dark lacquer with brass and gold.</li>
 </ul>
 </details>
-<details>
+<details name="log-chess-demo">
 <summary>0.84.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The play screen has been redrawn, with the main controls under your thumbs.</li>
 </ul>
 </details>
-<details>
+<details name="log-chess-demo">
 <summary>0.83.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -837,14 +1885,14 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The shop, your cards, the gallery, the season ladder and rewards share one screen design with tabs.</li>
 </ul>
 </details>
-<details>
+<details name="log-chess-demo">
 <summary>0.79.1 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>Games named "Demo" are now called "Basic". Your saves are unchanged.</li>
 </ul>
 </details>
-<details>
+<details name="log-chess-demo">
 <summary>0.78.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -852,7 +1900,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Two new transitions: blast doors and camera iris.</li>
 </ul>
 </details>
-<details>
+<details name="log-chess-demo">
 <summary>0.77.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -860,42 +1908,42 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Fixed: the <strong>Menu</strong> button on the board opened the New game page.</li>
 </ul>
 </details>
-<details>
+<details name="log-chess-demo">
 <summary>0.75.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The screen transition now starts once the new screen is ready.</li>
 </ul>
 </details>
-<details>
+<details name="log-chess-demo">
 <summary>0.75.0 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The screen transition is now a see-through video: bullet holes through a steel plate, which then blows open.</li>
 </ul>
 </details>
-<details>
+<details name="log-chess-demo">
 <summary>0.74.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
 </ul>
 </details>
-<details>
+<details name="log-chess-demo">
 <summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
 </ul>
 </details>
-<details>
+<details name="log-chess-demo">
 <summary>0.65.0 · <time datetime="2026-12-21">21 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>Looks: a <strong>Looks</strong> button on the menu changes colours and pieces.</li>
 </ul>
 </details>
-<details>
+<details name="log-chess-demo">
 <summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -903,17 +1951,16 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
 </ul>
 </details>
-<details>
-<summary>0.56.0 · <time datetime="2026-12-19">19 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>The start menu has <strong>Support on Patreon</strong> and <strong>Back to games</strong>, which asks to save first.</li>
-</ul>
-</details>
+</div>
+</div>
 </dialog>
 <dialog class="changes" id="log-first-novel" aria-labelledby="log-first-novel-title">
-<form method="dialog"><h2 id="log-first-novel-title">First Novel: changelog</h2><button autofocus>Close</button></form>
-<details open>
+<div class="scrim-modal changes-scrim" aria-hidden="true"></div>
+<div class="changes-panel">
+<form method="dialog"><button class="control-glass ds-ui-accent-md ds-sheet-close" autofocus>Close</button></form>
+<div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
+<h2 id="log-first-novel-title">First Novel: changelog</h2>
+<details name="log-first-novel" class="accordion-open-glass" open>
 <summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -921,21 +1968,21 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The Camo theme switch is gone for now.</li>
 </ul>
 </details>
-<details>
+<details name="log-first-novel">
 <summary>0.87.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>A new drawn look: menus, buttons, pop-ups and counters in dark lacquer with brass and gold.</li>
 </ul>
 </details>
-<details>
+<details name="log-first-novel">
 <summary>0.84.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The play screen has been redrawn, with the main controls under your thumbs.</li>
 </ul>
 </details>
-<details>
+<details name="log-first-novel">
 <summary>0.83.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -943,14 +1990,14 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The shop, your cards, the gallery, the season ladder and rewards share one screen design with tabs.</li>
 </ul>
 </details>
-<details>
+<details name="log-first-novel">
 <summary>0.79.1 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>Games named "Demo" are now called "Basic". Your saves are unchanged.</li>
 </ul>
 </details>
-<details>
+<details name="log-first-novel">
 <summary>0.78.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -958,56 +2005,56 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Two new transitions: blast doors and camera iris.</li>
 </ul>
 </details>
-<details>
+<details name="log-first-novel">
 <summary>0.77.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>The game now has sounds, with <strong>Sound: on / off</strong> on the menu.</li>
 </ul>
 </details>
-<details>
+<details name="log-first-novel">
 <summary>0.75.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The screen transition now starts once the new screen is ready.</li>
 </ul>
 </details>
-<details>
+<details name="log-first-novel">
 <summary>0.75.0 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The screen transition is now a see-through video: bullet holes through a steel plate, which then blows open.</li>
 </ul>
 </details>
-<details>
+<details name="log-first-novel">
 <summary>0.74.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
 </ul>
 </details>
-<details>
+<details name="log-first-novel">
 <summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
 </ul>
 </details>
-<details>
+<details name="log-first-novel">
 <summary>0.67.2 · <time datetime="2026-12-22">22 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>The age question before the story is gone.</li>
 </ul>
 </details>
-<details>
+<details name="log-first-novel">
 <summary>0.66.0 · <time datetime="2026-12-21">21 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>Looks: pick a new set of colours from the menu.</li>
 </ul>
 </details>
-<details>
+<details name="log-first-novel">
 <summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -1015,31 +2062,30 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
 </ul>
 </details>
-<details>
-<summary>0.56.0 · <time datetime="2026-12-19">19 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>The start menu has <strong>Support on Patreon</strong> and <strong>Back to games</strong>, which asks to save first.</li>
-</ul>
-</details>
+</div>
+</div>
 </dialog>
 <dialog class="changes" id="log-godot-robot" aria-labelledby="log-godot-robot-title">
-<form method="dialog"><h2 id="log-godot-robot-title">Godot Robot: changelog</h2><button autofocus>Close</button></form>
-<details open>
+<div class="scrim-modal changes-scrim" aria-hidden="true"></div>
+<div class="changes-panel">
+<form method="dialog"><button class="control-glass ds-ui-accent-md ds-sheet-close" autofocus>Close</button></form>
+<div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
+<h2 id="log-godot-robot-title">Godot Robot: changelog</h2>
+<details name="log-godot-robot" class="accordion-open-glass" open>
 <summary>0.84.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The play screen has been redrawn, with the main controls under your thumbs.</li>
 </ul>
 </details>
-<details>
+<details name="log-godot-robot">
 <summary>0.79.1 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>Games named "Demo" are now called "Basic". Your saves are unchanged.</li>
 </ul>
 </details>
-<details>
+<details name="log-godot-robot">
 <summary>0.78.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -1047,49 +2093,49 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Two new transitions: blast doors and camera iris.</li>
 </ul>
 </details>
-<details>
+<details name="log-godot-robot">
 <summary>0.77.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>Eight new sounds in place of three beeps.</li>
 </ul>
 </details>
-<details>
+<details name="log-godot-robot">
 <summary>0.75.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The screen transition now starts once the new screen is ready.</li>
 </ul>
 </details>
-<details>
+<details name="log-godot-robot">
 <summary>0.75.0 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The screen transition is now a see-through video: bullet holes through a steel plate, which then blows open.</li>
 </ul>
 </details>
-<details>
+<details name="log-godot-robot">
 <summary>0.74.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
 </ul>
 </details>
-<details>
+<details name="log-godot-robot">
 <summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
 </ul>
 </details>
-<details>
+<details name="log-godot-robot">
 <summary>0.66.0 · <time datetime="2026-12-21">21 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>Looks: pick a new set of colours from the menu.</li>
 </ul>
 </details>
-<details>
+<details name="log-godot-robot">
 <summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -1097,17 +2143,16 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
 </ul>
 </details>
-<details>
-<summary>0.56.0 · <time datetime="2026-12-19">19 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>The start menu has <strong>Support on Patreon</strong> and <strong>Back to games</strong>, which asks to save first.</li>
-</ul>
-</details>
+</div>
+</div>
 </dialog>
 <dialog class="changes" id="log-home-decor-demo" aria-labelledby="log-home-decor-demo-title">
-<form method="dialog"><h2 id="log-home-decor-demo-title">Home Decor Basic: changelog</h2><button autofocus>Close</button></form>
-<details open>
+<div class="scrim-modal changes-scrim" aria-hidden="true"></div>
+<div class="changes-panel">
+<form method="dialog"><button class="control-glass ds-ui-accent-md ds-sheet-close" autofocus>Close</button></form>
+<div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
+<h2 id="log-home-decor-demo-title">Home Decor Basic: changelog</h2>
+<details name="log-home-decor-demo" class="accordion-open-glass" open>
 <summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1115,21 +2160,21 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The Camo theme switch is gone for now.</li>
 </ul>
 </details>
-<details>
+<details name="log-home-decor-demo">
 <summary>0.87.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>A new drawn look: menus, buttons, pop-ups and counters in dark lacquer with brass and gold.</li>
 </ul>
 </details>
-<details>
+<details name="log-home-decor-demo">
 <summary>0.84.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The play screen has been redrawn, with the main controls under your thumbs.</li>
 </ul>
 </details>
-<details>
+<details name="log-home-decor-demo">
 <summary>0.83.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1137,14 +2182,14 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The shop, your cards, the gallery, the season ladder and rewards share one screen design with tabs.</li>
 </ul>
 </details>
-<details>
+<details name="log-home-decor-demo">
 <summary>0.79.1 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>Games named "Demo" are now called "Basic". Your saves are unchanged.</li>
 </ul>
 </details>
-<details>
+<details name="log-home-decor-demo">
 <summary>0.78.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -1152,42 +2197,42 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Two new transitions: blast doors and camera iris.</li>
 </ul>
 </details>
-<details>
+<details name="log-home-decor-demo">
 <summary>0.77.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>The game now has sounds, with <strong>Sound: on / off</strong> on the menu.</li>
 </ul>
 </details>
-<details>
+<details name="log-home-decor-demo">
 <summary>0.75.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The screen transition now starts once the new screen is ready.</li>
 </ul>
 </details>
-<details>
+<details name="log-home-decor-demo">
 <summary>0.75.0 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The screen transition is now a see-through video: bullet holes through a steel plate, which then blows open.</li>
 </ul>
 </details>
-<details>
+<details name="log-home-decor-demo">
 <summary>0.74.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
 </ul>
 </details>
-<details>
+<details name="log-home-decor-demo">
 <summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
 </ul>
 </details>
-<details>
+<details name="log-home-decor-demo">
 <summary>0.64.0 · <time datetime="2026-12-21">21 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1196,7 +2241,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Invite friends to visit a copy of your home with a link or QR code.</li>
 </ul>
 </details>
-<details>
+<details name="log-home-decor-demo">
 <summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -1204,7 +2249,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
 </ul>
 </details>
-<details>
+<details name="log-home-decor-demo">
 <summary>0.57.0 · <time datetime="2026-12-19">19 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1212,17 +2257,16 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Orders arrive after a while, and can be cancelled for a full refund.</li>
 </ul>
 </details>
-<details>
-<summary>0.56.0 · <time datetime="2026-12-19">19 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>The start menu has <strong>Support on Patreon</strong> and <strong>Back to games</strong>, which asks to save first.</li>
-</ul>
-</details>
+</div>
+</div>
 </dialog>
 <dialog class="changes" id="log-ludo-demo" aria-labelledby="log-ludo-demo-title">
-<form method="dialog"><h2 id="log-ludo-demo-title">Ludo Basic: changelog</h2><button autofocus>Close</button></form>
-<details open>
+<div class="scrim-modal changes-scrim" aria-hidden="true"></div>
+<div class="changes-panel">
+<form method="dialog"><button class="control-glass ds-ui-accent-md ds-sheet-close" autofocus>Close</button></form>
+<div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
+<h2 id="log-ludo-demo-title">Ludo Basic: changelog</h2>
+<details name="log-ludo-demo" class="accordion-open-glass" open>
 <summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1230,14 +2274,14 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The Camo theme switch is gone for now.</li>
 </ul>
 </details>
-<details>
+<details name="log-ludo-demo">
 <summary>0.87.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>A new drawn look: menus, buttons, pop-ups and counters in dark lacquer with brass and gold.</li>
 </ul>
 </details>
-<details>
+<details name="log-ludo-demo">
 <summary>0.85.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1246,14 +2290,14 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>An <strong>Events</strong> tile appears on the menu while something is running.</li>
 </ul>
 </details>
-<details>
+<details name="log-ludo-demo">
 <summary>0.84.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The play screen has been redrawn, with the main controls under your thumbs.</li>
 </ul>
 </details>
-<details>
+<details name="log-ludo-demo">
 <summary>0.83.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1261,14 +2305,14 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The shop, your cards, the gallery, the season ladder and rewards share one screen design with tabs.</li>
 </ul>
 </details>
-<details>
+<details name="log-ludo-demo">
 <summary>0.79.1 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>Games named "Demo" are now called "Basic". Your saves are unchanged.</li>
 </ul>
 </details>
-<details>
+<details name="log-ludo-demo">
 <summary>0.78.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -1276,7 +2320,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Two new transitions: blast doors and camera iris.</li>
 </ul>
 </details>
-<details>
+<details name="log-ludo-demo">
 <summary>0.77.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1284,35 +2328,35 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Fixed: the page froze if you left while a token was walking to a capture.</li>
 </ul>
 </details>
-<details>
+<details name="log-ludo-demo">
 <summary>0.75.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The screen transition now starts once the new screen is ready.</li>
 </ul>
 </details>
-<details>
+<details name="log-ludo-demo">
 <summary>0.75.0 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The screen transition is now a see-through video: bullet holes through a steel plate, which then blows open.</li>
 </ul>
 </details>
-<details>
+<details name="log-ludo-demo">
 <summary>0.74.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
 </ul>
 </details>
-<details>
+<details name="log-ludo-demo">
 <summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
 </ul>
 </details>
-<details>
+<details name="log-ludo-demo">
 <summary>0.65.0 · <time datetime="2026-12-21">21 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1320,7 +2364,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Fixed: the counters in the yards were hard to read.</li>
 </ul>
 </details>
-<details>
+<details name="log-ludo-demo">
 <summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -1328,17 +2372,16 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
 </ul>
 </details>
-<details>
-<summary>0.56.0 · <time datetime="2026-12-19">19 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>The start menu has <strong>Support on Patreon</strong> and <strong>Back to games</strong>, which asks to save first.</li>
-</ul>
-</details>
+</div>
+</div>
 </dialog>
 <dialog class="changes" id="log-match-demo" aria-labelledby="log-match-demo-title">
-<form method="dialog"><h2 id="log-match-demo-title">Match Basic: changelog</h2><button autofocus>Close</button></form>
-<details open>
+<div class="scrim-modal changes-scrim" aria-hidden="true"></div>
+<div class="changes-panel">
+<form method="dialog"><button class="control-glass ds-ui-accent-md ds-sheet-close" autofocus>Close</button></form>
+<div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
+<h2 id="log-match-demo-title">Match Basic: changelog</h2>
+<details name="log-match-demo" class="accordion-open-glass" open>
 <summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1348,14 +2391,14 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The Camo theme switch is gone for now.</li>
 </ul>
 </details>
-<details>
+<details name="log-match-demo">
 <summary>0.87.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>A new drawn look: menus, buttons, pop-ups and counters in dark lacquer with brass and gold.</li>
 </ul>
 </details>
-<details>
+<details name="log-match-demo">
 <summary>0.85.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1366,7 +2409,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Fixed: stars of the Moonlit theme covered the table title.</li>
 </ul>
 </details>
-<details>
+<details name="log-match-demo">
 <summary>0.84.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1377,7 +2420,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The play screen has been redrawn, with the main controls under your thumbs.</li>
 </ul>
 </details>
-<details>
+<details name="log-match-demo">
 <summary>0.83.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1385,14 +2428,14 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The shop, your cards, the gallery, the season ladder and rewards share one screen design with tabs.</li>
 </ul>
 </details>
-<details>
+<details name="log-match-demo">
 <summary>0.79.1 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>Games named "Demo" are now called "Basic". Your saves are unchanged.</li>
 </ul>
 </details>
-<details>
+<details name="log-match-demo">
 <summary>0.78.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -1400,28 +2443,28 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Two new transitions: blast doors and camera iris.</li>
 </ul>
 </details>
-<details>
+<details name="log-match-demo">
 <summary>0.75.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The screen transition now starts once the new screen is ready.</li>
 </ul>
 </details>
-<details>
+<details name="log-match-demo">
 <summary>0.75.0 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The screen transition is now a see-through video: bullet holes through a steel plate, which then blows open.</li>
 </ul>
 </details>
-<details>
+<details name="log-match-demo">
 <summary>0.74.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
 </ul>
 </details>
-<details>
+<details name="log-match-demo">
 <summary>0.74.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1430,7 +2473,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Gems drop as you reach new milestones, and buy shards. Nothing is sold for money.</li>
 </ul>
 </details>
-<details>
+<details name="log-match-demo">
 <summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1441,14 +2484,14 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
 </ul>
 </details>
-<details>
+<details name="log-match-demo">
 <summary>0.68.0 · <time datetime="2026-12-22">22 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>Reward pages: every top card breaks a piece of a crystal, and six pieces open the next batch of pages in a full-screen reader.</li>
 </ul>
 </details>
-<details>
+<details name="log-match-demo">
 <summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -1456,17 +2499,16 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
 </ul>
 </details>
-<details>
-<summary>0.56.0 · <time datetime="2026-12-19">19 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>The start menu has <strong>Support on Patreon</strong> and <strong>Back to games</strong>, which asks to save first.</li>
-</ul>
-</details>
+</div>
+</div>
 </dialog>
 <dialog class="changes" id="log-mono-card-demo" aria-labelledby="log-mono-card-demo-title">
-<form method="dialog"><h2 id="log-mono-card-demo-title">Mono Card Basic: changelog</h2><button autofocus>Close</button></form>
-<details open>
+<div class="scrim-modal changes-scrim" aria-hidden="true"></div>
+<div class="changes-panel">
+<form method="dialog"><button class="control-glass ds-ui-accent-md ds-sheet-close" autofocus>Close</button></form>
+<div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
+<h2 id="log-mono-card-demo-title">Mono Card Basic: changelog</h2>
+<details name="log-mono-card-demo" class="accordion-open-glass" open>
 <summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1474,21 +2516,21 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The Camo theme switch is gone for now.</li>
 </ul>
 </details>
-<details>
+<details name="log-mono-card-demo">
 <summary>0.87.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>A new drawn look: menus, buttons, pop-ups and counters in dark lacquer with brass and gold.</li>
 </ul>
 </details>
-<details>
+<details name="log-mono-card-demo">
 <summary>0.84.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The play screen has been redrawn, with the main controls under your thumbs.</li>
 </ul>
 </details>
-<details>
+<details name="log-mono-card-demo">
 <summary>0.83.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1496,14 +2538,14 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The shop, your cards, the gallery, the season ladder and rewards share one screen design with tabs.</li>
 </ul>
 </details>
-<details>
+<details name="log-mono-card-demo">
 <summary>0.79.1 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>Games named "Demo" are now called "Basic". Your saves are unchanged.</li>
 </ul>
 </details>
-<details>
+<details name="log-mono-card-demo">
 <summary>0.78.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -1511,35 +2553,35 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Two new transitions: blast doors and camera iris.</li>
 </ul>
 </details>
-<details>
+<details name="log-mono-card-demo">
 <summary>0.75.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The screen transition now starts once the new screen is ready.</li>
 </ul>
 </details>
-<details>
+<details name="log-mono-card-demo">
 <summary>0.75.0 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The screen transition is now a see-through video: bullet holes through a steel plate, which then blows open.</li>
 </ul>
 </details>
-<details>
+<details name="log-mono-card-demo">
 <summary>0.74.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
 </ul>
 </details>
-<details>
+<details name="log-mono-card-demo">
 <summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
 </ul>
 </details>
-<details>
+<details name="log-mono-card-demo">
 <summary>0.71.0 · <time datetime="2026-12-22">22 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1547,10 +2589,16 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>A guided first game, replayable from <strong>Guide</strong> on the menu.</li>
 </ul>
 </details>
+</div>
+</div>
 </dialog>
 <dialog class="changes" id="log-poker-demo" aria-labelledby="log-poker-demo-title">
-<form method="dialog"><h2 id="log-poker-demo-title">Poker Basic: changelog</h2><button autofocus>Close</button></form>
-<details open>
+<div class="scrim-modal changes-scrim" aria-hidden="true"></div>
+<div class="changes-panel">
+<form method="dialog"><button class="control-glass ds-ui-accent-md ds-sheet-close" autofocus>Close</button></form>
+<div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
+<h2 id="log-poker-demo-title">Poker Basic: changelog</h2>
+<details name="log-poker-demo" class="accordion-open-glass" open>
 <summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1558,14 +2606,14 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The Camo theme switch is gone for now.</li>
 </ul>
 </details>
-<details>
+<details name="log-poker-demo">
 <summary>0.87.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>A new drawn look: menus, buttons, pop-ups and counters in dark lacquer with brass and gold.</li>
 </ul>
 </details>
-<details>
+<details name="log-poker-demo">
 <summary>0.84.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1576,7 +2624,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The play screen has been redrawn, with the main controls under your thumbs.</li>
 </ul>
 </details>
-<details>
+<details name="log-poker-demo">
 <summary>0.83.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1584,14 +2632,14 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The shop, your cards, the gallery, the season ladder and rewards share one screen design with tabs.</li>
 </ul>
 </details>
-<details>
+<details name="log-poker-demo">
 <summary>0.79.1 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>Games named "Demo" are now called "Basic". Your saves are unchanged.</li>
 </ul>
 </details>
-<details>
+<details name="log-poker-demo">
 <summary>0.78.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -1599,56 +2647,56 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Two new transitions: blast doors and camera iris.</li>
 </ul>
 </details>
-<details>
+<details name="log-poker-demo">
 <summary>0.77.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>The game now has sounds, with <strong>Sound: on / off</strong> on the menu.</li>
 </ul>
 </details>
-<details>
+<details name="log-poker-demo">
 <summary>0.75.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The screen transition now starts once the new screen is ready.</li>
 </ul>
 </details>
-<details>
+<details name="log-poker-demo">
 <summary>0.75.0 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The screen transition is now a see-through video: bullet holes through a steel plate, which then blows open.</li>
 </ul>
 </details>
-<details>
+<details name="log-poker-demo">
 <summary>0.74.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
 </ul>
 </details>
-<details>
+<details name="log-poker-demo">
 <summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
 </ul>
 </details>
-<details>
+<details name="log-poker-demo">
 <summary>0.61.0 · <time datetime="2026-12-21">21 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>Looks: change the table, card faces, card backs and chips from the menu.</li>
 </ul>
 </details>
-<details>
+<details name="log-poker-demo">
 <summary>0.59.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>Fixed: the enlarged QR code could open behind the lobby.</li>
 </ul>
 </details>
-<details>
+<details name="log-poker-demo">
 <summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -1656,17 +2704,16 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
 </ul>
 </details>
-<details>
-<summary>0.56.0 · <time datetime="2026-12-19">19 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>The start menu has <strong>Support on Patreon</strong> and <strong>Back to games</strong>, which asks to save first.</li>
-</ul>
-</details>
+</div>
+</div>
 </dialog>
 <dialog class="changes" id="log-racing-demo" aria-labelledby="log-racing-demo-title">
-<form method="dialog"><h2 id="log-racing-demo-title">Racing Basic: changelog</h2><button autofocus>Close</button></form>
-<details open>
+<div class="scrim-modal changes-scrim" aria-hidden="true"></div>
+<div class="changes-panel">
+<form method="dialog"><button class="control-glass ds-ui-accent-md ds-sheet-close" autofocus>Close</button></form>
+<div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
+<h2 id="log-racing-demo-title">Racing Basic: changelog</h2>
+<details name="log-racing-demo" class="accordion-open-glass" open>
 <summary>0.92.0 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1676,7 +2723,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Days are shorter and nights are longer.</li>
 </ul>
 </details>
-<details>
+<details name="log-racing-demo">
 <summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1687,14 +2734,14 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The Camo theme switch is gone for now.</li>
 </ul>
 </details>
-<details>
+<details name="log-racing-demo">
 <summary>0.87.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>A new drawn look: menus, buttons, pop-ups and counters in dark lacquer with brass and gold.</li>
 </ul>
 </details>
-<details>
+<details name="log-racing-demo">
 <summary>0.86.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1702,14 +2749,14 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Nights are quieter, with less traffic and fewer people on the road.</li>
 </ul>
 </details>
-<details>
+<details name="log-racing-demo">
 <summary>0.84.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The play screen has been redrawn, with the main controls under your thumbs.</li>
 </ul>
 </details>
-<details>
+<details name="log-racing-demo">
 <summary>0.83.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1717,7 +2764,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The shop, your cards, the gallery, the season ladder and rewards share one screen design with tabs.</li>
 </ul>
 </details>
-<details>
+<details name="log-racing-demo">
 <summary>0.82.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1726,7 +2773,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The Winter look now shows snow on the road.</li>
 </ul>
 </details>
-<details>
+<details name="log-racing-demo">
 <summary>0.81.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1735,14 +2782,14 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Arrow boards and a warning come before sharp bends.</li>
 </ul>
 </details>
-<details>
+<details name="log-racing-demo">
 <summary>0.79.1 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>Games named "Demo" are now called "Basic". Your saves are unchanged.</li>
 </ul>
 </details>
-<details>
+<details name="log-racing-demo">
 <summary>0.78.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -1750,35 +2797,35 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Two new transitions: blast doors and camera iris.</li>
 </ul>
 </details>
-<details>
+<details name="log-racing-demo">
 <summary>0.75.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The screen transition now starts once the new screen is ready.</li>
 </ul>
 </details>
-<details>
+<details name="log-racing-demo">
 <summary>0.75.0 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The screen transition is now a see-through video: bullet holes through a steel plate, which then blows open.</li>
 </ul>
 </details>
-<details>
+<details name="log-racing-demo">
 <summary>0.74.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
 </ul>
 </details>
-<details>
+<details name="log-racing-demo">
 <summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
 </ul>
 </details>
-<details>
+<details name="log-racing-demo">
 <summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -1786,17 +2833,16 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
 </ul>
 </details>
-<details>
-<summary>0.56.0 · <time datetime="2026-12-19">19 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>The start menu has <strong>Support on Patreon</strong> and <strong>Back to games</strong>, which asks to save first.</li>
-</ul>
-</details>
+</div>
+</div>
 </dialog>
 <dialog class="changes" id="log-roulette-demo" aria-labelledby="log-roulette-demo-title">
-<form method="dialog"><h2 id="log-roulette-demo-title">Roulette Basic: changelog</h2><button autofocus>Close</button></form>
-<details open>
+<div class="scrim-modal changes-scrim" aria-hidden="true"></div>
+<div class="changes-panel">
+<form method="dialog"><button class="control-glass ds-ui-accent-md ds-sheet-close" autofocus>Close</button></form>
+<div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
+<h2 id="log-roulette-demo-title">Roulette Basic: changelog</h2>
+<details name="log-roulette-demo" class="accordion-open-glass" open>
 <summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1804,14 +2850,14 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The Camo theme switch is gone for now.</li>
 </ul>
 </details>
-<details>
+<details name="log-roulette-demo">
 <summary>0.87.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>A new drawn look: menus, buttons, pop-ups and counters in dark lacquer with brass and gold.</li>
 </ul>
 </details>
-<details>
+<details name="log-roulette-demo">
 <summary>0.84.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1822,7 +2868,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The play screen has been redrawn, with the main controls under your thumbs.</li>
 </ul>
 </details>
-<details>
+<details name="log-roulette-demo">
 <summary>0.83.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1830,7 +2876,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The shop, your cards, the gallery, the season ladder and rewards share one screen design with tabs.</li>
 </ul>
 </details>
-<details>
+<details name="log-roulette-demo">
 <summary>0.79.1 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1841,7 +2887,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Games named "Demo" are now called "Basic". Your saves are unchanged.</li>
 </ul>
 </details>
-<details>
+<details name="log-roulette-demo">
 <summary>0.78.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -1849,49 +2895,49 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Two new transitions: blast doors and camera iris.</li>
 </ul>
 </details>
-<details>
+<details name="log-roulette-demo">
 <summary>0.77.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>The game now has sounds, with <strong>Sound: on / off</strong> on the menu.</li>
 </ul>
 </details>
-<details>
+<details name="log-roulette-demo">
 <summary>0.75.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The screen transition now starts once the new screen is ready.</li>
 </ul>
 </details>
-<details>
+<details name="log-roulette-demo">
 <summary>0.75.0 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The screen transition is now a see-through video: bullet holes through a steel plate, which then blows open.</li>
 </ul>
 </details>
-<details>
+<details name="log-roulette-demo">
 <summary>0.74.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
 </ul>
 </details>
-<details>
+<details name="log-roulette-demo">
 <summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
 </ul>
 </details>
-<details>
+<details name="log-roulette-demo">
 <summary>0.65.0 · <time datetime="2026-12-21">21 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>Looks: a <strong>Looks</strong> button on the menu changes colours and pieces.</li>
 </ul>
 </details>
-<details>
+<details name="log-roulette-demo">
 <summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -1899,17 +2945,16 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
 </ul>
 </details>
-<details>
-<summary>0.56.0 · <time datetime="2026-12-19">19 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>The start menu has <strong>Support on Patreon</strong> and <strong>Back to games</strong>, which asks to save first.</li>
-</ul>
-</details>
+</div>
+</div>
 </dialog>
 <dialog class="changes" id="log-slots-demo" aria-labelledby="log-slots-demo-title">
-<form method="dialog"><h2 id="log-slots-demo-title">Slots Basic: changelog</h2><button autofocus>Close</button></form>
-<details open>
+<div class="scrim-modal changes-scrim" aria-hidden="true"></div>
+<div class="changes-panel">
+<form method="dialog"><button class="control-glass ds-ui-accent-md ds-sheet-close" autofocus>Close</button></form>
+<div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
+<h2 id="log-slots-demo-title">Slots Basic: changelog</h2>
+<details name="log-slots-demo" class="accordion-open-glass" open>
 <summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1917,14 +2962,14 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The Camo theme switch is gone for now.</li>
 </ul>
 </details>
-<details>
+<details name="log-slots-demo">
 <summary>0.87.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>A new drawn look: menus, buttons, pop-ups and counters in dark lacquer with brass and gold.</li>
 </ul>
 </details>
-<details>
+<details name="log-slots-demo">
 <summary>0.84.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1935,7 +2980,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The play screen has been redrawn, with the main controls under your thumbs.</li>
 </ul>
 </details>
-<details>
+<details name="log-slots-demo">
 <summary>0.83.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1943,7 +2988,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The shop, your cards, the gallery, the season ladder and rewards share one screen design with tabs.</li>
 </ul>
 </details>
-<details>
+<details name="log-slots-demo">
 <summary>0.79.1 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1954,7 +2999,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Games named "Demo" are now called "Basic". Your saves are unchanged.</li>
 </ul>
 </details>
-<details>
+<details name="log-slots-demo">
 <summary>0.78.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -1962,49 +3007,49 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Two new transitions: blast doors and camera iris.</li>
 </ul>
 </details>
-<details>
+<details name="log-slots-demo">
 <summary>0.77.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>The game now has sounds, with <strong>Sound: on / off</strong> on the menu.</li>
 </ul>
 </details>
-<details>
+<details name="log-slots-demo">
 <summary>0.75.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The screen transition now starts once the new screen is ready.</li>
 </ul>
 </details>
-<details>
+<details name="log-slots-demo">
 <summary>0.75.0 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The screen transition is now a see-through video: bullet holes through a steel plate, which then blows open.</li>
 </ul>
 </details>
-<details>
+<details name="log-slots-demo">
 <summary>0.74.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
 </ul>
 </details>
-<details>
+<details name="log-slots-demo">
 <summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
 </ul>
 </details>
-<details>
+<details name="log-slots-demo">
 <summary>0.65.0 · <time datetime="2026-12-21">21 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>Looks: a <strong>Looks</strong> button on the menu changes colours and pieces.</li>
 </ul>
 </details>
-<details>
+<details name="log-slots-demo">
 <summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -2012,17 +3057,16 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
 </ul>
 </details>
-<details>
-<summary>0.56.0 · <time datetime="2026-12-19">19 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>The start menu has <strong>Support on Patreon</strong> and <strong>Back to games</strong>, which asks to save first.</li>
-</ul>
-</details>
+</div>
+</div>
 </dialog>
 <dialog class="changes" id="log-snakes-n-ladders-demo" aria-labelledby="log-snakes-n-ladders-demo-title">
-<form method="dialog"><h2 id="log-snakes-n-ladders-demo-title">Snakes and Ladders Basic: changelog</h2><button autofocus>Close</button></form>
-<details open>
+<div class="scrim-modal changes-scrim" aria-hidden="true"></div>
+<div class="changes-panel">
+<form method="dialog"><button class="control-glass ds-ui-accent-md ds-sheet-close" autofocus>Close</button></form>
+<div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
+<h2 id="log-snakes-n-ladders-demo-title">Snakes and Ladders Basic: changelog</h2>
+<details name="log-snakes-n-ladders-demo" class="accordion-open-glass" open>
 <summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -2030,14 +3074,14 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The Camo theme switch is gone for now.</li>
 </ul>
 </details>
-<details>
+<details name="log-snakes-n-ladders-demo">
 <summary>0.87.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>A new drawn look: menus, buttons, pop-ups and counters in dark lacquer with brass and gold.</li>
 </ul>
 </details>
-<details>
+<details name="log-snakes-n-ladders-demo">
 <summary>0.84.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -2048,7 +3092,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The play screen has been redrawn, with the main controls under your thumbs.</li>
 </ul>
 </details>
-<details>
+<details name="log-snakes-n-ladders-demo">
 <summary>0.83.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -2056,14 +3100,14 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The shop, your cards, the gallery, the season ladder and rewards share one screen design with tabs.</li>
 </ul>
 </details>
-<details>
+<details name="log-snakes-n-ladders-demo">
 <summary>0.79.1 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>Games named "Demo" are now called "Basic". Your saves are unchanged.</li>
 </ul>
 </details>
-<details>
+<details name="log-snakes-n-ladders-demo">
 <summary>0.78.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -2071,49 +3115,49 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Two new transitions: blast doors and camera iris.</li>
 </ul>
 </details>
-<details>
+<details name="log-snakes-n-ladders-demo">
 <summary>0.77.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>The game now has sounds, with <strong>Sound: on / off</strong> on the menu.</li>
 </ul>
 </details>
-<details>
+<details name="log-snakes-n-ladders-demo">
 <summary>0.75.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The screen transition now starts once the new screen is ready.</li>
 </ul>
 </details>
-<details>
+<details name="log-snakes-n-ladders-demo">
 <summary>0.75.0 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The screen transition is now a see-through video: bullet holes through a steel plate, which then blows open.</li>
 </ul>
 </details>
-<details>
+<details name="log-snakes-n-ladders-demo">
 <summary>0.74.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
 </ul>
 </details>
-<details>
+<details name="log-snakes-n-ladders-demo">
 <summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
 </ul>
 </details>
-<details>
+<details name="log-snakes-n-ladders-demo">
 <summary>0.65.0 · <time datetime="2026-12-21">21 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>Looks: a <strong>Looks</strong> button on the menu changes colours and pieces.</li>
 </ul>
 </details>
-<details>
+<details name="log-snakes-n-ladders-demo">
 <summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -2121,17 +3165,16 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
 </ul>
 </details>
-<details>
-<summary>0.56.0 · <time datetime="2026-12-19">19 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>The start menu has <strong>Support on Patreon</strong> and <strong>Back to games</strong>, which asks to save first.</li>
-</ul>
-</details>
+</div>
+</div>
 </dialog>
 <dialog class="changes" id="log-starship-demo" aria-labelledby="log-starship-demo-title">
-<form method="dialog"><h2 id="log-starship-demo-title">Starship Basic: changelog</h2><button autofocus>Close</button></form>
-<details open>
+<div class="scrim-modal changes-scrim" aria-hidden="true"></div>
+<div class="changes-panel">
+<form method="dialog"><button class="control-glass ds-ui-accent-md ds-sheet-close" autofocus>Close</button></form>
+<div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
+<h2 id="log-starship-demo-title">Starship Basic: changelog</h2>
+<details name="log-starship-demo" class="accordion-open-glass" open>
 <summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -2139,21 +3182,21 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The Camo theme switch is gone for now.</li>
 </ul>
 </details>
-<details>
+<details name="log-starship-demo">
 <summary>0.87.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>A new drawn look: menus, buttons, pop-ups and counters in dark lacquer with brass and gold.</li>
 </ul>
 </details>
-<details>
+<details name="log-starship-demo">
 <summary>0.84.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The play screen has been redrawn, with the main controls under your thumbs.</li>
 </ul>
 </details>
-<details>
+<details name="log-starship-demo">
 <summary>0.83.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -2161,14 +3204,14 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The shop, your cards, the gallery, the season ladder and rewards share one screen design with tabs.</li>
 </ul>
 </details>
-<details>
+<details name="log-starship-demo">
 <summary>0.79.1 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>Games named "Demo" are now called "Basic". Your saves are unchanged.</li>
 </ul>
 </details>
-<details>
+<details name="log-starship-demo">
 <summary>0.78.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -2176,49 +3219,49 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Two new transitions: blast doors and camera iris.</li>
 </ul>
 </details>
-<details>
+<details name="log-starship-demo">
 <summary>0.77.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>The game now has sounds, with <strong>Sound: on / off</strong> on the menu.</li>
 </ul>
 </details>
-<details>
+<details name="log-starship-demo">
 <summary>0.75.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The screen transition now starts once the new screen is ready.</li>
 </ul>
 </details>
-<details>
+<details name="log-starship-demo">
 <summary>0.75.0 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The screen transition is now a see-through video: bullet holes through a steel plate, which then blows open.</li>
 </ul>
 </details>
-<details>
+<details name="log-starship-demo">
 <summary>0.74.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
 </ul>
 </details>
-<details>
+<details name="log-starship-demo">
 <summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
 </ul>
 </details>
-<details>
+<details name="log-starship-demo">
 <summary>0.66.0 · <time datetime="2026-12-21">21 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>Looks: pick a new set of colours from the menu.</li>
 </ul>
 </details>
-<details>
+<details name="log-starship-demo">
 <summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -2226,17 +3269,16 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
 </ul>
 </details>
-<details>
-<summary>0.56.0 · <time datetime="2026-12-19">19 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>The start menu has <strong>Support on Patreon</strong> and <strong>Back to games</strong>, which asks to save first.</li>
-</ul>
-</details>
+</div>
+</div>
 </dialog>
 <dialog class="changes" id="log-trump-cards-demo" aria-labelledby="log-trump-cards-demo-title">
-<form method="dialog"><h2 id="log-trump-cards-demo-title">Trump Cards Basic: changelog</h2><button autofocus>Close</button></form>
-<details open>
+<div class="scrim-modal changes-scrim" aria-hidden="true"></div>
+<div class="changes-panel">
+<form method="dialog"><button class="control-glass ds-ui-accent-md ds-sheet-close" autofocus>Close</button></form>
+<div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
+<h2 id="log-trump-cards-demo-title">Trump Cards Basic: changelog</h2>
+<details name="log-trump-cards-demo" class="accordion-open-glass" open>
 <summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -2244,21 +3286,21 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The Camo theme switch is gone for now.</li>
 </ul>
 </details>
-<details>
+<details name="log-trump-cards-demo">
 <summary>0.87.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>A new drawn look: menus, buttons, pop-ups and counters in dark lacquer with brass and gold.</li>
 </ul>
 </details>
-<details>
+<details name="log-trump-cards-demo">
 <summary>0.85.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>Fixed: the deck name was hard to read with the Arena Blue look.</li>
 </ul>
 </details>
-<details>
+<details name="log-trump-cards-demo">
 <summary>0.84.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -2269,7 +3311,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The play screen has been redrawn, with the main controls under your thumbs.</li>
 </ul>
 </details>
-<details>
+<details name="log-trump-cards-demo">
 <summary>0.83.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -2277,7 +3319,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The shop, your cards, the gallery, the season ladder and rewards share one screen design with tabs.</li>
 </ul>
 </details>
-<details>
+<details name="log-trump-cards-demo">
 <summary>0.79.1 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -2288,7 +3330,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Games named "Demo" are now called "Basic". Your saves are unchanged.</li>
 </ul>
 </details>
-<details>
+<details name="log-trump-cards-demo">
 <summary>0.78.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -2296,42 +3338,42 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Two new transitions: blast doors and camera iris.</li>
 </ul>
 </details>
-<details>
+<details name="log-trump-cards-demo">
 <summary>0.75.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The screen transition now starts once the new screen is ready.</li>
 </ul>
 </details>
-<details>
+<details name="log-trump-cards-demo">
 <summary>0.75.0 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The screen transition is now a see-through video: bullet holes through a steel plate, which then blows open.</li>
 </ul>
 </details>
-<details>
+<details name="log-trump-cards-demo">
 <summary>0.74.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
 </ul>
 </details>
-<details>
+<details name="log-trump-cards-demo">
 <summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
 </ul>
 </details>
-<details>
+<details name="log-trump-cards-demo">
 <summary>0.67.0 · <time datetime="2026-12-21">21 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>Decks can have their own numbers, card back, cover and jokers. The built-in deck has two jokers, switched off.</li>
 </ul>
 </details>
-<details>
+<details name="log-trump-cards-demo">
 <summary>0.66.0 · <time datetime="2026-12-21">21 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -2339,7 +3381,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Card packs and looks now have their own shops.</li>
 </ul>
 </details>
-<details>
+<details name="log-trump-cards-demo">
 <summary>0.59.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -2347,7 +3389,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>120 made-up wrestlers and 30 special cards.</li>
 </ul>
 </details>
-<details>
+<details name="log-trump-cards-demo">
 <summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -2355,17 +3397,16 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
 </ul>
 </details>
-<details>
-<summary>0.56.0 · <time datetime="2026-12-19">19 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>The start menu has <strong>Support on Patreon</strong> and <strong>Back to games</strong>, which asks to save first.</li>
-</ul>
-</details>
+</div>
+</div>
 </dialog>
 <dialog class="changes" id="log-wild-cards" aria-labelledby="log-wild-cards-title">
-<form method="dialog"><h2 id="log-wild-cards-title">Wild Cards: changelog</h2><button autofocus>Close</button></form>
-<details open>
+<div class="scrim-modal changes-scrim" aria-hidden="true"></div>
+<div class="changes-panel">
+<form method="dialog"><button class="control-glass ds-ui-accent-md ds-sheet-close" autofocus>Close</button></form>
+<div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
+<h2 id="log-wild-cards-title">Wild Cards: changelog</h2>
+<details name="log-wild-cards" class="accordion-open-glass" open>
 <summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -2373,21 +3414,21 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The Camo theme switch is gone for now.</li>
 </ul>
 </details>
-<details>
+<details name="log-wild-cards">
 <summary>0.87.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>A new drawn look: menus, buttons, pop-ups and counters in dark lacquer with brass and gold.</li>
 </ul>
 </details>
-<details>
+<details name="log-wild-cards">
 <summary>0.84.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The play screen has been redrawn, with the main controls under your thumbs.</li>
 </ul>
 </details>
-<details>
+<details name="log-wild-cards">
 <summary>0.83.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -2395,7 +3436,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>The shop, your cards, the gallery, the season ladder and rewards share one screen design with tabs.</li>
 </ul>
 </details>
-<details>
+<details name="log-wild-cards">
 <summary>0.79.1 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -2406,7 +3447,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Games named "Demo" are now called "Basic". Your saves are unchanged.</li>
 </ul>
 </details>
-<details>
+<details name="log-wild-cards">
 <summary>0.78.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -2414,49 +3455,49 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Two new transitions: blast doors and camera iris.</li>
 </ul>
 </details>
-<details>
+<details name="log-wild-cards">
 <summary>0.77.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>The game now has sounds, with <strong>Sound: on / off</strong> on the menu.</li>
 </ul>
 </details>
-<details>
+<details name="log-wild-cards">
 <summary>0.75.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The screen transition now starts once the new screen is ready.</li>
 </ul>
 </details>
-<details>
+<details name="log-wild-cards">
 <summary>0.75.0 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>The screen transition is now a see-through video: bullet holes through a steel plate, which then blows open.</li>
 </ul>
 </details>
-<details>
+<details name="log-wild-cards">
 <summary>0.74.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
 </ul>
 </details>
-<details>
+<details name="log-wild-cards">
 <summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
 <li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
 </ul>
 </details>
-<details>
+<details name="log-wild-cards">
 <summary>0.61.0 · <time datetime="2026-12-21">21 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
 <li>Looks: change the table, card faces, card backs and chips from the menu.</li>
 </ul>
 </details>
-<details>
+<details name="log-wild-cards">
 <summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -2464,13 +3505,8 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
 </ul>
 </details>
-<details>
-<summary>0.56.0 · <time datetime="2026-12-19">19 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>The start menu has <strong>Support on Patreon</strong> and <strong>Back to games</strong>, which asks to save first.</li>
-</ul>
-</details>
+</div>
+</div>
 </dialog>
 <footer><p>Your progress is saved in this browser only. Clearing the site&rsquo;s data erases it.</p></footer>
 <script src="js/gsap.min.js"></script>
@@ -2541,17 +3577,26 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
   });
 })();
 
-// A card's Changelog button opens its window; a press outside the window closes it, as Close and Escape do.
+// A card's Changelog button opens its sheet. A press beside the card closes it, as the Close pill and Escape do.
 (function () {
   document.querySelectorAll('[data-log]').forEach(function (button) {
     button.addEventListener('click', function () { document.getElementById('log-' + button.dataset.log).showModal(); });
   });
   document.querySelectorAll('dialog.changes').forEach(function (dialog) {
     dialog.addEventListener('click', function (event) {
-      var box = dialog.getBoundingClientRect();
-      var inside = event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
-      // A key press on a button inside has no pointer position.
-      if (!inside && event.target === dialog) dialog.close();
+      if (event.target === dialog || event.target.matches('.changes-scrim, .changes-panel, .changes-panel form')) dialog.close();
+    });
+    // One fold open at a time (the shared name does it; this also covers a browser that does not know it), and the
+    // open one wears Camo's accent.
+    var folds = dialog.querySelectorAll('details');
+    folds.forEach(function (fold) {
+      fold.addEventListener('toggle', function () {
+        fold.classList.toggle('accordion-open-glass', fold.open);
+        if (!fold.open) return;
+        folds.forEach(function (other) { if (other !== fold) other.open = false; });
+        // A long fold closing above would carry this one out of sight.
+        fold.querySelector('summary').scrollIntoView({ block: 'nearest' });
+      });
     });
   });
 })();
