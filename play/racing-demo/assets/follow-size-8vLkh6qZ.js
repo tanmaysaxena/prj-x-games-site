@@ -1,0 +1,1 @@
+function e(e,t){let n=0,r=0,i=()=>{let i=e.clientWidth,a=e.clientHeight;i<1||a<1||i===n&&a===r||(n=i,r=a,t(i,a))},a=new ResizeObserver(i);return a.observe(e),i(),()=>a.disconnect()}export{e as t};
