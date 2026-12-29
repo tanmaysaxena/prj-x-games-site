@@ -238,6 +238,20 @@ section h2 { margin: 0 0 24px; text-align: center; font-size: clamp(1.15rem, 2.5
 .body .stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; margin: 0; font-size: 0.8rem; line-height: 1.5; color: var(--color-content-secondary); }
 .stats span { white-space: nowrap; }
 
+/* The changelog: its button sits above the card's link, and its window scrolls inside itself. */
+.log { position: relative; z-index: var(--z-index-raised); min-height: 44px; min-width: 44px; padding: 0 12px; font: 700 0.85rem var(--font-display); color: var(--color-action-primary); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.changes { width: min(560px, calc(100vw - 24px)); max-height: 85vh; max-height: 85dvh; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px 16px; text-align: left; overflow-wrap: anywhere; color: var(--color-content-primary); background: var(--color-surface-primary); border: 1px solid var(--color-stroke-hard); border-radius: var(--radius-lg); }
+.changes::backdrop { background: color-mix(in srgb, var(--color-surface-base) 80%, transparent); }
+.changes form { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; background: var(--color-surface-primary); }
+.changes h2 { margin: 0; font-size: 1.15rem; line-height: 1.2; }
+.changes form button { flex: none; min-height: 44px; padding: 0 16px; font: 700 0.85rem var(--font-display); color: var(--color-action-primary-ink); background: var(--color-action-primary); border: 0; border-radius: var(--radius-pill); cursor: pointer; }
+.changes details { border-top: 1px solid var(--color-stroke-subtle); }
+/* A list item keeps the fold arrow; the padding makes the 44 px tap target. */
+.changes summary { padding: 11px 0; font: 700 0.95rem/22px var(--font-display); cursor: pointer; }
+.changes h3 { margin: 8px 0 4px; font-size: 0.85rem; color: var(--color-content-secondary); }
+.changes ul { margin: 0 0 12px; padding-left: 20px; }
+.changes li { margin-bottom: 4px; }
+
 /* The whole card is the link. Its words are for screen readers, and the card shows the focus ring. */
 a.play { position: absolute; inset: 0; z-index: var(--z-index-raised); }
 button.play:disabled { min-height: 44px; padding: 6px 12px; font: 700 0.85rem var(--font-display); background: transparent; color: var(--color-content-secondary); border: 1px dashed var(--color-stroke-dashed); border-radius: var(--radius-pill); cursor: not-allowed; }
@@ -306,6 +320,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <p class="stats"><span>Updated <time datetime="2026-12-28">28 Dec 2026</time></span> <span>147 iterations</span></p>
 <p class="sr">Chess against the computer, from beginner to club level.</p>
 <a class="play" href="play/chess-demo/"><span class="sr">Play Chess Basic</span></a>
+<button class="log" type="button" data-log="chess-demo" aria-haspopup="dialog">Changelog<span class="sr"> of Chess Basic</span></button>
 </div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
@@ -321,6 +336,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <p class="stats"><span>Updated <time datetime="2026-12-28">28 Dec 2026</time></span> <span>192 iterations</span></p>
 <p class="sr">A visual novel that reads like a comic, with a small 3D area to walk around.</p>
 <a class="play" href="play/first-novel/"><span class="sr">Play First Novel</span></a>
+<button class="log" type="button" data-log="first-novel" aria-haspopup="dialog">Changelog<span class="sr"> of First Novel</span></button>
 </div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
@@ -336,6 +352,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <p class="stats"><span>Updated <time datetime="2026-12-28">28 Dec 2026</time></span> <span>44 iterations</span></p>
 <p class="sr">A robot in a 216 m world of nine regions, from a scrapyard with a dead beacon to towers, shops and canyons. Find three spare parts while power, coolant and oil run down. A rough prototype.</p>
 <a class="play" href="play/godot-robot/"><span class="sr">Play Godot Robot</span></a>
+<button class="log" type="button" data-log="godot-robot" aria-haspopup="dialog">Changelog<span class="sr"> of Godot Robot</span></button>
 </div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
@@ -351,6 +368,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <p class="stats"><span>Updated <time datetime="2026-12-28">28 Dec 2026</time></span> <span>188 iterations</span></p>
 <p class="sr">Furnish a flat in Bengaluru and live in it, then rent or buy more homes and let them to guests or tenants.</p>
 <a class="play" href="play/home-decor-demo/"><span class="sr">Play Home Decor Basic</span></a>
+<button class="log" type="button" data-log="home-decor-demo" aria-haspopup="dialog">Changelog<span class="sr"> of Home Decor Basic</span></button>
 </div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
@@ -366,6 +384,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <p class="stats"><span>Updated <time datetime="2026-12-28">28 Dec 2026</time></span> <span>183 iterations</span></p>
 <p class="sr">Ludo on a 3D wooden board for two to four players, people or the computer. Roll a 6, race your four pawns home. No real money, no accounts, no ads.</p>
 <a class="play" href="play/ludo-demo/"><span class="sr">Play Ludo Basic</span></a>
+<button class="log" type="button" data-log="ludo-demo" aria-haspopup="dialog">Changelog<span class="sr"> of Ludo Basic</span></button>
 </div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
@@ -381,6 +400,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <p class="stats"><span>Updated <time datetime="2026-12-28">28 Dec 2026</time></span> <span>170 iterations</span></p>
 <p class="sr">An endless drive through Indian cities. Dodge autos, e-rickshaws and potholes, collect coins and upgrade your car as day turns to night.</p>
 <a class="play" href="play/racing-demo/"><span class="sr">Play Racing Basic</span></a>
+<button class="log" type="button" data-log="racing-demo" aria-haspopup="dialog">Changelog<span class="sr"> of Racing Basic</span></button>
 </div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
@@ -396,6 +416,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <p class="stats"><span>Updated <time datetime="2026-12-28">28 Dec 2026</time></span> <span>149 iterations</span></p>
 <p class="sr">Snakes and Ladders on a 3D board: two to four players, people or the computer, a die that tumbles, pawns that climb and slide. No real money, no accounts, no ads.</p>
 <a class="play" href="play/snakes-n-ladders-demo/"><span class="sr">Play Snakes and Ladders Basic</span></a>
+<button class="log" type="button" data-log="snakes-n-ladders-demo" aria-haspopup="dialog">Changelog<span class="sr"> of Snakes and Ladders Basic</span></button>
 </div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
@@ -411,6 +432,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <p class="stats"><span>Updated <time datetime="2026-12-28">28 Dec 2026</time></span> <span>146 iterations</span></p>
 <p class="sr">A 3D space dogfight: fly a fighter, shoot down waves of enemy ships.</p>
 <a class="play" href="play/starship-demo/"><span class="sr">Play Starship Basic</span></a>
+<button class="log" type="button" data-log="starship-demo" aria-haspopup="dialog">Changelog<span class="sr"> of Starship Basic</span></button>
 </div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
@@ -426,6 +448,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <p class="stats"><span>Updated <time datetime="2026-12-28">28 Dec 2026</time></span> <span>161 iterations</span></p>
 <p class="sr">Wrestling trump cards: pick the number your top card can win with (a deck has 4 to 8; for some, lowest wins). Watch for jokers. Play the computer, or friends in a room you share by link.</p>
 <a class="play" href="play/trump-cards-demo/"><span class="sr">Play Trump Cards Basic</span></a>
+<button class="log" type="button" data-log="trump-cards-demo" aria-haspopup="dialog">Changelog<span class="sr"> of Trump Cards Basic</span></button>
 </div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
@@ -441,6 +464,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <p class="stats"><span>Updated <time datetime="2026-12-28">28 Dec 2026</time></span> <span>152 iterations</span></p>
 <p class="sr">A quick card game for two to four on a 3D table: match the colour or number, play Skip, Reverse and Draw Two, call Last card! No real money, no accounts, no ads.</p>
 <a class="play" href="play/wild-cards/"><span class="sr">Play Wild Cards</span></a>
+<button class="log" type="button" data-log="wild-cards" aria-haspopup="dialog">Changelog<span class="sr"> of Wild Cards</span></button>
 </div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
@@ -462,6 +486,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <p class="stats"><span>Updated <time datetime="2026-12-28">28 Dec 2026</time></span> <span>179 iterations</span></p>
 <p class="sr">Blackjack on a 3D table: hit, stand, double, split, insurance. Play chips only: no real money, ever.</p>
 <a class="play" href="play/blackjack-demo/"><span class="sr">Play Blackjack Basic</span></a>
+<button class="log" type="button" data-log="blackjack-demo" aria-haspopup="dialog">Changelog<span class="sr"> of Blackjack Basic</span></button>
 </div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
@@ -477,6 +502,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <p class="stats"><span>Updated <time datetime="2026-12-28">28 Dec 2026</time></span> <span>156 iterations</span></p>
 <p class="sr">Contract bridge for four: bid in pairs, then win the tricks you promised. Play with computer partners and opponents, or friends in a room you share by link, with a hint button that says why.</p>
 <a class="play" href="play/bridges-demo/"><span class="sr">Play Bridges Basic</span></a>
+<button class="log" type="button" data-log="bridges-demo" aria-haspopup="dialog">Changelog<span class="sr"> of Bridges Basic</span></button>
 </div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
@@ -492,6 +518,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <p class="stats"><span>Updated <time datetime="2026-12-28">28 Dec 2026</time></span> <span>203 iterations</span></p>
 <p class="sr">Drag matching playing cards together to make the next one, from the 2 up to the Ace.</p>
 <a class="play" href="play/match-demo/"><span class="sr">Play Match Basic</span></a>
+<button class="log" type="button" data-log="match-demo" aria-haspopup="dialog">Changelog<span class="sr"> of Match Basic</span></button>
 </div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
@@ -507,6 +534,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <p class="stats"><span>Updated <time datetime="2026-12-28">28 Dec 2026</time></span> <span>150 iterations</span></p>
 <p class="sr">Build three full bazaar streets first: collect shops, charge rent, barter and block. A card game for two to five, against the computer or friends in a room. No real money, no accounts, no ads.</p>
 <a class="play" href="play/mono-card-demo/"><span class="sr">Play Mono Card Basic</span></a>
+<button class="log" type="button" data-log="mono-card-demo" aria-haspopup="dialog">Changelog<span class="sr"> of Mono Card Basic</span></button>
 </div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
@@ -522,6 +550,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <p class="stats"><span>Updated <time datetime="2026-12-28">28 Dec 2026</time></span> <span>157 iterations</span></p>
 <p class="sr">Texas Hold&#39;em: practice against the computer, or play with friends in a room you share by link. Play chips only: no real money, ever.</p>
 <a class="play" href="play/poker-demo/"><span class="sr">Play Poker Basic</span></a>
+<button class="log" type="button" data-log="poker-demo" aria-haspopup="dialog">Changelog<span class="sr"> of Poker Basic</span></button>
 </div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
@@ -537,6 +566,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <p class="stats"><span>Updated <time datetime="2026-12-28">28 Dec 2026</time></span> <span>149 iterations</span></p>
 <p class="sr">European roulette on a 3D wheel with a marble ball. Play chips only: no real money, ever.</p>
 <a class="play" href="play/roulette-demo/"><span class="sr">Play Roulette Basic</span></a>
+<button class="log" type="button" data-log="roulette-demo" aria-haspopup="dialog">Changelog<span class="sr"> of Roulette Basic</span></button>
 </div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
@@ -552,6 +582,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <p class="stats"><span>Updated <time datetime="2026-12-28">28 Dec 2026</time></span> <span>149 iterations</span></p>
 <p class="sr">A five-reel, ten-line video slot with wilds, scatters and free spins. Play chips only: no real money, ever.</p>
 <a class="play" href="play/slots-demo/"><span class="sr">Play Slots Basic</span></a>
+<button class="log" type="button" data-log="slots-demo" aria-haspopup="dialog">Changelog<span class="sr"> of Slots Basic</span></button>
 </div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
@@ -567,6 +598,1905 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 </ul>
 </section>
 </main>
+<dialog class="changes" id="log-blackjack-demo" aria-labelledby="log-blackjack-demo-title">
+<form method="dialog"><h2 id="log-blackjack-demo-title">Blackjack Basic: changelog</h2><button autofocus>Close</button></form>
+<details open>
+<summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Thumb sticks, share, full-screen and + buttons have the brass look.</li>
+<li>The Camo theme switch is gone for now.</li>
+</ul>
+</details>
+<details>
+<summary>0.87.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>A new drawn look: menus, buttons, pop-ups and counters in dark lacquer with brass and gold.</li>
+<li>The cards panel, result banner and bet circle have it too.</li>
+</ul>
+</details>
+<details>
+<summary>0.85.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Events, daily challenges and weekly challenges: earn tokens by playing, unlock rewards or play a mini game.</li>
+<li>Pictures, themes and looks you win stay yours after the event ends.</li>
+<li>An <strong>Events</strong> tile appears on the menu while something is running.</li>
+</ul>
+</details>
+<details>
+<summary>0.84.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The play screen has been redrawn, with the main controls under your thumbs.</li>
+</ul>
+</details>
+<details>
+<summary>0.83.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Every start menu is new: Continue, New and Open in one row, tiles for your cards, shop and season, and settings behind the gear.</li>
+<li>The shop, your cards, the gallery, the season ladder and rewards share one screen design with tabs.</li>
+<li>New table: chips and bet at the top, Menu bottom left, your bet and Deal bottom right.</li>
+</ul>
+</details>
+<details>
+<summary>0.79.1 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Games named "Demo" are now called "Basic". Your saves are unchanged.</li>
+</ul>
+</details>
+<details>
+<summary>0.78.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Screen changes now play like in a game: the screen closes over, changes while covered, then opens. It works on iPhones and Safari too.</li>
+<li>Two new transitions: blast doors and camera iris.</li>
+</ul>
+</details>
+<details>
+<summary>0.77.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>The game now has sounds, with <strong>Sound: on / off</strong> on the menu.</li>
+</ul>
+</details>
+<details>
+<summary>0.75.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The screen transition now starts once the new screen is ready.</li>
+</ul>
+</details>
+<details>
+<summary>0.75.0 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The screen transition is now a see-through video: bullet holes through a steel plate, which then blows open.</li>
+</ul>
+</details>
+<details>
+<summary>0.74.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
+</ul>
+</details>
+<details>
+<summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
+</ul>
+</details>
+<details>
+<summary>0.61.0 · <time datetime="2026-12-21">21 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Looks: change the table, card faces, card backs and chips from the menu.</li>
+</ul>
+</details>
+<details>
+<summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>A new opening: the Lab of Labs splash, then a loading bar. Tap to skip the splash.</li>
+<li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
+</ul>
+</details>
+<details>
+<summary>0.56.0 · <time datetime="2026-12-19">19 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The start menu has <strong>Support on Patreon</strong> and <strong>Back to games</strong>, which asks to save first.</li>
+</ul>
+</details>
+<details>
+<summary>0.55.0 · <time datetime="2026-12-18">18 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Pop-ups and colour swatches are easier to read with looks.</li>
+</ul>
+</details>
+</dialog>
+<dialog class="changes" id="log-bridges-demo" aria-labelledby="log-bridges-demo-title">
+<form method="dialog"><h2 id="log-bridges-demo-title">Bridges Basic: changelog</h2><button autofocus>Close</button></form>
+<details open>
+<summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Thumb sticks, share, full-screen and + buttons have the brass look.</li>
+<li>The Camo theme switch is gone for now.</li>
+</ul>
+</details>
+<details>
+<summary>0.87.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>A new drawn look: menus, buttons, pop-ups and counters in dark lacquer with brass and gold.</li>
+</ul>
+</details>
+<details>
+<summary>0.84.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The play screen has been redrawn, with the main controls under your thumbs.</li>
+</ul>
+</details>
+<details>
+<summary>0.83.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Every start menu is new: Continue, New and Open in one row, tiles for your cards, shop and season, and settings behind the gear.</li>
+<li>The shop, your cards, the gallery, the season ladder and rewards share one screen design with tabs.</li>
+</ul>
+</details>
+<details>
+<summary>0.79.1 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Games named "Demo" are now called "Basic". Your saves are unchanged.</li>
+</ul>
+</details>
+<details>
+<summary>0.78.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Screen changes now play like in a game: the screen closes over, changes while covered, then opens. It works on iPhones and Safari too.</li>
+<li>Two new transitions: blast doors and camera iris.</li>
+</ul>
+</details>
+<details>
+<summary>0.77.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>The game now has sounds, with <strong>Sound: on / off</strong> on the menu.</li>
+</ul>
+</details>
+<details>
+<summary>0.75.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The screen transition now starts once the new screen is ready.</li>
+</ul>
+</details>
+<details>
+<summary>0.75.0 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The screen transition is now a see-through video: bullet holes through a steel plate, which then blows open.</li>
+</ul>
+</details>
+<details>
+<summary>0.74.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
+</ul>
+</details>
+<details>
+<summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
+</ul>
+</details>
+<details>
+<summary>0.71.0 · <time datetime="2026-12-22">22 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>New game. Contract bridge with bidding, dummy and scoring, a computer partner and a <strong>Hint</strong> button that says why. Alone or with up to four.</li>
+<li>A guided first game, replayable from <strong>Guide</strong> on the menu.</li>
+</ul>
+</details>
+</dialog>
+<dialog class="changes" id="log-chess-demo" aria-labelledby="log-chess-demo-title">
+<form method="dialog"><h2 id="log-chess-demo-title">Chess Basic: changelog</h2><button autofocus>Close</button></form>
+<details open>
+<summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Thumb sticks, share, full-screen and + buttons have the brass look.</li>
+<li>The Camo theme switch is gone for now.</li>
+</ul>
+</details>
+<details>
+<summary>0.87.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>A new drawn look: menus, buttons, pop-ups and counters in dark lacquer with brass and gold.</li>
+</ul>
+</details>
+<details>
+<summary>0.84.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The play screen has been redrawn, with the main controls under your thumbs.</li>
+</ul>
+</details>
+<details>
+<summary>0.83.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Every start menu is new: Continue, New and Open in one row, tiles for your cards, shop and season, and settings behind the gear.</li>
+<li>The shop, your cards, the gallery, the season ladder and rewards share one screen design with tabs.</li>
+</ul>
+</details>
+<details>
+<summary>0.79.1 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Games named "Demo" are now called "Basic". Your saves are unchanged.</li>
+</ul>
+</details>
+<details>
+<summary>0.78.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Screen changes now play like in a game: the screen closes over, changes while covered, then opens. It works on iPhones and Safari too.</li>
+<li>Two new transitions: blast doors and camera iris.</li>
+</ul>
+</details>
+<details>
+<summary>0.77.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>The game now has sounds, with <strong>Sound: on / off</strong> on the menu.</li>
+<li>Fixed: the <strong>Menu</strong> button on the board opened the New game page.</li>
+</ul>
+</details>
+<details>
+<summary>0.75.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The screen transition now starts once the new screen is ready.</li>
+</ul>
+</details>
+<details>
+<summary>0.75.0 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The screen transition is now a see-through video: bullet holes through a steel plate, which then blows open.</li>
+</ul>
+</details>
+<details>
+<summary>0.74.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
+</ul>
+</details>
+<details>
+<summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
+</ul>
+</details>
+<details>
+<summary>0.65.0 · <time datetime="2026-12-21">21 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Looks: a <strong>Looks</strong> button on the menu changes colours and pieces.</li>
+</ul>
+</details>
+<details>
+<summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>A new opening: the Lab of Labs splash, then a loading bar. Tap to skip the splash.</li>
+<li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
+</ul>
+</details>
+<details>
+<summary>0.56.0 · <time datetime="2026-12-19">19 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The start menu has <strong>Support on Patreon</strong> and <strong>Back to games</strong>, which asks to save first.</li>
+</ul>
+</details>
+</dialog>
+<dialog class="changes" id="log-first-novel" aria-labelledby="log-first-novel-title">
+<form method="dialog"><h2 id="log-first-novel-title">First Novel: changelog</h2><button autofocus>Close</button></form>
+<details open>
+<summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Thumb sticks, share, full-screen and + buttons have the brass look.</li>
+<li>The Camo theme switch is gone for now.</li>
+</ul>
+</details>
+<details>
+<summary>0.87.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>A new drawn look: menus, buttons, pop-ups and counters in dark lacquer with brass and gold.</li>
+</ul>
+</details>
+<details>
+<summary>0.84.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The play screen has been redrawn, with the main controls under your thumbs.</li>
+</ul>
+</details>
+<details>
+<summary>0.83.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Every start menu is new: Continue, New and Open in one row, tiles for your cards, shop and season, and settings behind the gear.</li>
+<li>The shop, your cards, the gallery, the season ladder and rewards share one screen design with tabs.</li>
+</ul>
+</details>
+<details>
+<summary>0.79.1 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Games named "Demo" are now called "Basic". Your saves are unchanged.</li>
+</ul>
+</details>
+<details>
+<summary>0.78.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Screen changes now play like in a game: the screen closes over, changes while covered, then opens. It works on iPhones and Safari too.</li>
+<li>Two new transitions: blast doors and camera iris.</li>
+</ul>
+</details>
+<details>
+<summary>0.77.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>The game now has sounds, with <strong>Sound: on / off</strong> on the menu.</li>
+</ul>
+</details>
+<details>
+<summary>0.75.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The screen transition now starts once the new screen is ready.</li>
+</ul>
+</details>
+<details>
+<summary>0.75.0 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The screen transition is now a see-through video: bullet holes through a steel plate, which then blows open.</li>
+</ul>
+</details>
+<details>
+<summary>0.74.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
+</ul>
+</details>
+<details>
+<summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
+</ul>
+</details>
+<details>
+<summary>0.67.2 · <time datetime="2026-12-22">22 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>The age question before the story is gone.</li>
+</ul>
+</details>
+<details>
+<summary>0.66.0 · <time datetime="2026-12-21">21 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Looks: pick a new set of colours from the menu.</li>
+</ul>
+</details>
+<details>
+<summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>A new opening: the Lab of Labs splash, then a loading bar. Tap to skip the splash.</li>
+<li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
+</ul>
+</details>
+<details>
+<summary>0.56.0 · <time datetime="2026-12-19">19 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The start menu has <strong>Support on Patreon</strong> and <strong>Back to games</strong>, which asks to save first.</li>
+</ul>
+</details>
+</dialog>
+<dialog class="changes" id="log-godot-robot" aria-labelledby="log-godot-robot-title">
+<form method="dialog"><h2 id="log-godot-robot-title">Godot Robot: changelog</h2><button autofocus>Close</button></form>
+<details open>
+<summary>0.84.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The play screen has been redrawn, with the main controls under your thumbs.</li>
+</ul>
+</details>
+<details>
+<summary>0.79.1 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Games named "Demo" are now called "Basic". Your saves are unchanged.</li>
+</ul>
+</details>
+<details>
+<summary>0.78.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Screen changes now play like in a game: the screen closes over, changes while covered, then opens. It works on iPhones and Safari too.</li>
+<li>Two new transitions: blast doors and camera iris.</li>
+</ul>
+</details>
+<details>
+<summary>0.77.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Eight new sounds in place of three beeps.</li>
+</ul>
+</details>
+<details>
+<summary>0.75.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The screen transition now starts once the new screen is ready.</li>
+</ul>
+</details>
+<details>
+<summary>0.75.0 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The screen transition is now a see-through video: bullet holes through a steel plate, which then blows open.</li>
+</ul>
+</details>
+<details>
+<summary>0.74.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
+</ul>
+</details>
+<details>
+<summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
+</ul>
+</details>
+<details>
+<summary>0.66.0 · <time datetime="2026-12-21">21 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Looks: pick a new set of colours from the menu.</li>
+</ul>
+</details>
+<details>
+<summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>A new opening: the Lab of Labs splash, then a loading bar. Tap to skip the splash.</li>
+<li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
+</ul>
+</details>
+<details>
+<summary>0.56.0 · <time datetime="2026-12-19">19 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The start menu has <strong>Support on Patreon</strong> and <strong>Back to games</strong>, which asks to save first.</li>
+</ul>
+</details>
+</dialog>
+<dialog class="changes" id="log-home-decor-demo" aria-labelledby="log-home-decor-demo-title">
+<form method="dialog"><h2 id="log-home-decor-demo-title">Home Decor Basic: changelog</h2><button autofocus>Close</button></form>
+<details open>
+<summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Thumb sticks, share, full-screen and + buttons have the brass look.</li>
+<li>The Camo theme switch is gone for now.</li>
+</ul>
+</details>
+<details>
+<summary>0.87.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>A new drawn look: menus, buttons, pop-ups and counters in dark lacquer with brass and gold.</li>
+</ul>
+</details>
+<details>
+<summary>0.84.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The play screen has been redrawn, with the main controls under your thumbs.</li>
+</ul>
+</details>
+<details>
+<summary>0.83.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Every start menu is new: Continue, New and Open in one row, tiles for your cards, shop and season, and settings behind the gear.</li>
+<li>The shop, your cards, the gallery, the season ladder and rewards share one screen design with tabs.</li>
+</ul>
+</details>
+<details>
+<summary>0.79.1 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Games named "Demo" are now called "Basic". Your saves are unchanged.</li>
+</ul>
+</details>
+<details>
+<summary>0.78.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Screen changes now play like in a game: the screen closes over, changes while covered, then opens. It works on iPhones and Safari too.</li>
+<li>Two new transitions: blast doors and camera iris.</li>
+</ul>
+</details>
+<details>
+<summary>0.77.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>The game now has sounds, with <strong>Sound: on / off</strong> on the menu.</li>
+</ul>
+</details>
+<details>
+<summary>0.75.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The screen transition now starts once the new screen is ready.</li>
+</ul>
+</details>
+<details>
+<summary>0.75.0 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The screen transition is now a see-through video: bullet holes through a steel plate, which then blows open.</li>
+</ul>
+</details>
+<details>
+<summary>0.74.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
+</ul>
+</details>
+<details>
+<summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
+</ul>
+</details>
+<details>
+<summary>0.64.0 · <time datetime="2026-12-21">21 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Rent a home, buy and sell homes, take a loan, and let a home to guests or a tenant.</li>
+<li>A market where prices move every week, and goals to reach.</li>
+<li>Invite friends to visit a copy of your home with a link or QR code.</li>
+</ul>
+</details>
+<details>
+<summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>A new opening: the Lab of Labs splash, then a loading bar. Tap to skip the splash.</li>
+<li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
+</ul>
+</details>
+<details>
+<summary>0.57.0 · <time datetime="2026-12-19">19 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Someone now lives in the home: make your person, then watch a day go by with a clock and four needs.</li>
+<li>Orders arrive after a while, and can be cancelled for a full refund.</li>
+</ul>
+</details>
+<details>
+<summary>0.56.0 · <time datetime="2026-12-19">19 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The start menu has <strong>Support on Patreon</strong> and <strong>Back to games</strong>, which asks to save first.</li>
+</ul>
+</details>
+</dialog>
+<dialog class="changes" id="log-ludo-demo" aria-labelledby="log-ludo-demo-title">
+<form method="dialog"><h2 id="log-ludo-demo-title">Ludo Basic: changelog</h2><button autofocus>Close</button></form>
+<details open>
+<summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Thumb sticks, share, full-screen and + buttons have the brass look.</li>
+<li>The Camo theme switch is gone for now.</li>
+</ul>
+</details>
+<details>
+<summary>0.87.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>A new drawn look: menus, buttons, pop-ups and counters in dark lacquer with brass and gold.</li>
+</ul>
+</details>
+<details>
+<summary>0.85.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Events, daily challenges and weekly challenges: earn tokens by playing, unlock rewards or play a mini game.</li>
+<li>Pictures, themes and looks you win stay yours after the event ends.</li>
+<li>An <strong>Events</strong> tile appears on the menu while something is running.</li>
+</ul>
+</details>
+<details>
+<summary>0.84.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The play screen has been redrawn, with the main controls under your thumbs.</li>
+</ul>
+</details>
+<details>
+<summary>0.83.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Every start menu is new: Continue, New and Open in one row, tiles for your cards, shop and season, and settings behind the gear.</li>
+<li>The shop, your cards, the gallery, the season ladder and rewards share one screen design with tabs.</li>
+</ul>
+</details>
+<details>
+<summary>0.79.1 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Games named "Demo" are now called "Basic". Your saves are unchanged.</li>
+</ul>
+</details>
+<details>
+<summary>0.78.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Screen changes now play like in a game: the screen closes over, changes while covered, then opens. It works on iPhones and Safari too.</li>
+<li>Two new transitions: blast doors and camera iris.</li>
+</ul>
+</details>
+<details>
+<summary>0.77.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>The game now has sounds, with <strong>Sound: on / off</strong> on the menu.</li>
+<li>Fixed: the page froze if you left while a token was walking to a capture.</li>
+</ul>
+</details>
+<details>
+<summary>0.75.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The screen transition now starts once the new screen is ready.</li>
+</ul>
+</details>
+<details>
+<summary>0.75.0 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The screen transition is now a see-through video: bullet holes through a steel plate, which then blows open.</li>
+</ul>
+</details>
+<details>
+<summary>0.74.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
+</ul>
+</details>
+<details>
+<summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
+</ul>
+</details>
+<details>
+<summary>0.65.0 · <time datetime="2026-12-21">21 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Looks: a <strong>Looks</strong> button on the menu changes colours and pieces.</li>
+<li>Fixed: the counters in the yards were hard to read.</li>
+</ul>
+</details>
+<details>
+<summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>A new opening: the Lab of Labs splash, then a loading bar. Tap to skip the splash.</li>
+<li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
+</ul>
+</details>
+<details>
+<summary>0.56.0 · <time datetime="2026-12-19">19 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The start menu has <strong>Support on Patreon</strong> and <strong>Back to games</strong>, which asks to save first.</li>
+</ul>
+</details>
+</dialog>
+<dialog class="changes" id="log-match-demo" aria-labelledby="log-match-demo-title">
+<form method="dialog"><h2 id="log-match-demo-title">Match Basic: changelog</h2><button autofocus>Close</button></form>
+<details open>
+<summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>The board is now 7 columns by 8 rows. Saved tables keep their cards.</li>
+<li>Mixing all three card packs no longer fits.</li>
+<li>Thumb sticks, share, full-screen and + buttons have the brass look.</li>
+<li>The Camo theme switch is gone for now.</li>
+</ul>
+</details>
+<details>
+<summary>0.87.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>A new drawn look: menus, buttons, pop-ups and counters in dark lacquer with brass and gold.</li>
+</ul>
+</details>
+<details>
+<summary>0.85.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Events, daily challenges and weekly challenges: earn tokens by playing, unlock rewards or play a mini game.</li>
+<li>Pictures, themes and looks you win stay yours after the event ends.</li>
+<li>An <strong>Events</strong> tile appears on the menu while something is running.</li>
+<li>You can spend sparks and gems on event tokens. No real money.</li>
+<li>Fixed: stars of the Moonlit theme covered the table title.</li>
+</ul>
+</details>
+<details>
+<summary>0.84.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>The board is now 8 by 8. Saved tables still open.</li>
+</ul>
+<h3>All games</h3>
+<ul>
+<li>The play screen has been redrawn, with the main controls under your thumbs.</li>
+</ul>
+</details>
+<details>
+<summary>0.83.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Every start menu is new: Continue, New and Open in one row, tiles for your cards, shop and season, and settings behind the gear.</li>
+<li>The shop, your cards, the gallery, the season ladder and rewards share one screen design with tabs.</li>
+</ul>
+</details>
+<details>
+<summary>0.79.1 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Games named "Demo" are now called "Basic". Your saves are unchanged.</li>
+</ul>
+</details>
+<details>
+<summary>0.78.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Screen changes now play like in a game: the screen closes over, changes while covered, then opens. It works on iPhones and Safari too.</li>
+<li>Two new transitions: blast doors and camera iris.</li>
+</ul>
+</details>
+<details>
+<summary>0.75.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The screen transition now starts once the new screen is ready.</li>
+</ul>
+</details>
+<details>
+<summary>0.75.0 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The screen transition is now a see-through video: bullet holes through a steel plate, which then blows open.</li>
+</ul>
+</details>
+<details>
+<summary>0.74.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
+</ul>
+</details>
+<details>
+<summary>0.74.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>A gallery to fill: <strong>My cards → Gallery</strong> has a folder for each tree, comic pages and favourites, with full screen, zoom, slideshow and hearts.</li>
+<li>Albums of pages or clips that your top cards open.</li>
+<li>Gems drop as you reach new milestones, and buy shards. Nothing is sold for money.</li>
+</ul>
+</details>
+<details>
+<summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Events can bring their own logo, effects and transition. Short events can run inside a longer season.</li>
+</ul>
+<h3>All games</h3>
+<ul>
+<li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
+</ul>
+</details>
+<details>
+<summary>0.68.0 · <time datetime="2026-12-22">22 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Reward pages: every top card breaks a piece of a crystal, and six pieces open the next batch of pages in a full-screen reader.</li>
+</ul>
+</details>
+<details>
+<summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>A new opening: the Lab of Labs splash, then a loading bar. Tap to skip the splash.</li>
+<li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
+</ul>
+</details>
+<details>
+<summary>0.56.0 · <time datetime="2026-12-19">19 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The start menu has <strong>Support on Patreon</strong> and <strong>Back to games</strong>, which asks to save first.</li>
+</ul>
+</details>
+</dialog>
+<dialog class="changes" id="log-mono-card-demo" aria-labelledby="log-mono-card-demo-title">
+<form method="dialog"><h2 id="log-mono-card-demo-title">Mono Card Basic: changelog</h2><button autofocus>Close</button></form>
+<details open>
+<summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Thumb sticks, share, full-screen and + buttons have the brass look.</li>
+<li>The Camo theme switch is gone for now.</li>
+</ul>
+</details>
+<details>
+<summary>0.87.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>A new drawn look: menus, buttons, pop-ups and counters in dark lacquer with brass and gold.</li>
+</ul>
+</details>
+<details>
+<summary>0.84.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The play screen has been redrawn, with the main controls under your thumbs.</li>
+</ul>
+</details>
+<details>
+<summary>0.83.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Every start menu is new: Continue, New and Open in one row, tiles for your cards, shop and season, and settings behind the gear.</li>
+<li>The shop, your cards, the gallery, the season ladder and rewards share one screen design with tabs.</li>
+</ul>
+</details>
+<details>
+<summary>0.79.1 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Games named "Demo" are now called "Basic". Your saves are unchanged.</li>
+</ul>
+</details>
+<details>
+<summary>0.78.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Screen changes now play like in a game: the screen closes over, changes while covered, then opens. It works on iPhones and Safari too.</li>
+<li>Two new transitions: blast doors and camera iris.</li>
+</ul>
+</details>
+<details>
+<summary>0.75.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The screen transition now starts once the new screen is ready.</li>
+</ul>
+</details>
+<details>
+<summary>0.75.0 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The screen transition is now a see-through video: bullet holes through a steel plate, which then blows open.</li>
+</ul>
+</details>
+<details>
+<summary>0.74.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
+</ul>
+</details>
+<details>
+<summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
+</ul>
+</details>
+<details>
+<summary>0.71.0 · <time datetime="2026-12-22">22 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>New game. Collect three full streets of an invented bazaar before anyone else, for 2 to 5 players, against the computer or with friends.</li>
+<li>A guided first game, replayable from <strong>Guide</strong> on the menu.</li>
+</ul>
+</details>
+</dialog>
+<dialog class="changes" id="log-poker-demo" aria-labelledby="log-poker-demo-title">
+<form method="dialog"><h2 id="log-poker-demo-title">Poker Basic: changelog</h2><button autofocus>Close</button></form>
+<details open>
+<summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Thumb sticks, share, full-screen and + buttons have the brass look.</li>
+<li>The Camo theme switch is gone for now.</li>
+</ul>
+</details>
+<details>
+<summary>0.87.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>A new drawn look: menus, buttons, pop-ups and counters in dark lacquer with brass and gold.</li>
+</ul>
+</details>
+<details>
+<summary>0.84.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>A tall table with your two cards large.</li>
+</ul>
+<h3>All games</h3>
+<ul>
+<li>The play screen has been redrawn, with the main controls under your thumbs.</li>
+</ul>
+</details>
+<details>
+<summary>0.83.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Every start menu is new: Continue, New and Open in one row, tiles for your cards, shop and season, and settings behind the gear.</li>
+<li>The shop, your cards, the gallery, the season ladder and rewards share one screen design with tabs.</li>
+</ul>
+</details>
+<details>
+<summary>0.79.1 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Games named "Demo" are now called "Basic". Your saves are unchanged.</li>
+</ul>
+</details>
+<details>
+<summary>0.78.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Screen changes now play like in a game: the screen closes over, changes while covered, then opens. It works on iPhones and Safari too.</li>
+<li>Two new transitions: blast doors and camera iris.</li>
+</ul>
+</details>
+<details>
+<summary>0.77.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>The game now has sounds, with <strong>Sound: on / off</strong> on the menu.</li>
+</ul>
+</details>
+<details>
+<summary>0.75.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The screen transition now starts once the new screen is ready.</li>
+</ul>
+</details>
+<details>
+<summary>0.75.0 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The screen transition is now a see-through video: bullet holes through a steel plate, which then blows open.</li>
+</ul>
+</details>
+<details>
+<summary>0.74.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
+</ul>
+</details>
+<details>
+<summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
+</ul>
+</details>
+<details>
+<summary>0.61.0 · <time datetime="2026-12-21">21 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Looks: change the table, card faces, card backs and chips from the menu.</li>
+</ul>
+</details>
+<details>
+<summary>0.59.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Fixed: the enlarged QR code could open behind the lobby.</li>
+</ul>
+</details>
+<details>
+<summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>A new opening: the Lab of Labs splash, then a loading bar. Tap to skip the splash.</li>
+<li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
+</ul>
+</details>
+<details>
+<summary>0.56.0 · <time datetime="2026-12-19">19 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The start menu has <strong>Support on Patreon</strong> and <strong>Back to games</strong>, which asks to save first.</li>
+</ul>
+</details>
+<details>
+<summary>0.55.0 · <time datetime="2026-12-18">18 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Pop-ups and colour swatches are easier to read with looks.</li>
+</ul>
+</details>
+</dialog>
+<dialog class="changes" id="log-racing-demo" aria-labelledby="log-racing-demo-title">
+<form method="dialog"><h2 id="log-racing-demo-title">Racing Basic: changelog</h2><button autofocus>Close</button></form>
+<details open>
+<summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Drive with one thumb: a stick at the bottom centre steers, boosts when pushed up and brakes when pulled down. Keys are unchanged.</li>
+<li>On an upright phone the road fills the screen, with the controls over it.</li>
+<li>The dashboard, pause sheet and garage have the new brass look.</li>
+<li>Thumb sticks, share, full-screen and + buttons have the brass look.</li>
+<li>The Camo theme switch is gone for now.</li>
+</ul>
+</details>
+<details>
+<summary>0.87.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>A new drawn look: menus, buttons, pop-ups and counters in dark lacquer with brass and gold.</li>
+</ul>
+</details>
+<details>
+<summary>0.86.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>A full day of driving is twice as long: 200 seconds instead of 100.</li>
+<li>Nights are quieter, with less traffic and fewer people on the road.</li>
+</ul>
+</details>
+<details>
+<summary>0.84.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The play screen has been redrawn, with the main controls under your thumbs.</li>
+</ul>
+</details>
+<details>
+<summary>0.83.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Every start menu is new: Continue, New and Open in one row, tiles for your cards, shop and season, and settings behind the gear.</li>
+<li>The shop, your cards, the gallery, the season ladder and rewards share one screen design with tabs.</li>
+</ul>
+</details>
+<details>
+<summary>0.82.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Snow, wet and sand on the road, following bends and hills.</li>
+<li>Slippery roads push you harder in bends and take longer to brake.</li>
+<li>The Winter look now shows snow on the road.</li>
+</ul>
+</details>
+<details>
+<summary>0.81.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>The road now bends and rolls over hills. A bend pushes the car outwards, so steer into it.</li>
+<li>Running onto the shoulder slows you and wears the car.</li>
+<li>Arrow boards and a warning come before sharp bends.</li>
+</ul>
+</details>
+<details>
+<summary>0.79.1 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Games named "Demo" are now called "Basic". Your saves are unchanged.</li>
+</ul>
+</details>
+<details>
+<summary>0.78.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Screen changes now play like in a game: the screen closes over, changes while covered, then opens. It works on iPhones and Safari too.</li>
+<li>Two new transitions: blast doors and camera iris.</li>
+</ul>
+</details>
+<details>
+<summary>0.75.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The screen transition now starts once the new screen is ready.</li>
+</ul>
+</details>
+<details>
+<summary>0.75.0 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The screen transition is now a see-through video: bullet holes through a steel plate, which then blows open.</li>
+</ul>
+</details>
+<details>
+<summary>0.74.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
+</ul>
+</details>
+<details>
+<summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
+</ul>
+</details>
+<details>
+<summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>A new opening: the Lab of Labs splash, then a loading bar. Tap to skip the splash.</li>
+<li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
+</ul>
+</details>
+<details>
+<summary>0.56.0 · <time datetime="2026-12-19">19 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The start menu has <strong>Support on Patreon</strong> and <strong>Back to games</strong>, which asks to save first.</li>
+</ul>
+</details>
+<details>
+<summary>0.55.0 · <time datetime="2026-12-18">18 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Easier to read on a phone.</li>
+</ul>
+</details>
+</dialog>
+<dialog class="changes" id="log-roulette-demo" aria-labelledby="log-roulette-demo-title">
+<form method="dialog"><h2 id="log-roulette-demo-title">Roulette Basic: changelog</h2><button autofocus>Close</button></form>
+<details open>
+<summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Thumb sticks, share, full-screen and + buttons have the brass look.</li>
+<li>The Camo theme switch is gone for now.</li>
+</ul>
+</details>
+<details>
+<summary>0.87.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>A new drawn look: menus, buttons, pop-ups and counters in dark lacquer with brass and gold.</li>
+</ul>
+</details>
+<details>
+<summary>0.84.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>On an upright phone there is a wheel view and a board view.</li>
+</ul>
+<h3>All games</h3>
+<ul>
+<li>The play screen has been redrawn, with the main controls under your thumbs.</li>
+</ul>
+</details>
+<details>
+<summary>0.83.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Every start menu is new: Continue, New and Open in one row, tiles for your cards, shop and season, and settings behind the gear.</li>
+<li>The shop, your cards, the gallery, the season ladder and rewards share one screen design with tabs.</li>
+</ul>
+</details>
+<details>
+<summary>0.79.1 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Now listed under CASINO XP.</li>
+</ul>
+<h3>All games</h3>
+<ul>
+<li>Games named "Demo" are now called "Basic". Your saves are unchanged.</li>
+</ul>
+</details>
+<details>
+<summary>0.78.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Screen changes now play like in a game: the screen closes over, changes while covered, then opens. It works on iPhones and Safari too.</li>
+<li>Two new transitions: blast doors and camera iris.</li>
+</ul>
+</details>
+<details>
+<summary>0.77.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>The game now has sounds, with <strong>Sound: on / off</strong> on the menu.</li>
+</ul>
+</details>
+<details>
+<summary>0.75.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The screen transition now starts once the new screen is ready.</li>
+</ul>
+</details>
+<details>
+<summary>0.75.0 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The screen transition is now a see-through video: bullet holes through a steel plate, which then blows open.</li>
+</ul>
+</details>
+<details>
+<summary>0.74.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
+</ul>
+</details>
+<details>
+<summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
+</ul>
+</details>
+<details>
+<summary>0.65.0 · <time datetime="2026-12-21">21 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Looks: a <strong>Looks</strong> button on the menu changes colours and pieces.</li>
+</ul>
+</details>
+<details>
+<summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>A new opening: the Lab of Labs splash, then a loading bar. Tap to skip the splash.</li>
+<li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
+</ul>
+</details>
+<details>
+<summary>0.56.0 · <time datetime="2026-12-19">19 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The start menu has <strong>Support on Patreon</strong> and <strong>Back to games</strong>, which asks to save first.</li>
+</ul>
+</details>
+</dialog>
+<dialog class="changes" id="log-slots-demo" aria-labelledby="log-slots-demo-title">
+<form method="dialog"><h2 id="log-slots-demo-title">Slots Basic: changelog</h2><button autofocus>Close</button></form>
+<details open>
+<summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Thumb sticks, share, full-screen and + buttons have the brass look.</li>
+<li>The Camo theme switch is gone for now.</li>
+</ul>
+</details>
+<details>
+<summary>0.87.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>A new drawn look: menus, buttons, pop-ups and counters in dark lacquer with brass and gold.</li>
+</ul>
+</details>
+<details>
+<summary>0.84.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>New <strong>Collect</strong> button, and the bet sits as a stack under your thumb.</li>
+</ul>
+<h3>All games</h3>
+<ul>
+<li>The play screen has been redrawn, with the main controls under your thumbs.</li>
+</ul>
+</details>
+<details>
+<summary>0.83.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Every start menu is new: Continue, New and Open in one row, tiles for your cards, shop and season, and settings behind the gear.</li>
+<li>The shop, your cards, the gallery, the season ladder and rewards share one screen design with tabs.</li>
+</ul>
+</details>
+<details>
+<summary>0.79.1 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Now listed under CASINO XP.</li>
+</ul>
+<h3>All games</h3>
+<ul>
+<li>Games named "Demo" are now called "Basic". Your saves are unchanged.</li>
+</ul>
+</details>
+<details>
+<summary>0.78.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Screen changes now play like in a game: the screen closes over, changes while covered, then opens. It works on iPhones and Safari too.</li>
+<li>Two new transitions: blast doors and camera iris.</li>
+</ul>
+</details>
+<details>
+<summary>0.77.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>The game now has sounds, with <strong>Sound: on / off</strong> on the menu.</li>
+</ul>
+</details>
+<details>
+<summary>0.75.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The screen transition now starts once the new screen is ready.</li>
+</ul>
+</details>
+<details>
+<summary>0.75.0 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The screen transition is now a see-through video: bullet holes through a steel plate, which then blows open.</li>
+</ul>
+</details>
+<details>
+<summary>0.74.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
+</ul>
+</details>
+<details>
+<summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
+</ul>
+</details>
+<details>
+<summary>0.65.0 · <time datetime="2026-12-21">21 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Looks: a <strong>Looks</strong> button on the menu changes colours and pieces.</li>
+</ul>
+</details>
+<details>
+<summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>A new opening: the Lab of Labs splash, then a loading bar. Tap to skip the splash.</li>
+<li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
+</ul>
+</details>
+<details>
+<summary>0.56.0 · <time datetime="2026-12-19">19 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The start menu has <strong>Support on Patreon</strong> and <strong>Back to games</strong>, which asks to save first.</li>
+</ul>
+</details>
+</dialog>
+<dialog class="changes" id="log-snakes-n-ladders-demo" aria-labelledby="log-snakes-n-ladders-demo-title">
+<form method="dialog"><h2 id="log-snakes-n-ladders-demo-title">Snakes and Ladders Basic: changelog</h2><button autofocus>Close</button></form>
+<details open>
+<summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Thumb sticks, share, full-screen and + buttons have the brass look.</li>
+<li>The Camo theme switch is gone for now.</li>
+</ul>
+</details>
+<details>
+<summary>0.87.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>A new drawn look: menus, buttons, pop-ups and counters in dark lacquer with brass and gold.</li>
+</ul>
+</details>
+<details>
+<summary>0.84.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>New <strong>Look from above</strong> view.</li>
+</ul>
+<h3>All games</h3>
+<ul>
+<li>The play screen has been redrawn, with the main controls under your thumbs.</li>
+</ul>
+</details>
+<details>
+<summary>0.83.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Every start menu is new: Continue, New and Open in one row, tiles for your cards, shop and season, and settings behind the gear.</li>
+<li>The shop, your cards, the gallery, the season ladder and rewards share one screen design with tabs.</li>
+</ul>
+</details>
+<details>
+<summary>0.79.1 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Games named "Demo" are now called "Basic". Your saves are unchanged.</li>
+</ul>
+</details>
+<details>
+<summary>0.78.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Screen changes now play like in a game: the screen closes over, changes while covered, then opens. It works on iPhones and Safari too.</li>
+<li>Two new transitions: blast doors and camera iris.</li>
+</ul>
+</details>
+<details>
+<summary>0.77.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>The game now has sounds, with <strong>Sound: on / off</strong> on the menu.</li>
+</ul>
+</details>
+<details>
+<summary>0.75.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The screen transition now starts once the new screen is ready.</li>
+</ul>
+</details>
+<details>
+<summary>0.75.0 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The screen transition is now a see-through video: bullet holes through a steel plate, which then blows open.</li>
+</ul>
+</details>
+<details>
+<summary>0.74.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
+</ul>
+</details>
+<details>
+<summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
+</ul>
+</details>
+<details>
+<summary>0.65.0 · <time datetime="2026-12-21">21 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Looks: a <strong>Looks</strong> button on the menu changes colours and pieces.</li>
+</ul>
+</details>
+<details>
+<summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>A new opening: the Lab of Labs splash, then a loading bar. Tap to skip the splash.</li>
+<li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
+</ul>
+</details>
+<details>
+<summary>0.56.0 · <time datetime="2026-12-19">19 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The start menu has <strong>Support on Patreon</strong> and <strong>Back to games</strong>, which asks to save first.</li>
+</ul>
+</details>
+</dialog>
+<dialog class="changes" id="log-starship-demo" aria-labelledby="log-starship-demo-title">
+<form method="dialog"><h2 id="log-starship-demo-title">Starship Basic: changelog</h2><button autofocus>Close</button></form>
+<details open>
+<summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Thumb sticks, share, full-screen and + buttons have the brass look.</li>
+<li>The Camo theme switch is gone for now.</li>
+</ul>
+</details>
+<details>
+<summary>0.87.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>A new drawn look: menus, buttons, pop-ups and counters in dark lacquer with brass and gold.</li>
+</ul>
+</details>
+<details>
+<summary>0.84.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The play screen has been redrawn, with the main controls under your thumbs.</li>
+</ul>
+</details>
+<details>
+<summary>0.83.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Every start menu is new: Continue, New and Open in one row, tiles for your cards, shop and season, and settings behind the gear.</li>
+<li>The shop, your cards, the gallery, the season ladder and rewards share one screen design with tabs.</li>
+</ul>
+</details>
+<details>
+<summary>0.79.1 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Games named "Demo" are now called "Basic". Your saves are unchanged.</li>
+</ul>
+</details>
+<details>
+<summary>0.78.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Screen changes now play like in a game: the screen closes over, changes while covered, then opens. It works on iPhones and Safari too.</li>
+<li>Two new transitions: blast doors and camera iris.</li>
+</ul>
+</details>
+<details>
+<summary>0.77.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>The game now has sounds, with <strong>Sound: on / off</strong> on the menu.</li>
+</ul>
+</details>
+<details>
+<summary>0.75.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The screen transition now starts once the new screen is ready.</li>
+</ul>
+</details>
+<details>
+<summary>0.75.0 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The screen transition is now a see-through video: bullet holes through a steel plate, which then blows open.</li>
+</ul>
+</details>
+<details>
+<summary>0.74.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
+</ul>
+</details>
+<details>
+<summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
+</ul>
+</details>
+<details>
+<summary>0.66.0 · <time datetime="2026-12-21">21 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Looks: pick a new set of colours from the menu.</li>
+</ul>
+</details>
+<details>
+<summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>A new opening: the Lab of Labs splash, then a loading bar. Tap to skip the splash.</li>
+<li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
+</ul>
+</details>
+<details>
+<summary>0.56.0 · <time datetime="2026-12-19">19 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The start menu has <strong>Support on Patreon</strong> and <strong>Back to games</strong>, which asks to save first.</li>
+</ul>
+</details>
+</dialog>
+<dialog class="changes" id="log-trump-cards-demo" aria-labelledby="log-trump-cards-demo-title">
+<form method="dialog"><h2 id="log-trump-cards-demo-title">Trump Cards Basic: changelog</h2><button autofocus>Close</button></form>
+<details open>
+<summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Thumb sticks, share, full-screen and + buttons have the brass look.</li>
+<li>The Camo theme switch is gone for now.</li>
+</ul>
+</details>
+<details>
+<summary>0.87.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>A new drawn look: menus, buttons, pop-ups and counters in dark lacquer with brass and gold.</li>
+</ul>
+</details>
+<details>
+<summary>0.85.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Fixed: the deck name was hard to read with the Arena Blue look.</li>
+</ul>
+</details>
+<details>
+<summary>0.84.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Each turn now has a 30 second timer, which waits while you are in a menu or away.</li>
+</ul>
+<h3>All games</h3>
+<ul>
+<li>The play screen has been redrawn, with the main controls under your thumbs.</li>
+</ul>
+</details>
+<details>
+<summary>0.83.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Every start menu is new: Continue, New and Open in one row, tiles for your cards, shop and season, and settings behind the gear.</li>
+<li>The shop, your cards, the gallery, the season ladder and rewards share one screen design with tabs.</li>
+</ul>
+</details>
+<details>
+<summary>0.79.1 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Now listed with the other games.</li>
+</ul>
+<h3>All games</h3>
+<ul>
+<li>Games named "Demo" are now called "Basic". Your saves are unchanged.</li>
+</ul>
+</details>
+<details>
+<summary>0.78.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Screen changes now play like in a game: the screen closes over, changes while covered, then opens. It works on iPhones and Safari too.</li>
+<li>Two new transitions: blast doors and camera iris.</li>
+</ul>
+</details>
+<details>
+<summary>0.75.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The screen transition now starts once the new screen is ready.</li>
+</ul>
+</details>
+<details>
+<summary>0.75.0 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The screen transition is now a see-through video: bullet holes through a steel plate, which then blows open.</li>
+</ul>
+</details>
+<details>
+<summary>0.74.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
+</ul>
+</details>
+<details>
+<summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
+</ul>
+</details>
+<details>
+<summary>0.67.0 · <time datetime="2026-12-21">21 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Decks can have their own numbers, card back, cover and jokers. The built-in deck has two jokers, switched off.</li>
+</ul>
+</details>
+<details>
+<summary>0.66.0 · <time datetime="2026-12-21">21 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Looks: pick a new set of colours from the menu.</li>
+<li>Card packs and looks now have their own shops.</li>
+</ul>
+</details>
+<details>
+<summary>0.59.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>New game. Highest number takes the cards, on a 3D table for 2 to 6 players, against the computer or friends who join by link or QR code.</li>
+<li>120 made-up wrestlers and 30 special cards.</li>
+</ul>
+</details>
+<details>
+<summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>A new opening: the Lab of Labs splash, then a loading bar. Tap to skip the splash.</li>
+<li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
+</ul>
+</details>
+<details>
+<summary>0.56.0 · <time datetime="2026-12-19">19 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The start menu has <strong>Support on Patreon</strong> and <strong>Back to games</strong>, which asks to save first.</li>
+</ul>
+</details>
+<details>
+<summary>0.55.0 · <time datetime="2026-12-18">18 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Pop-ups and colour swatches are easier to read with looks.</li>
+</ul>
+</details>
+</dialog>
+<dialog class="changes" id="log-wild-cards" aria-labelledby="log-wild-cards-title">
+<form method="dialog"><h2 id="log-wild-cards-title">Wild Cards: changelog</h2><button autofocus>Close</button></form>
+<details open>
+<summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Thumb sticks, share, full-screen and + buttons have the brass look.</li>
+<li>The Camo theme switch is gone for now.</li>
+</ul>
+</details>
+<details>
+<summary>0.87.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>A new drawn look: menus, buttons, pop-ups and counters in dark lacquer with brass and gold.</li>
+</ul>
+</details>
+<details>
+<summary>0.84.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The play screen has been redrawn, with the main controls under your thumbs.</li>
+</ul>
+</details>
+<details>
+<summary>0.83.0 · <time datetime="2026-12-26">26 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Every start menu is new: Continue, New and Open in one row, tiles for your cards, shop and season, and settings behind the gear.</li>
+<li>The shop, your cards, the gallery, the season ladder and rewards share one screen design with tabs.</li>
+</ul>
+</details>
+<details>
+<summary>0.79.1 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Now listed with the other games.</li>
+</ul>
+<h3>All games</h3>
+<ul>
+<li>Games named "Demo" are now called "Basic". Your saves are unchanged.</li>
+</ul>
+</details>
+<details>
+<summary>0.78.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Screen changes now play like in a game: the screen closes over, changes while covered, then opens. It works on iPhones and Safari too.</li>
+<li>Two new transitions: blast doors and camera iris.</li>
+</ul>
+</details>
+<details>
+<summary>0.77.0 · <time datetime="2026-12-25">25 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>The game now has sounds, with <strong>Sound: on / off</strong> on the menu.</li>
+</ul>
+</details>
+<details>
+<summary>0.75.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The screen transition now starts once the new screen is ready.</li>
+</ul>
+</details>
+<details>
+<summary>0.75.0 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The screen transition is now a see-through video: bullet holes through a steel plate, which then blows open.</li>
+</ul>
+</details>
+<details>
+<summary>0.74.1 · <time datetime="2026-12-24">24 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
+</ul>
+</details>
+<details>
+<summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
+</ul>
+</details>
+<details>
+<summary>0.61.0 · <time datetime="2026-12-21">21 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Looks: change the table, card faces, card backs and chips from the menu.</li>
+</ul>
+</details>
+<details>
+<summary>0.58.0 · <time datetime="2026-12-20">20 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>A new opening: the Lab of Labs splash, then a loading bar. Tap to skip the splash.</li>
+<li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
+</ul>
+</details>
+<details>
+<summary>0.56.0 · <time datetime="2026-12-19">19 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The start menu has <strong>Support on Patreon</strong> and <strong>Back to games</strong>, which asks to save first.</li>
+</ul>
+</details>
+<details>
+<summary>0.55.0 · <time datetime="2026-12-18">18 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>Pop-ups and colour swatches are easier to read with looks.</li>
+</ul>
+</details>
+</dialog>
 <footer><p>Your progress is saved in this browser only. Clearing the site&rsquo;s data erases it.</p></footer>
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
@@ -632,6 +2562,21 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
     });
     card.addEventListener('pointerleave', function () {
       ['--fx-glow', '--fx-rx', '--fx-ry'].forEach(function (name) { card.style.removeProperty(name); });
+    });
+  });
+})();
+
+// A card's Changelog button opens its window; a press outside the window closes it, as Close and Escape do.
+(function () {
+  document.querySelectorAll('[data-log]').forEach(function (button) {
+    button.addEventListener('click', function () { document.getElementById('log-' + button.dataset.log).showModal(); });
+  });
+  document.querySelectorAll('dialog.changes').forEach(function (dialog) {
+    dialog.addEventListener('click', function (event) {
+      var box = dialog.getBoundingClientRect();
+      var inside = event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
+      // A key press on a button inside has no pointer position.
+      if (!inside && event.target === dialog) dialog.close();
     });
   });
 })();
