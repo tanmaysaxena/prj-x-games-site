@@ -1259,14 +1259,16 @@ section h2 { margin: 0 0 24px; text-align: center; font-size: clamp(1.15rem, 2.5
    only places them: the pill floating over a card that rises from the bottom, 480px wide where there is room. */
 html:has(.changes[open]), html:has(.changes[open]) body { overflow: hidden; }
 html:has(.changes[open]) { scrollbar-gutter: stable; }
-.changes { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: transparent; color: var(--color-content-primary); }
+.changes { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: clip; background: transparent; color: var(--color-content-primary); }
+/* `clip`, not `hidden`: a box that only hides its overflow is still scrolled to the focused Close button while the card waits
+   below the screen, and the card flashed up high before it rose. */
 .changes[open] { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
 .changes::backdrop { background: transparent; backdrop-filter: none; }
 .changes-scrim { position: absolute; inset: 0; touch-action: none; opacity: 0; }
 .changes-panel { position: relative; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; max-width: 480px; max-height: 100%; min-height: 0; padding: 12px 0 24px; transform: translateY(100%); opacity: 0; }
 .changes-panel form { display: flex; margin: 0; }
-.changes .ds-sheet-close { border: 0; cursor: pointer; }
-.changes-card { box-sizing: border-box; width: 100%; overflow-y: auto; overscroll-behavior: contain; padding-block: 24px 32px; text-align: left; overflow-wrap: anywhere; border: 0 solid color-mix(in srgb, var(--color-stroke-light) 32%, transparent); border-top-width: 1px; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+.changes .ds-sheet-close { border: 0; cursor: pointer; font-family: var(--font-display); }
+.changes-card { box-sizing: border-box; width: 100%; overflow-y: auto; overscroll-behavior: contain; padding-block: 0 32px; text-align: left; overflow-wrap: anywhere; border: 0 solid color-mix(in srgb, var(--color-stroke-light) 32%, transparent); border-top-width: 1px; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
 @media (min-width: 768px) { .changes-card { border-width: 1px; border-radius: var(--radius-lg); } }
 .changes[open] .changes-scrim { opacity: 1; }
 .changes[open] .changes-panel { transform: none; opacity: 1; }
@@ -1282,11 +1284,12 @@ html:has(.changes[open]) { scrollbar-gutter: stable; }
   .changes-panel { transition: transform var(--motion-duration-sheet) var(--motion-easing-standard), opacity var(--motion-duration-sheet) var(--motion-easing-standard); }
   .changes[open] .changes-panel { transition-delay: var(--motion-delay-sheet-stagger); }
 }
-.changes h2 { margin: 0 0 16px; font-size: 1.15rem; line-height: 1.2; text-align: center; }
+/* The game's name stays at the top of the card while its versions scroll under it, across the card's whole width. */
+.changes h2 { position: sticky; top: 0; z-index: var(--z-index-raised); margin: 0 calc(-1 * var(--sheet-inset)) 4px; padding: 24px var(--sheet-inset) 12px; background: var(--color-surface-base); font-size: 1.15rem; line-height: 1.2; text-align: center; }
 .changes details { margin-bottom: 8px; padding: 0 12px; border: 1px solid var(--color-stroke-subtle); border-radius: var(--radius-sm); }
 .changes details.accordion-open-glass { border-color: transparent; }
 /* A list item keeps the fold arrow; the padding makes the 44 px tap target. */
-.changes summary { padding: 11px 0; font: 700 0.95rem/22px var(--font-display); cursor: pointer; }
+.changes summary { scroll-margin-top: 84px; padding: 11px 0; font: 700 0.95rem/22px var(--font-display); cursor: pointer; }
 .changes h3 { margin: 8px 0 4px; font-size: 0.85rem; color: var(--color-content-secondary); }
 .changes ul { margin: 0 0 12px; padding-left: 20px; }
 .changes li { margin-bottom: 4px; }
@@ -1436,7 +1439,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 </div>
 <div class="body">
 <h3>Racing Basic</h3>
-<p class="stats"><span>Updated <time datetime="2026-12-29">29 Dec 2026</time></span> <span>171 iterations</span></p>
+<p class="stats"><span>Updated <time datetime="2026-12-29">29 Dec 2026</time></span> <span>172 iterations</span></p>
 <p class="sr">An endless drive through Indian cities. Dodge autos, e-rickshaws and potholes, collect coins and upgrade your car as day turns to night.</p>
 <a class="play" href="play/racing-demo/"><span class="sr">Play Racing Basic</span></a>
 <button class="log" type="button" data-log="racing-demo" aria-haspopup="dialog">Changelog<span class="sr"> of Racing Basic</span></button>
@@ -1644,6 +1647,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-blackjack-demo-title">Blackjack Basic: changelog</h2>
 <details name="log-blackjack-demo" class="accordion-open-glass" open>
+<summary>0.93.1 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The changelog on the games page now always rises from the bottom, keeps the game's name at the top while you scroll, and has a tidier Close button.</li>
+</ul>
+</details>
+<details name="log-blackjack-demo">
 <summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1759,6 +1769,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-bridges-demo-title">Bridges Basic: changelog</h2>
 <details name="log-bridges-demo" class="accordion-open-glass" open>
+<summary>0.93.1 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The changelog on the games page now always rises from the bottom, keeps the game's name at the top while you scroll, and has a tidier Close button.</li>
+</ul>
+</details>
+<details name="log-bridges-demo">
 <summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1856,6 +1873,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-chess-demo-title">Chess Basic: changelog</h2>
 <details name="log-chess-demo" class="accordion-open-glass" open>
+<summary>0.93.1 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The changelog on the games page now always rises from the bottom, keeps the game's name at the top while you scroll, and has a tidier Close button.</li>
+</ul>
+</details>
+<details name="log-chess-demo">
 <summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -1961,6 +1985,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-first-novel-title">First Novel: changelog</h2>
 <details name="log-first-novel" class="accordion-open-glass" open>
+<summary>0.93.1 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The changelog on the games page now always rises from the bottom, keeps the game's name at the top while you scroll, and has a tidier Close button.</li>
+</ul>
+</details>
+<details name="log-first-novel">
 <summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -2072,6 +2103,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-godot-robot-title">Godot Robot: changelog</h2>
 <details name="log-godot-robot" class="accordion-open-glass" open>
+<summary>0.93.1 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The changelog on the games page now always rises from the bottom, keeps the game's name at the top while you scroll, and has a tidier Close button.</li>
+</ul>
+</details>
+<details name="log-godot-robot">
 <summary>0.84.0 · <time datetime="2026-12-27">27 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -2153,6 +2191,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-home-decor-demo-title">Home Decor Basic: changelog</h2>
 <details name="log-home-decor-demo" class="accordion-open-glass" open>
+<summary>0.93.1 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The changelog on the games page now always rises from the bottom, keeps the game's name at the top while you scroll, and has a tidier Close button.</li>
+</ul>
+</details>
+<details name="log-home-decor-demo">
 <summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -2249,14 +2294,6 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Games bring themselves up to date, and a game you have opened once also works offline.</li>
 </ul>
 </details>
-<details name="log-home-decor-demo">
-<summary>0.57.0 · <time datetime="2026-12-19">19 Dec 2026</time></summary>
-<h3>This game</h3>
-<ul>
-<li>Someone now lives in the home: make your person, then watch a day go by with a clock and four needs.</li>
-<li>Orders arrive after a while, and can be cancelled for a full refund.</li>
-</ul>
-</details>
 </div>
 </div>
 </dialog>
@@ -2267,6 +2304,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-ludo-demo-title">Ludo Basic: changelog</h2>
 <details name="log-ludo-demo" class="accordion-open-glass" open>
+<summary>0.93.1 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The changelog on the games page now always rises from the bottom, keeps the game's name at the top while you scroll, and has a tidier Close button.</li>
+</ul>
+</details>
+<details name="log-ludo-demo">
 <summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -2382,6 +2426,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-match-demo-title">Match Basic: changelog</h2>
 <details name="log-match-demo" class="accordion-open-glass" open>
+<summary>0.93.1 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The changelog on the games page now always rises from the bottom, keeps the game's name at the top while you scroll, and has a tidier Close button.</li>
+</ul>
+</details>
+<details name="log-match-demo">
 <summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -2509,6 +2560,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-mono-card-demo-title">Mono Card Basic: changelog</h2>
 <details name="log-mono-card-demo" class="accordion-open-glass" open>
+<summary>0.93.1 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The changelog on the games page now always rises from the bottom, keeps the game's name at the top while you scroll, and has a tidier Close button.</li>
+</ul>
+</details>
+<details name="log-mono-card-demo">
 <summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -2599,6 +2657,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-poker-demo-title">Poker Basic: changelog</h2>
 <details name="log-poker-demo" class="accordion-open-glass" open>
+<summary>0.93.1 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The changelog on the games page now always rises from the bottom, keeps the game's name at the top while you scroll, and has a tidier Close button.</li>
+</ul>
+</details>
+<details name="log-poker-demo">
 <summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -2714,6 +2779,17 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-racing-demo-title">Racing Basic: changelog</h2>
 <details name="log-racing-demo" class="accordion-open-glass" open>
+<summary>0.93.1 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
+<h3>This game</h3>
+<ul>
+<li>The sharp-turn warning and the job panel moved below your car, so they no longer hide the road ahead. Holding a phone sideways, they sit either side of the thumb stick.</li>
+</ul>
+<h3>All games</h3>
+<ul>
+<li>The changelog on the games page now always rises from the bottom, keeps the game's name at the top while you scroll, and has a tidier Close button.</li>
+</ul>
+</details>
+<details name="log-racing-demo">
 <summary>0.92.0 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -2843,6 +2919,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-roulette-demo-title">Roulette Basic: changelog</h2>
 <details name="log-roulette-demo" class="accordion-open-glass" open>
+<summary>0.93.1 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The changelog on the games page now always rises from the bottom, keeps the game's name at the top while you scroll, and has a tidier Close button.</li>
+</ul>
+</details>
+<details name="log-roulette-demo">
 <summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -2955,6 +3038,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-slots-demo-title">Slots Basic: changelog</h2>
 <details name="log-slots-demo" class="accordion-open-glass" open>
+<summary>0.93.1 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The changelog on the games page now always rises from the bottom, keeps the game's name at the top while you scroll, and has a tidier Close button.</li>
+</ul>
+</details>
+<details name="log-slots-demo">
 <summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -3067,6 +3157,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-snakes-n-ladders-demo-title">Snakes and Ladders Basic: changelog</h2>
 <details name="log-snakes-n-ladders-demo" class="accordion-open-glass" open>
+<summary>0.93.1 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The changelog on the games page now always rises from the bottom, keeps the game's name at the top while you scroll, and has a tidier Close button.</li>
+</ul>
+</details>
+<details name="log-snakes-n-ladders-demo">
 <summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -3175,6 +3272,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-starship-demo-title">Starship Basic: changelog</h2>
 <details name="log-starship-demo" class="accordion-open-glass" open>
+<summary>0.93.1 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The changelog on the games page now always rises from the bottom, keeps the game's name at the top while you scroll, and has a tidier Close button.</li>
+</ul>
+</details>
+<details name="log-starship-demo">
 <summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -3279,6 +3383,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-trump-cards-demo-title">Trump Cards Basic: changelog</h2>
 <details name="log-trump-cards-demo" class="accordion-open-glass" open>
+<summary>0.93.1 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The changelog on the games page now always rises from the bottom, keeps the game's name at the top while you scroll, and has a tidier Close button.</li>
+</ul>
+</details>
+<details name="log-trump-cards-demo">
 <summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -3407,6 +3518,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-wild-cards-title">Wild Cards: changelog</h2>
 <details name="log-wild-cards" class="accordion-open-glass" open>
+<summary>0.93.1 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The changelog on the games page now always rises from the bottom, keeps the game's name at the top while you scroll, and has a tidier Close button.</li>
+</ul>
+</details>
+<details name="log-wild-cards">
 <summary>0.88.0 · <time datetime="2026-12-28">28 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
