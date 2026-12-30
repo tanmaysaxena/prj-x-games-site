@@ -1188,28 +1188,8 @@ h1, h2, h3 { font-family: var(--font-display); }
 .top .brand { gap: 0.3em; font: 700 1.3rem var(--font-display); color: var(--color-content-primary); }
 .brand span { color: var(--color-action-primary); }
 
-/* The hero is a hatched panel. The fan of covers lies behind its words, dimmed so that they stay readable. */
-.hero { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 420px; margin-top: 24px; padding: 48px 16px; text-align: center; border: 1px solid var(--color-stroke-subtle); border-radius: var(--radius-lg); background: repeating-linear-gradient(135deg, transparent 0 14px, var(--color-stroke-subtle) 14px 15px); }
-.hero h1 { margin: 0 0 12px; font-size: clamp(2.5rem, 8vw, 4.5rem); line-height: 1.05; letter-spacing: var(--text-display-hero--letter-spacing); }
-.hero p { margin: 0; color: var(--color-content-secondary); font-size: 1.15rem; }
-.hero .jump { display: flex; justify-content: center; gap: 2px; margin-top: 28px; font: 700 1rem var(--font-display); }
-.jump a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 24px; text-decoration: none; color: var(--color-action-primary-ink); background: var(--color-action-primary); }
-.jump a:first-child { border-radius: var(--radius-pill) 0 0 var(--radius-pill); }
-.jump a:last-child { border-radius: 0 var(--radius-pill) var(--radius-pill) 0; }
-.jump a:only-child { border-radius: var(--radius-pill); }
-.jump a + a { color: var(--color-action-primary); background: var(--color-surface-base); box-shadow: inset 0 0 0 2px var(--color-action-primary); }
-
-.stage { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; perspective: 1200px; pointer-events: none; }
-/* The words and the button are drawn over the fan. */
-.hero > :not(.stage) { position: relative; z-index: var(--z-index-raised); }
-.tilt { display: flex; align-items: center; justify-content: center; }
-/* The dimming is on the pictures, not on .tilt, whose opacity the script moves. */
-.tilt img { width: 40%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; opacity: 0.22; border-radius: var(--radius-card); }
-.tilt img:first-child { width: 34%; margin-right: -4%; rotate: -6deg; }
-.tilt img:nth-child(2) { position: relative; z-index: var(--z-index-raised); }
-.tilt img:last-child { width: 34%; margin-left: -4%; rotate: 6deg; }
-
 section { margin-top: 72px; scroll-margin-top: 16px; }
+main > section:first-of-type { margin-top: 24px; }
 /* A section's heading is a label over its cards. */
 section h2 { margin: 0 0 24px; text-align: center; font-size: clamp(1.15rem, 2.5vw, 1.5rem); line-height: 1.2; letter-spacing: 0.14em; text-transform: uppercase; }
 .note { margin: -12px auto 24px; max-width: 34em; text-align: center; }
@@ -1329,8 +1309,6 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 @media (prefers-reduced-motion: no-preference) {
   .card.live { transform: perspective(var(--card-fx-perspective)) rotateX(var(--fx-rx)) rotateY(var(--fx-ry)); transition: border-color var(--motion-duration-state) var(--motion-easing-state); }
   .card.live:hover { border-color: var(--color-action-primary); }
-  .jump a { transition: filter var(--motion-duration-state) var(--motion-easing-state); }
-  .jump a:hover { filter: brightness(1.1); }
   /* Where nothing can hover, the light crosses each card now and then by itself. */
   @media (hover: none) {
     .card.live .sweep { animation: light-sweep var(--motion-duration-light-sweep-period) linear infinite; }
@@ -1341,9 +1319,8 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 /* Phones: two cards to a row, then the newest games as tiles. Desktops keep three. */
 @media (max-width: 800px), (pointer: coarse) and (max-height: 500px) {
   .top, main, footer { padding-inline: 16px; }
-  .hero { min-height: 320px; margin-top: 12px; padding: 32px 12px; }
-  .jump a { padding-inline: 18px; }
   section, footer { margin-top: 48px; }
+  main > section:first-of-type { margin-top: 12px; }
   .casino { padding-block: 28px 32px; }
   .games { gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .card.feature { flex-direction: column; }
@@ -1376,12 +1353,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="progress" aria-hidden="true"></div>
 <header class="top"><a class="brand" href="./">prj-x <span>games</span></a><nav><a href="#games">Games</a><a href="#casino">CASINO XP</a></nav></header>
 <main>
-<div class="hero">
-<h1 class="split">Pick a game.<br>Play it now.</h1>
-<p>No install and no account: each one opens right here.</p>
-<p class="jump"><a href="#games">Play now</a><a href="#casino">CASINO XP</a></p>
-<div class="stage" aria-hidden="true"><div class="tilt"><img src="covers/blackjack-demo.webp" alt="" width="960" height="540"><img src="covers/bridges-demo.webp" alt="" width="960" height="540"><img src="covers/chess-demo.webp" alt="" width="960" height="540"></div></div>
-</div>
+<h1 class="sr">prj-x games</h1>
 <section aria-labelledby="games">
 <h2 class="split" id="games">Games</h2>
 <div class="promo" role="region" aria-roledescription="carousel" aria-label="Top games to try">
@@ -1722,6 +1694,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-blackjack-demo-title">Blackjack Basic: changelog</h2>
 <details name="log-blackjack-demo" class="accordion-open-glass" open>
+<summary>0.95.1 · <time datetime="2026-12-30">30 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The games page now starts with the games: the big "Pick a game" panel above them is gone.</li>
+</ul>
+</details>
+<details name="log-blackjack-demo">
 <summary>0.95.0 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -1843,6 +1822,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-bridges-demo-title">Bridges Basic: changelog</h2>
 <details name="log-bridges-demo" class="accordion-open-glass" open>
+<summary>0.95.1 · <time datetime="2026-12-30">30 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The games page now starts with the games: the big "Pick a game" panel above them is gone.</li>
+</ul>
+</details>
+<details name="log-bridges-demo">
 <summary>0.95.0 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -1954,6 +1940,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-chess-demo-title">Chess Basic: changelog</h2>
 <details name="log-chess-demo" class="accordion-open-glass" open>
+<summary>0.95.1 · <time datetime="2026-12-30">30 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The games page now starts with the games: the big "Pick a game" panel above them is gone.</li>
+</ul>
+</details>
+<details name="log-chess-demo">
 <summary>0.95.0 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -2065,6 +2058,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-first-novel-title">First Novel: changelog</h2>
 <details name="log-first-novel" class="accordion-open-glass" open>
+<summary>0.95.1 · <time datetime="2026-12-30">30 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The games page now starts with the games: the big "Pick a game" panel above them is gone.</li>
+</ul>
+</details>
+<details name="log-first-novel">
 <summary>0.95.0 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -2182,6 +2182,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-godot-robot-title">Godot Robot: changelog</h2>
 <details name="log-godot-robot" class="accordion-open-glass" open>
+<summary>0.95.1 · <time datetime="2026-12-30">30 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The games page now starts with the games: the big "Pick a game" panel above them is gone.</li>
+</ul>
+</details>
+<details name="log-godot-robot">
 <summary>0.95.0 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -2269,6 +2276,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-home-decor-demo-title">Home Decor Basic: changelog</h2>
 <details name="log-home-decor-demo" class="accordion-open-glass" open>
+<summary>0.95.1 · <time datetime="2026-12-30">30 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The games page now starts with the games: the big "Pick a game" panel above them is gone.</li>
+</ul>
+</details>
+<details name="log-home-decor-demo">
 <summary>0.95.0 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -2381,6 +2395,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-ludo-demo-title">Ludo Basic: changelog</h2>
 <details name="log-ludo-demo" class="accordion-open-glass" open>
+<summary>0.95.1 · <time datetime="2026-12-30">30 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The games page now starts with the games: the big "Pick a game" panel above them is gone.</li>
+</ul>
+</details>
+<details name="log-ludo-demo">
 <summary>0.95.0 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -2502,6 +2523,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-match-demo-title">Match Basic: changelog</h2>
 <details name="log-match-demo" class="accordion-open-glass" open>
+<summary>0.95.1 · <time datetime="2026-12-30">30 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The games page now starts with the games: the big "Pick a game" panel above them is gone.</li>
+</ul>
+</details>
+<details name="log-match-demo">
 <summary>0.95.0 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -2635,6 +2663,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-mono-card-demo-title">Mono Card Basic: changelog</h2>
 <details name="log-mono-card-demo" class="accordion-open-glass" open>
+<summary>0.95.1 · <time datetime="2026-12-30">30 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The games page now starts with the games: the big "Pick a game" panel above them is gone.</li>
+</ul>
+</details>
+<details name="log-mono-card-demo">
 <summary>0.95.0 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -2739,6 +2774,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-poker-demo-title">Poker Basic: changelog</h2>
 <details name="log-poker-demo" class="accordion-open-glass" open>
+<summary>0.95.1 · <time datetime="2026-12-30">30 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The games page now starts with the games: the big "Pick a game" panel above them is gone.</li>
+</ul>
+</details>
+<details name="log-poker-demo">
 <summary>0.95.0 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -2853,6 +2895,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-racing-demo-title">Racing Basic: changelog</h2>
 <details name="log-racing-demo" class="accordion-open-glass" open>
+<summary>0.95.1 · <time datetime="2026-12-30">30 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The games page now starts with the games: the big "Pick a game" panel above them is gone.</li>
+</ul>
+</details>
+<details name="log-racing-demo">
 <summary>0.95.0 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
 <h3>This game</h3>
 <ul>
@@ -2997,6 +3046,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-roulette-demo-title">Roulette Basic: changelog</h2>
 <details name="log-roulette-demo" class="accordion-open-glass" open>
+<summary>0.95.1 · <time datetime="2026-12-30">30 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The games page now starts with the games: the big "Pick a game" panel above them is gone.</li>
+</ul>
+</details>
+<details name="log-roulette-demo">
 <summary>0.95.0 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -3115,6 +3171,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-slots-demo-title">Slots Basic: changelog</h2>
 <details name="log-slots-demo" class="accordion-open-glass" open>
+<summary>0.95.1 · <time datetime="2026-12-30">30 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The games page now starts with the games: the big "Pick a game" panel above them is gone.</li>
+</ul>
+</details>
+<details name="log-slots-demo">
 <summary>0.95.0 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -3233,6 +3296,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-snakes-n-ladders-demo-title">Snakes and Ladders Basic: changelog</h2>
 <details name="log-snakes-n-ladders-demo" class="accordion-open-glass" open>
+<summary>0.95.1 · <time datetime="2026-12-30">30 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The games page now starts with the games: the big "Pick a game" panel above them is gone.</li>
+</ul>
+</details>
+<details name="log-snakes-n-ladders-demo">
 <summary>0.95.0 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -3347,6 +3417,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-starship-demo-title">Starship Basic: changelog</h2>
 <details name="log-starship-demo" class="accordion-open-glass" open>
+<summary>0.95.1 · <time datetime="2026-12-30">30 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The games page now starts with the games: the big "Pick a game" panel above them is gone.</li>
+</ul>
+</details>
+<details name="log-starship-demo">
 <summary>0.95.0 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -3457,6 +3534,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-trump-cards-demo-title">Trump Cards Basic: changelog</h2>
 <details name="log-trump-cards-demo" class="accordion-open-glass" open>
+<summary>0.95.1 · <time datetime="2026-12-30">30 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The games page now starts with the games: the big "Pick a game" panel above them is gone.</li>
+</ul>
+</details>
+<details name="log-trump-cards-demo">
 <summary>0.95.0 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -3583,6 +3667,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-wild-cards-title">Wild Cards: changelog</h2>
 <details name="log-wild-cards" class="accordion-open-glass" open>
+<summary>0.95.1 · <time datetime="2026-12-30">30 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>The games page now starts with the games: the big "Pick a game" panel above them is gone.</li>
+</ul>
+</details>
+<details name="log-wild-cards">
 <summary>0.95.0 · <time datetime="2026-12-29">29 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -3705,19 +3796,6 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', function () {
     gsap.to('.progress', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
-
-    // The headline arrives letter by letter.
-    var title = new SplitText('h1.split', { type: 'words,chars' });
-    gsap.from(title.chars, { yPercent: 70, rotateX: -80, opacity: 0, stagger: 0.03, duration: 0.8, ease: 'back.out(1.6)' });
-    gsap.from('.hero p', { y: 24, opacity: 0, duration: 0.6, delay: 0.3, ease: 'power3.out' });
-
-    // The fan of covers starts leaning back and stands up from the first scroll.
-    if (document.querySelector('.tilt')) {
-      gsap.fromTo('.tilt', { rotateX: 30, scale: 0.92, opacity: 0.85 }, {
-        rotateX: 0, scale: 1, opacity: 1, ease: 'none',
-        scrollTrigger: { trigger: '.hero', start: 0, end: '+=300', scrub: 0.3, invalidateOnRefresh: true },
-      });
-    }
 
     // Headings arrive word by word.
     gsap.utils.toArray('h2.split').forEach(function (heading) {
