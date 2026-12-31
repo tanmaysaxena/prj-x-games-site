@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+<rect width="400" height="300" fill="#0a1224"/><ellipse cx="200" cy="160" rx="165" ry="105" fill="#204a7a" stroke="#c9d6e8" stroke-width="10"/>
+<g fill="#f5f8ff"><rect x="128" y="112" width="60" height="86" rx="7" transform="rotate(-14 158 155)"/><rect x="170" y="104" width="60" height="86" rx="7"/><rect x="212" y="112" width="60" height="86" rx="7" transform="rotate(14 242 155)"/></g>
+<g font-family="sans-serif" font-size="34" text-anchor="middle"><text x="150" y="165" fill="#1c2433">♣</text><text x="200" y="158" fill="#1c2433">♠</text><text x="250" y="165" fill="#c62828">♥</text></g>
+</svg>
