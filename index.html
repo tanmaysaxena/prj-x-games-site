@@ -1165,6 +1165,31 @@
     background-color: color-mix(in srgb, var(--color-content-tertiary) 12%, transparent);
   }
 }
+/* The landing page's own skin over Camo, the same one the releases site wears: deep green, lime and square edges.
+   Only tokens are set here. It goes after Camo's tokens and before site/landing.css when the page is built. */
+:root {
+  --color-surface-base: #030d02;
+  --color-surface-primary: #06180a;
+  --color-surface-secondary: #0b2410;
+  --color-surface-secondary-inv: #020902;
+  --color-action-primary: #3dff14;
+  --color-action-primary-ink: #021300;
+  --color-focus-ring: #3dff14;
+  --color-stroke-subtle: #1d4a22;
+  --color-stroke-hard: #2f7036;
+  --elevation-glass-nested: #06180a;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-card: 0px;
+  --radius-tile: 0px;
+  --radius-pill: 0px;
+  /* The glow that fades down from the top of the page. */
+  --color-page-glow: #0d3d06;
+  /* Words in the system's face, section headings in the serif one, names on the releases site's pattern. */
+  --font-heading: "Crimson Pro", ui-serif, Georgia, "Times New Roman", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+}
 /* The Camo theme: the whole page wears it. Camo's own tokens are put in front of this sheet when the page is built. */
 /* Jura for titles, Crimson Pro for text: both OFL, copied next to this page by pnpm site:build. */
 @font-face { font-family: 'Jura'; font-style: normal; font-weight: 300 700; font-display: swap; src: url('fonts/Jura.ttf') format('truetype'); }
@@ -1173,7 +1198,7 @@
 :root { --strip: 36px; --fx-x: 50%; --fx-y: 50%; --fx-rx: 0deg; --fx-ry: 0deg; --fx-glow: 0; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: var(--strip); }
-body { margin: 0; min-height: 100vh; padding-top: var(--strip); background: var(--color-surface-base); color: var(--color-content-primary); font: 18px/1.5 var(--font-body); color-scheme: dark; }
+body { margin: 0; min-height: 100vh; padding-top: var(--strip); background: linear-gradient(var(--color-page-glow), var(--color-surface-base) 900px) no-repeat var(--color-surface-base); color: var(--color-content-primary); font: 16px/1.5 var(--font-body); color-scheme: dark; }
 h1, h2, h3 { font-family: var(--font-display); }
 :focus-visible { outline: var(--ring-width) solid var(--color-focus-ring); outline-offset: var(--ring-offset); }
 
@@ -1190,15 +1215,16 @@ h1, h2, h3 { font-family: var(--font-display); }
 
 section { margin-top: 72px; scroll-margin-top: 16px; }
 main > section:first-of-type { margin-top: 24px; }
-/* A section's heading is a label over its cards. */
-section h2 { margin: 0 0 24px; text-align: center; font-size: clamp(1.15rem, 2.5vw, 1.5rem); line-height: 1.2; letter-spacing: 0.14em; text-transform: uppercase; }
+section h2 { margin: 0 0 24px; text-align: center; font: 500 clamp(1.75rem, 4vw, 2.75rem)/1.15 var(--font-heading); }
+/* Three quiet dots between one section and the next. */
+main > section:not(:last-of-type):not(.casino)::after { content: ''; display: block; width: 4px; height: 4px; margin: 56px auto 0; background: var(--color-stroke-hard); box-shadow: -16px 0 0 var(--color-stroke-hard), 16px 0 0 var(--color-stroke-hard); }
 .note { margin: -12px auto 24px; max-width: 34em; text-align: center; }
 
 /* The casino band runs from edge to edge: its colour is carried sideways by a shadow, which never makes the page wider. */
 .casino { padding-block: 40px 48px; background: var(--color-band-casino); box-shadow: 0 0 0 100vmax var(--color-band-casino); clip-path: inset(0 -100vmax); color: var(--color-content-primary-inv); }
 .casino h2::before { content: '\2660 \2665 \2663 \2666'; display: block; margin-bottom: 4px; font-size: 2.5rem; line-height: 1.1; letter-spacing: 0.15em; }
 
-.games { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.games { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .games > li { display: flex; min-width: 0; }
 
 /* The banner: the page's card, as wide as the whole grid, one to a view. The row snaps, so a finger can swipe it. */
@@ -1240,23 +1266,38 @@ section h2 { margin: 0 0 24px; text-align: center; font-size: clamp(1.15rem, 2.5
 .card::before { content: ''; position: absolute; inset: 0; z-index: var(--z-index-raised); pointer-events: none; opacity: var(--fx-glow); background: radial-gradient(circle at var(--fx-x) var(--fx-y), color-mix(in srgb, var(--color-action-primary) var(--card-fx-sheen-strength), transparent), transparent var(--card-fx-sheen-reach)); }
 .sweep { position: absolute; inset: 0; z-index: var(--z-index-raised); pointer-events: none; translate: -120% 0; background: linear-gradient(105deg, transparent 35%, var(--elevation-glass-raised) 50%, transparent 65%); }
 
-.cover { position: relative; aspect-ratio: 16 / 9; background: var(--color-surface-secondary); }
-.cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.cover.plain { background: linear-gradient(135deg, var(--color-action-primary-deep), var(--color-surface-secondary)); }
-.soon .cover img, .soon .cover.plain { filter: grayscale(1) brightness(0.7); }
-/* The tags sit on the bottom of the picture, each on a solid chip. */
-.tags { position: absolute; inset: auto 8px 8px; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.tags li { position: relative; z-index: var(--z-index-raised); padding: 2px 10px; font-size: 0.75rem; line-height: 1.5; border-radius: var(--radius-pill); border: 1px solid var(--color-stroke-hard); background: var(--color-surface-base); }
-
-/* The title strip under the picture. */
-.body { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; flex: 1; min-height: 56px; padding: 10px 12px; text-align: center; border-top: 1px solid var(--color-stroke-subtle); }
-.body h3 { margin: 0; font-size: 1.15rem; line-height: 1.2; overflow-wrap: anywhere; }
-/* When and how many times: one quiet line that wraps only between its two facts. */
-.body .stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; margin: 0; font-size: 0.8rem; line-height: 1.5; color: var(--color-content-secondary); }
+/* A card, on the releases site's pattern: icon and version, name, facts, screens and a last row of its own. */
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 22px 22px 0; }
+.mark { flex: none; width: 56px; height: 56px; }
+span.mark { display: grid; place-items: center; font: 700 1.75rem var(--font-display); color: var(--color-action-primary); background: var(--color-surface-secondary); }
+.ver { margin: 0; min-width: 0; text-align: right; color: var(--color-content-secondary); }
+.ver b { display: block; font: 700 1.5rem var(--font-display); color: var(--color-content-primary); }
+.ver span { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.card h3 { margin: 18px 22px 8px; font: 400 1.9rem/1.1 var(--font-body); overflow-wrap: anywhere; }
+/* The facts, a row each. The rating is the last of them, and keeps its room so that the screens line up. */
+.card .stats { display: flex; flex-direction: column; align-items: flex-start; margin: 0 22px; font-size: 0.875rem; color: var(--color-content-secondary); }
 .stats span { white-space: nowrap; }
-
-/* The changelog's button sits above the card's link. */
-.log { position: relative; z-index: var(--z-index-raised); min-height: 44px; min-width: 44px; padding: 0 12px; font: 700 0.85rem var(--font-display); color: var(--color-action-primary); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.rating { margin: 0 22px 18px; font-size: 0.875rem; color: var(--color-content-secondary); }
+/* The screens, the cover in front. Each is a step right and down from the one behind it. */
+.shots { position: relative; aspect-ratio: 16 / 11; margin-top: auto; overflow: hidden; }
+.shots img { position: absolute; width: 80%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--color-stroke-hard); box-shadow: -8px 8px 24px var(--color-surface-glass); }
+.shots img:nth-child(1) { left: 5%; top: 3%; }
+.shots img:nth-child(2) { left: 13%; top: 19%; }
+.shots img:nth-child(3) { left: 21%; top: 35%; }
+.shots.n1 img { width: 92%; left: 8%; top: 12%; }
+.shots.n2 img:nth-child(1) { left: 6%; top: 6%; }
+.shots.n2 img:nth-child(2) { left: 18%; top: 30%; }
+.shots.plain { background: linear-gradient(135deg, var(--color-action-primary-deep), var(--color-surface-secondary)); }
+.soon .shots { filter: grayscale(1) brightness(0.7); }
+/* The last row. The whole of it opens the changelog. */
+.foot { border-top: 1px solid var(--color-stroke-subtle); }
+.chip { display: flex; align-items: center; gap: 4px; width: 100%; min-height: 56px; padding: 0 22px; border: 0; background: none; font: 700 0.875rem var(--font-body); letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-action-primary); }
+button.chip { position: relative; z-index: var(--z-index-raised); cursor: pointer; }
+button.chip:focus-visible { outline-offset: -4px; }
+/* The arrow is the releases site's picture, used as a shape: green like the words, white under the pointer. */
+.out { width: 20px; height: 20px; background: var(--color-action-primary); mask: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAACXBIWXMAACxLAAAsSwGlPZapAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAZBJREFUeAHt29tNw0AURdHrUACkg7RCKVRGKSkFdxCnABg4PASIODaS53Hv7PWTRMrX2VEky2MzAAAAAAAAAAAAAEBUg2V2TlMyx26Hu6wb7QxVEaAyAlRGgMoIcN1omRFg3vhi6d4yI8Bl7+Pvh/1omWW/DmjBKZ0OOxuOb28PK75ebHwJH6Dl8SV0gNbHl7ABPIwvIQN4GV/CBfA0voQK4G18CRPA4/gSIoDX8cV9AM/ji+sA3scXtwEijC8uA0QZX9wFiDS+uAoQbXxxEyDi+OIiQNTxpfkAkceXpgNEH1+aDdDD+NJkgJLjL51d7e5saC+//C9NBehtfGkmQI/jSxMBeh1fqgfoeXypGqD38aVaAMb/UCUA438rHoDxfysagPH/KhaA8S8rEoDx52UPwPjXZQ3A+MuyBWD8dbIEYPz1Ng/A+P+zeYAbGx6N8VfbPMCzpQdbfsKc8T9lud+58DfE+D9ku+E8E4HxS1KEc5qedPJAr/psKEujT2k6Mj4AAAAAAAAAAAAAAACAXrwCgG13rP/CPBMAAAAASUVORK5CYII=") center / contain no-repeat; }
+button.chip:hover, button.chip:focus-visible { color: var(--color-content-primary); }
+button.chip:hover .out, button.chip:focus-visible .out { background: var(--color-content-primary); }
 
 /* The changelog's bottom sheet. Scrim, glass card, Close pill and open fold are Camo's classes (camo-base.css); this
    only places them: the pill floating over a card that rises from the bottom, 480px wide where there is room. */
@@ -1299,7 +1340,7 @@ html:has(.changes[open]) { scrollbar-gutter: stable; }
 
 /* The whole card is the link. Its words are for screen readers, and the card shows the focus ring. */
 a.play { position: absolute; inset: 0; z-index: var(--z-index-raised); }
-button.play:disabled { min-height: 44px; padding: 6px 12px; font: 700 0.85rem var(--font-display); background: transparent; color: var(--color-content-secondary); border: 1px dashed var(--color-stroke-dashed); border-radius: var(--radius-pill); cursor: not-allowed; }
+button.desktop:disabled { min-height: 44px; margin: 8px 22px; padding: 6px 12px; font: 700 0.85rem var(--font-display); background: transparent; color: var(--color-content-secondary); border: 1px dashed var(--color-stroke-dashed); border-radius: var(--radius-pill); cursor: not-allowed; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 footer { margin-top: 72px; padding-top: 24px; padding-bottom: 56px; text-align: center; border-top: 1px solid var(--color-stroke-subtle); color: var(--color-content-secondary); font-size: 0.9rem; }
@@ -1326,11 +1367,16 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
   .card.feature { flex-direction: column; }
   .shot { flex: none; }
   .words { padding: 14px 12px; }
-  .cover { aspect-ratio: 4 / 3; }
-  .tags { inset: auto 6px 6px; gap: 4px; }
-  .tags li { padding-inline: 6px; }
-  .body { padding: 8px; }
-  .body h3 { font-size: 1rem; }
+  .head { padding: 10px 10px 0; gap: 4px; }
+  .mark { width: 34px; height: 34px; }
+  span.mark { font-size: 1.1rem; }
+  .ver b { font-size: 1rem; }
+  .ver span { letter-spacing: 0.06em; }
+  .card h3 { margin: 10px 10px 4px; font-size: 1.15rem; line-height: 1.2; }
+  .card .stats { margin-inline: 10px; font-size: 0.75rem; }
+  .rating { margin: 0 10px 10px; font-size: 0.75rem; }
+  .chip { min-height: 44px; padding: 0 10px; font-size: 0.75rem; }
+  button.desktop:disabled { margin: 8px 10px; }
   .fresh { display: block; }
 }
 
@@ -1400,161 +1446,131 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <ul class="games">
 <li>
 <div class="card live">
-<div class="cover">
-<ul class="tags"><li>Browser</li><li>All ages</li></ul>
-<img src="covers/chess-demo.webp" alt="" width="960" height="540" loading="lazy">
-</div>
-<div class="body">
+<div class="head"><img class="mark" src="icons/chess-demo.svg" alt="" width="56" height="56"><p class="ver"><b>v0.98.0</b><span>Browser</span></p></div>
 <h3>Chess Basic</h3>
-<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>155 iterations</span></p>
+<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>156 iterations</span></p>
+<p class="rating">All ages</p>
 <p class="sr">Chess against the computer, from beginner to club level.</p>
+<div class="shots n3" aria-hidden="true"><img src="screens/chess-demo-1.webp" alt="" width="960" height="540" loading="lazy"><img src="screens/chess-demo-2.webp" alt="" width="960" height="540" loading="lazy"><img src="covers/chess-demo.webp" alt="" width="960" height="540" loading="lazy"></div>
 <a class="play" href="play/chess-demo/"><span class="sr">Play Chess Basic</span></a>
-<button class="log" type="button" data-log="chess-demo" aria-haspopup="dialog">Changelog<span class="sr"> of Chess Basic</span></button>
-</div>
+<div class="foot"><button class="chip" type="button" data-log="chess-demo" aria-haspopup="dialog"><span class="word">Changelog</span><span class="sr"> of Chess Basic</span><i class="out" aria-hidden="true"></i></button></div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
 </li>
 <li>
 <div class="card live">
-<div class="cover">
-<ul class="tags"><li>Browser · 3D</li><li>All ages</li></ul>
-<img src="covers/racing-demo.webp" alt="" width="960" height="540" loading="lazy">
-</div>
-<div class="body">
+<div class="head"><img class="mark" src="icons/racing-demo.svg" alt="" width="56" height="56"><p class="ver"><b>v0.103.0</b><span>Browser · 3D</span></p></div>
 <h3>Drive!</h3>
-<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>188 iterations</span></p>
+<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>189 iterations</span></p>
+<p class="rating">All ages</p>
 <p class="sr">An endless drive through Indian cities. Dodge autos, e-rickshaws and potholes, collect coins and upgrade your car as day turns to night.</p>
+<div class="shots n3" aria-hidden="true"><img src="screens/racing-demo-1.webp" alt="" width="960" height="540" loading="lazy"><img src="screens/racing-demo-2.webp" alt="" width="960" height="540" loading="lazy"><img src="covers/racing-demo.webp" alt="" width="960" height="540" loading="lazy"></div>
 <a class="play" href="play/racing-demo/"><span class="sr">Play Drive!</span></a>
-<button class="log" type="button" data-log="racing-demo" aria-haspopup="dialog">Changelog<span class="sr"> of Drive!</span></button>
-</div>
+<div class="foot"><button class="chip" type="button" data-log="racing-demo" aria-haspopup="dialog"><span class="word">Changelog</span><span class="sr"> of Drive!</span><i class="out" aria-hidden="true"></i></button></div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
 </li>
 <li>
 <div class="card live">
-<div class="cover">
-<ul class="tags"><li>Story</li><li>All ages</li></ul>
-<img src="covers/first-novel.webp" alt="" width="960" height="540" loading="lazy">
-</div>
-<div class="body">
+<div class="head"><img class="mark" src="icons/first-novel.svg" alt="" width="56" height="56"><p class="ver"><b>v0.98.0</b><span>Story</span></p></div>
 <h3>First Novel</h3>
-<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>200 iterations</span></p>
+<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>201 iterations</span></p>
+<p class="rating">All ages</p>
 <p class="sr">A visual novel that reads like a comic, with a small 3D area to walk around.</p>
+<div class="shots n3" aria-hidden="true"><img src="screens/first-novel-1.webp" alt="" width="960" height="540" loading="lazy"><img src="screens/first-novel-2.webp" alt="" width="960" height="540" loading="lazy"><img src="covers/first-novel.webp" alt="" width="960" height="540" loading="lazy"></div>
 <a class="play" href="play/first-novel/"><span class="sr">Play First Novel</span></a>
-<button class="log" type="button" data-log="first-novel" aria-haspopup="dialog">Changelog<span class="sr"> of First Novel</span></button>
-</div>
+<div class="foot"><button class="chip" type="button" data-log="first-novel" aria-haspopup="dialog"><span class="word">Changelog</span><span class="sr"> of First Novel</span><i class="out" aria-hidden="true"></i></button></div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
 </li>
 <li>
 <div class="card live">
-<div class="cover">
-<ul class="tags"><li>Browser · 3D</li><li>All ages</li></ul>
-<img src="covers/godot-robot.webp" alt="" width="960" height="540" loading="lazy">
-</div>
-<div class="body">
+<div class="head"><img class="mark" src="icons/godot-robot.svg" alt="" width="56" height="56"><p class="ver"><b>v0.98.0</b><span>Browser · 3D</span></p></div>
 <h3>Godot Robot</h3>
-<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>45 iterations</span></p>
+<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>46 iterations</span></p>
+<p class="rating">All ages</p>
 <p class="sr">A robot in a 216 m world of nine regions, from a scrapyard with a dead beacon to towers, shops and canyons. Find three spare parts while power, coolant and oil run down. A rough prototype.</p>
+<div class="shots n3" aria-hidden="true"><img src="screens/godot-robot-1.webp" alt="" width="960" height="540" loading="lazy"><img src="screens/godot-robot-2.webp" alt="" width="960" height="540" loading="lazy"><img src="covers/godot-robot.webp" alt="" width="960" height="540" loading="lazy"></div>
 <a class="play" href="play/godot-robot/"><span class="sr">Play Godot Robot</span></a>
-<button class="log" type="button" data-log="godot-robot" aria-haspopup="dialog">Changelog<span class="sr"> of Godot Robot</span></button>
-</div>
+<div class="foot"><button class="chip" type="button" data-log="godot-robot" aria-haspopup="dialog"><span class="word">Changelog</span><span class="sr"> of Godot Robot</span><i class="out" aria-hidden="true"></i></button></div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
 </li>
 <li>
 <div class="card live">
-<div class="cover">
-<ul class="tags"><li>Browser · 3D</li><li>All ages</li></ul>
-<img src="covers/home-decor-demo.webp" alt="" width="960" height="540" loading="lazy">
-</div>
-<div class="body">
+<div class="head"><img class="mark" src="icons/home-decor-demo.svg" alt="" width="56" height="56"><p class="ver"><b>v0.98.0</b><span>Browser · 3D</span></p></div>
 <h3>Home Decor Basic</h3>
-<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>198 iterations</span></p>
+<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>199 iterations</span></p>
+<p class="rating">All ages</p>
 <p class="sr">Furnish a flat in Bengaluru and live in it, then rent or buy more homes and let them to guests or tenants.</p>
+<div class="shots n3" aria-hidden="true"><img src="screens/home-decor-demo-1.webp" alt="" width="960" height="540" loading="lazy"><img src="screens/home-decor-demo-2.webp" alt="" width="960" height="540" loading="lazy"><img src="covers/home-decor-demo.webp" alt="" width="960" height="540" loading="lazy"></div>
 <a class="play" href="play/home-decor-demo/"><span class="sr">Play Home Decor Basic</span></a>
-<button class="log" type="button" data-log="home-decor-demo" aria-haspopup="dialog">Changelog<span class="sr"> of Home Decor Basic</span></button>
-</div>
+<div class="foot"><button class="chip" type="button" data-log="home-decor-demo" aria-haspopup="dialog"><span class="word">Changelog</span><span class="sr"> of Home Decor Basic</span><i class="out" aria-hidden="true"></i></button></div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
 </li>
 <li>
 <div class="card live">
-<div class="cover">
-<ul class="tags"><li>Browser · 3D</li><li>All ages</li></ul>
-<img src="covers/ludo-demo.webp" alt="" width="960" height="540" loading="lazy">
-</div>
-<div class="body">
+<div class="head"><img class="mark" src="icons/ludo-demo.svg" alt="" width="56" height="56"><p class="ver"><b>v0.98.0</b><span>Browser · 3D</span></p></div>
 <h3>Ludo Basic</h3>
-<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>191 iterations</span></p>
+<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>192 iterations</span></p>
+<p class="rating">All ages</p>
 <p class="sr">Ludo on a 3D wooden board for two to four players, people or the computer. Roll a 6, race your four pawns home. No real money, no accounts, no ads.</p>
+<div class="shots n3" aria-hidden="true"><img src="screens/ludo-demo-1.webp" alt="" width="960" height="540" loading="lazy"><img src="screens/ludo-demo-2.webp" alt="" width="960" height="540" loading="lazy"><img src="covers/ludo-demo.webp" alt="" width="960" height="540" loading="lazy"></div>
 <a class="play" href="play/ludo-demo/"><span class="sr">Play Ludo Basic</span></a>
-<button class="log" type="button" data-log="ludo-demo" aria-haspopup="dialog">Changelog<span class="sr"> of Ludo Basic</span></button>
-</div>
+<div class="foot"><button class="chip" type="button" data-log="ludo-demo" aria-haspopup="dialog"><span class="word">Changelog</span><span class="sr"> of Ludo Basic</span><i class="out" aria-hidden="true"></i></button></div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
 </li>
 <li>
 <div class="card live">
-<div class="cover">
-<ul class="tags"><li>Browser · 3D</li><li>All ages</li></ul>
-<img src="covers/snakes-n-ladders-demo.webp" alt="" width="960" height="540" loading="lazy">
-</div>
-<div class="body">
+<div class="head"><img class="mark" src="icons/snakes-n-ladders-demo.svg" alt="" width="56" height="56"><p class="ver"><b>v0.98.0</b><span>Browser · 3D</span></p></div>
 <h3>Snakes and Ladders Basic</h3>
-<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>157 iterations</span></p>
+<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>158 iterations</span></p>
+<p class="rating">All ages</p>
 <p class="sr">Snakes and Ladders on a 3D board: two to four players, people or the computer, a die that tumbles, pawns that climb and slide. No real money, no accounts, no ads.</p>
+<div class="shots n3" aria-hidden="true"><img src="screens/snakes-n-ladders-demo-1.webp" alt="" width="960" height="540" loading="lazy"><img src="screens/snakes-n-ladders-demo-2.webp" alt="" width="960" height="540" loading="lazy"><img src="covers/snakes-n-ladders-demo.webp" alt="" width="960" height="540" loading="lazy"></div>
 <a class="play" href="play/snakes-n-ladders-demo/"><span class="sr">Play Snakes and Ladders Basic</span></a>
-<button class="log" type="button" data-log="snakes-n-ladders-demo" aria-haspopup="dialog">Changelog<span class="sr"> of Snakes and Ladders Basic</span></button>
-</div>
+<div class="foot"><button class="chip" type="button" data-log="snakes-n-ladders-demo" aria-haspopup="dialog"><span class="word">Changelog</span><span class="sr"> of Snakes and Ladders Basic</span><i class="out" aria-hidden="true"></i></button></div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
 </li>
 <li>
 <div class="card live">
-<div class="cover">
-<ul class="tags"><li>Browser · 3D</li><li>All ages</li></ul>
-<img src="covers/starship-demo.webp" alt="" width="960" height="540" loading="lazy">
-</div>
-<div class="body">
+<div class="head"><img class="mark" src="icons/starship-demo.svg" alt="" width="56" height="56"><p class="ver"><b>v0.98.0</b><span>Browser · 3D</span></p></div>
 <h3>Starship Basic</h3>
-<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>154 iterations</span></p>
+<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>155 iterations</span></p>
+<p class="rating">All ages</p>
 <p class="sr">A 3D space dogfight: fly a fighter, shoot down waves of enemy ships.</p>
+<div class="shots n3" aria-hidden="true"><img src="screens/starship-demo-1.webp" alt="" width="960" height="540" loading="lazy"><img src="screens/starship-demo-2.webp" alt="" width="960" height="540" loading="lazy"><img src="covers/starship-demo.webp" alt="" width="960" height="540" loading="lazy"></div>
 <a class="play" href="play/starship-demo/"><span class="sr">Play Starship Basic</span></a>
-<button class="log" type="button" data-log="starship-demo" aria-haspopup="dialog">Changelog<span class="sr"> of Starship Basic</span></button>
-</div>
+<div class="foot"><button class="chip" type="button" data-log="starship-demo" aria-haspopup="dialog"><span class="word">Changelog</span><span class="sr"> of Starship Basic</span><i class="out" aria-hidden="true"></i></button></div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
 </li>
 <li>
 <div class="card live">
-<div class="cover">
-<ul class="tags"><li>Browser · 3D</li><li>All ages</li></ul>
-<img src="covers/trump-cards-demo.webp" alt="" width="960" height="540" loading="lazy">
-</div>
-<div class="body">
+<div class="head"><img class="mark" src="icons/trump-cards-demo.svg" alt="" width="56" height="56"><p class="ver"><b>v0.101.0</b><span>Browser · 3D</span></p></div>
 <h3>Trump Cards Basic</h3>
-<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>170 iterations</span></p>
+<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>171 iterations</span></p>
+<p class="rating">All ages</p>
 <p class="sr">Wrestling trump cards: pick the number your top card can win with (a deck has 4 to 8; for some, lowest wins). Watch for jokers. Play the computer, or friends in a room you share by link.</p>
+<div class="shots n3" aria-hidden="true"><img src="screens/trump-cards-demo-1.webp" alt="" width="960" height="540" loading="lazy"><img src="screens/trump-cards-demo-2.webp" alt="" width="960" height="540" loading="lazy"><img src="covers/trump-cards-demo.webp" alt="" width="960" height="540" loading="lazy"></div>
 <a class="play" href="play/trump-cards-demo/"><span class="sr">Play Trump Cards Basic</span></a>
-<button class="log" type="button" data-log="trump-cards-demo" aria-haspopup="dialog">Changelog<span class="sr"> of Trump Cards Basic</span></button>
-</div>
+<div class="foot"><button class="chip" type="button" data-log="trump-cards-demo" aria-haspopup="dialog"><span class="word">Changelog</span><span class="sr"> of Trump Cards Basic</span><i class="out" aria-hidden="true"></i></button></div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
 </li>
 <li>
 <div class="card live">
-<div class="cover">
-<ul class="tags"><li>Browser · 3D</li><li>All ages</li></ul>
-<img src="covers/wild-cards.webp" alt="" width="960" height="540" loading="lazy">
-</div>
-<div class="body">
+<div class="head"><img class="mark" src="icons/wild-cards.svg" alt="" width="56" height="56"><p class="ver"><b>v0.98.0</b><span>Browser · 3D</span></p></div>
 <h3>Wild Cards</h3>
-<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>160 iterations</span></p>
+<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>161 iterations</span></p>
+<p class="rating">All ages</p>
 <p class="sr">A quick card game for two to four on a 3D table: match the colour or number, play Skip, Reverse and Draw Two, call Last card! No real money, no accounts, no ads.</p>
+<div class="shots n3" aria-hidden="true"><img src="screens/wild-cards-1.webp" alt="" width="960" height="540" loading="lazy"><img src="screens/wild-cards-2.webp" alt="" width="960" height="540" loading="lazy"><img src="covers/wild-cards.webp" alt="" width="960" height="540" loading="lazy"></div>
 <a class="play" href="play/wild-cards/"><span class="sr">Play Wild Cards</span></a>
-<button class="log" type="button" data-log="wild-cards" aria-haspopup="dialog">Changelog<span class="sr"> of Wild Cards</span></button>
-</div>
+<div class="foot"><button class="chip" type="button" data-log="wild-cards" aria-haspopup="dialog"><span class="word">Changelog</span><span class="sr"> of Wild Cards</span><i class="out" aria-hidden="true"></i></button></div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
 </li>
@@ -1566,161 +1582,131 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <ul class="games">
 <li>
 <div class="card live">
-<div class="cover">
-<ul class="tags"><li>Browser · 3D</li><li>All ages</li></ul>
-<img src="covers/three-two-five.webp" alt="" width="960" height="540" loading="lazy">
-</div>
-<div class="body">
+<div class="head"><img class="mark" src="icons/three-two-five.svg" alt="" width="56" height="56"><p class="ver"><b>v0.104.0</b><span>Browser · 3D</span></p></div>
 <h3>3-2-5</h3>
-<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>152 iterations</span></p>
+<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>153 iterations</span></p>
+<p class="rating">All ages</p>
 <p class="sr">Teen do paanch for exactly three: take five, three or two tricks with a thirty-card deck, then pull cards blind from whoever fell short. Against the computer or friends in a room.</p>
+<div class="shots n3" aria-hidden="true"><img src="screens/three-two-five-1.webp" alt="" width="960" height="540" loading="lazy"><img src="screens/three-two-five-2.webp" alt="" width="960" height="540" loading="lazy"><img src="covers/three-two-five.webp" alt="" width="960" height="540" loading="lazy"></div>
 <a class="play" href="play/three-two-five/"><span class="sr">Play 3-2-5</span></a>
-<button class="log" type="button" data-log="three-two-five" aria-haspopup="dialog">Changelog<span class="sr"> of 3-2-5</span></button>
-</div>
+<div class="foot"><button class="chip" type="button" data-log="three-two-five" aria-haspopup="dialog"><span class="word">Changelog</span><span class="sr"> of 3-2-5</span><i class="out" aria-hidden="true"></i></button></div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
 </li>
 <li>
 <div class="card live">
-<div class="cover">
-<ul class="tags"><li>Browser · 3D</li><li>Mature</li></ul>
-<img src="covers/blackjack-demo.webp" alt="" width="960" height="540" loading="lazy">
-</div>
-<div class="body">
+<div class="head"><img class="mark" src="icons/blackjack-demo.svg" alt="" width="56" height="56"><p class="ver"><b>v0.104.0</b><span>Browser · 3D</span></p></div>
 <h3>Blackjack Basic</h3>
-<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>187 iterations</span></p>
+<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>188 iterations</span></p>
+<p class="rating">Mature</p>
 <p class="sr">Blackjack on a 3D table: hit, stand, double, split, insurance. Play chips only: no real money, ever.</p>
+<div class="shots n3" aria-hidden="true"><img src="screens/blackjack-demo-1.webp" alt="" width="960" height="540" loading="lazy"><img src="screens/blackjack-demo-2.webp" alt="" width="960" height="540" loading="lazy"><img src="covers/blackjack-demo.webp" alt="" width="960" height="540" loading="lazy"></div>
 <a class="play" href="play/blackjack-demo/"><span class="sr">Play Blackjack Basic</span></a>
-<button class="log" type="button" data-log="blackjack-demo" aria-haspopup="dialog">Changelog<span class="sr"> of Blackjack Basic</span></button>
-</div>
+<div class="foot"><button class="chip" type="button" data-log="blackjack-demo" aria-haspopup="dialog"><span class="word">Changelog</span><span class="sr"> of Blackjack Basic</span><i class="out" aria-hidden="true"></i></button></div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
 </li>
 <li>
 <div class="card live">
-<div class="cover">
-<ul class="tags"><li>Browser · 3D</li><li>All ages</li></ul>
-<img src="covers/bridges-demo.webp" alt="" width="960" height="540" loading="lazy">
-</div>
-<div class="body">
+<div class="head"><img class="mark" src="icons/bridges-demo.svg" alt="" width="56" height="56"><p class="ver"><b>v0.104.0</b><span>Browser · 3D</span></p></div>
 <h3>Bridges Basic</h3>
-<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>164 iterations</span></p>
-<p class="sr">Contract bridge for four: bid in pairs, then win the tricks you promised. Play with computer partners and opponents, or friends in a room you share by link, with a hint button that says why.</p>
-<a class="play" href="play/bridges-demo/"><span class="sr">Play Bridges Basic</span></a>
-<button class="log" type="button" data-log="bridges-demo" aria-haspopup="dialog">Changelog<span class="sr"> of Bridges Basic</span></button>
-</div>
-<span class="sweep" aria-hidden="true"></span>
-</div>
-</li>
-<li>
-<div class="card live">
-<div class="cover">
-<ul class="tags"><li>Browser · 3D</li><li>All ages</li></ul>
-<img src="covers/chutney.webp" alt="" width="960" height="540" loading="lazy">
-</div>
-<div class="body">
-<h3>Chutney</h3>
-<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>152 iterations</span></p>
-<p class="sr">A card scramble for two to six: flip the top of your unseen stack, match the colour or the suit and the whole pile is yours. Win every card. Play the computer, or friends in a room you share by link.</p>
-<a class="play" href="play/chutney/"><span class="sr">Play Chutney</span></a>
-<button class="log" type="button" data-log="chutney" aria-haspopup="dialog">Changelog<span class="sr"> of Chutney</span></button>
-</div>
-<span class="sweep" aria-hidden="true"></span>
-</div>
-</li>
-<li>
-<div class="card live">
-<div class="cover">
-<ul class="tags"><li>Browser</li><li>All ages</li></ul>
-<img src="covers/jodi.webp" alt="" width="960" height="540" loading="lazy">
-</div>
-<div class="body">
-<h3>Jodi</h3>
-<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>152 iterations</span></p>
-<p class="sr">Turn two cards and match the number, whatever the suit. Remember where they lie: a pair gives you another go. Two to four, against the computer or friends in a room.</p>
-<a class="play" href="play/jodi/"><span class="sr">Play Jodi</span></a>
-<button class="log" type="button" data-log="jodi" aria-haspopup="dialog">Changelog<span class="sr"> of Jodi</span></button>
-</div>
-<span class="sweep" aria-hidden="true"></span>
-</div>
-</li>
-<li>
-<div class="card live">
-<div class="cover">
-<ul class="tags"><li>Browser</li><li>All ages</li></ul>
-<img src="covers/match-demo.webp" alt="" width="960" height="540" loading="lazy">
-</div>
-<div class="body">
-<h3>Match Basic</h3>
-<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>211 iterations</span></p>
-<p class="sr">Drag matching playing cards together to make the next one, from the 2 up to the Ace.</p>
-<a class="play" href="play/match-demo/"><span class="sr">Play Match Basic</span></a>
-<button class="log" type="button" data-log="match-demo" aria-haspopup="dialog">Changelog<span class="sr"> of Match Basic</span></button>
-</div>
-<span class="sweep" aria-hidden="true"></span>
-</div>
-</li>
-<li>
-<div class="card live">
-<div class="cover">
-<ul class="tags"><li>Browser · 3D</li><li>All ages</li></ul>
-<img src="covers/mono-card-demo.webp" alt="" width="960" height="540" loading="lazy">
-</div>
-<div class="body">
-<h3>Mono Card Basic</h3>
-<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>158 iterations</span></p>
-<p class="sr">Build three full bazaar streets first: collect shops, charge rent, barter and block. A card game for two to five, against the computer or friends in a room. No real money, no accounts, no ads.</p>
-<a class="play" href="play/mono-card-demo/"><span class="sr">Play Mono Card Basic</span></a>
-<button class="log" type="button" data-log="mono-card-demo" aria-haspopup="dialog">Changelog<span class="sr"> of Mono Card Basic</span></button>
-</div>
-<span class="sweep" aria-hidden="true"></span>
-</div>
-</li>
-<li>
-<div class="card live">
-<div class="cover">
-<ul class="tags"><li>Browser · 3D</li><li>Mature</li></ul>
-<img src="covers/poker-demo.webp" alt="" width="960" height="540" loading="lazy">
-</div>
-<div class="body">
-<h3>Poker Basic</h3>
 <p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>165 iterations</span></p>
+<p class="rating">All ages</p>
+<p class="sr">Contract bridge for four: bid in pairs, then win the tricks you promised. Play with computer partners and opponents, or friends in a room you share by link, with a hint button that says why.</p>
+<div class="shots n3" aria-hidden="true"><img src="screens/bridges-demo-1.webp" alt="" width="960" height="540" loading="lazy"><img src="screens/bridges-demo-2.webp" alt="" width="960" height="540" loading="lazy"><img src="covers/bridges-demo.webp" alt="" width="960" height="540" loading="lazy"></div>
+<a class="play" href="play/bridges-demo/"><span class="sr">Play Bridges Basic</span></a>
+<div class="foot"><button class="chip" type="button" data-log="bridges-demo" aria-haspopup="dialog"><span class="word">Changelog</span><span class="sr"> of Bridges Basic</span><i class="out" aria-hidden="true"></i></button></div>
+<span class="sweep" aria-hidden="true"></span>
+</div>
+</li>
+<li>
+<div class="card live">
+<div class="head"><img class="mark" src="icons/chutney.svg" alt="" width="56" height="56"><p class="ver"><b>v0.104.0</b><span>Browser · 3D</span></p></div>
+<h3>Chutney</h3>
+<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>153 iterations</span></p>
+<p class="rating">All ages</p>
+<p class="sr">A card scramble for two to six: flip the top of your unseen stack, match the colour or the suit and the whole pile is yours. Win every card. Play the computer, or friends in a room you share by link.</p>
+<div class="shots n3" aria-hidden="true"><img src="screens/chutney-1.webp" alt="" width="960" height="540" loading="lazy"><img src="screens/chutney-2.webp" alt="" width="960" height="540" loading="lazy"><img src="covers/chutney.webp" alt="" width="960" height="540" loading="lazy"></div>
+<a class="play" href="play/chutney/"><span class="sr">Play Chutney</span></a>
+<div class="foot"><button class="chip" type="button" data-log="chutney" aria-haspopup="dialog"><span class="word">Changelog</span><span class="sr"> of Chutney</span><i class="out" aria-hidden="true"></i></button></div>
+<span class="sweep" aria-hidden="true"></span>
+</div>
+</li>
+<li>
+<div class="card live">
+<div class="head"><img class="mark" src="icons/jodi.svg" alt="" width="56" height="56"><p class="ver"><b>v0.104.0</b><span>Browser</span></p></div>
+<h3>Jodi</h3>
+<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>153 iterations</span></p>
+<p class="rating">All ages</p>
+<p class="sr">Turn two cards and match the number, whatever the suit. Remember where they lie: a pair gives you another go. Two to four, against the computer or friends in a room.</p>
+<div class="shots n3" aria-hidden="true"><img src="screens/jodi-1.webp" alt="" width="960" height="540" loading="lazy"><img src="screens/jodi-2.webp" alt="" width="960" height="540" loading="lazy"><img src="covers/jodi.webp" alt="" width="960" height="540" loading="lazy"></div>
+<a class="play" href="play/jodi/"><span class="sr">Play Jodi</span></a>
+<div class="foot"><button class="chip" type="button" data-log="jodi" aria-haspopup="dialog"><span class="word">Changelog</span><span class="sr"> of Jodi</span><i class="out" aria-hidden="true"></i></button></div>
+<span class="sweep" aria-hidden="true"></span>
+</div>
+</li>
+<li>
+<div class="card live">
+<div class="head"><img class="mark" src="icons/match-demo.svg" alt="" width="56" height="56"><p class="ver"><b>v0.104.0</b><span>Browser</span></p></div>
+<h3>Match Basic</h3>
+<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>212 iterations</span></p>
+<p class="rating">All ages</p>
+<p class="sr">Drag matching playing cards together to make the next one, from the 2 up to the Ace.</p>
+<div class="shots n3" aria-hidden="true"><img src="screens/match-demo-1.webp" alt="" width="960" height="540" loading="lazy"><img src="screens/match-demo-2.webp" alt="" width="960" height="540" loading="lazy"><img src="covers/match-demo.webp" alt="" width="960" height="540" loading="lazy"></div>
+<a class="play" href="play/match-demo/"><span class="sr">Play Match Basic</span></a>
+<div class="foot"><button class="chip" type="button" data-log="match-demo" aria-haspopup="dialog"><span class="word">Changelog</span><span class="sr"> of Match Basic</span><i class="out" aria-hidden="true"></i></button></div>
+<span class="sweep" aria-hidden="true"></span>
+</div>
+</li>
+<li>
+<div class="card live">
+<div class="head"><img class="mark" src="icons/mono-card-demo.svg" alt="" width="56" height="56"><p class="ver"><b>v0.104.0</b><span>Browser · 3D</span></p></div>
+<h3>Mono Card Basic</h3>
+<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>159 iterations</span></p>
+<p class="rating">All ages</p>
+<p class="sr">Build three full bazaar streets first: collect shops, charge rent, barter and block. A card game for two to five, against the computer or friends in a room. No real money, no accounts, no ads.</p>
+<div class="shots n3" aria-hidden="true"><img src="screens/mono-card-demo-1.webp" alt="" width="960" height="540" loading="lazy"><img src="screens/mono-card-demo-2.webp" alt="" width="960" height="540" loading="lazy"><img src="covers/mono-card-demo.webp" alt="" width="960" height="540" loading="lazy"></div>
+<a class="play" href="play/mono-card-demo/"><span class="sr">Play Mono Card Basic</span></a>
+<div class="foot"><button class="chip" type="button" data-log="mono-card-demo" aria-haspopup="dialog"><span class="word">Changelog</span><span class="sr"> of Mono Card Basic</span><i class="out" aria-hidden="true"></i></button></div>
+<span class="sweep" aria-hidden="true"></span>
+</div>
+</li>
+<li>
+<div class="card live">
+<div class="head"><img class="mark" src="icons/poker-demo.svg" alt="" width="56" height="56"><p class="ver"><b>v0.104.0</b><span>Browser · 3D</span></p></div>
+<h3>Poker Basic</h3>
+<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>166 iterations</span></p>
+<p class="rating">Mature</p>
 <p class="sr">Texas Hold&#39;em: practice against the computer, or play with friends in a room you share by link. Play chips only: no real money, ever.</p>
+<div class="shots n3" aria-hidden="true"><img src="screens/poker-demo-1.webp" alt="" width="960" height="540" loading="lazy"><img src="screens/poker-demo-2.webp" alt="" width="960" height="540" loading="lazy"><img src="covers/poker-demo.webp" alt="" width="960" height="540" loading="lazy"></div>
 <a class="play" href="play/poker-demo/"><span class="sr">Play Poker Basic</span></a>
-<button class="log" type="button" data-log="poker-demo" aria-haspopup="dialog">Changelog<span class="sr"> of Poker Basic</span></button>
-</div>
+<div class="foot"><button class="chip" type="button" data-log="poker-demo" aria-haspopup="dialog"><span class="word">Changelog</span><span class="sr"> of Poker Basic</span><i class="out" aria-hidden="true"></i></button></div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
 </li>
 <li>
 <div class="card live">
-<div class="cover">
-<ul class="tags"><li>Browser · 3D</li><li>Mature</li></ul>
-<img src="covers/roulette-demo.webp" alt="" width="960" height="540" loading="lazy">
-</div>
-<div class="body">
+<div class="head"><img class="mark" src="icons/roulette-demo.svg" alt="" width="56" height="56"><p class="ver"><b>v0.104.0</b><span>Browser · 3D</span></p></div>
 <h3>Roulette Basic</h3>
-<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>157 iterations</span></p>
+<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>158 iterations</span></p>
+<p class="rating">Mature</p>
 <p class="sr">European roulette on a 3D wheel with a marble ball. Play chips only: no real money, ever.</p>
+<div class="shots n3" aria-hidden="true"><img src="screens/roulette-demo-1.webp" alt="" width="960" height="540" loading="lazy"><img src="screens/roulette-demo-2.webp" alt="" width="960" height="540" loading="lazy"><img src="covers/roulette-demo.webp" alt="" width="960" height="540" loading="lazy"></div>
 <a class="play" href="play/roulette-demo/"><span class="sr">Play Roulette Basic</span></a>
-<button class="log" type="button" data-log="roulette-demo" aria-haspopup="dialog">Changelog<span class="sr"> of Roulette Basic</span></button>
-</div>
+<div class="foot"><button class="chip" type="button" data-log="roulette-demo" aria-haspopup="dialog"><span class="word">Changelog</span><span class="sr"> of Roulette Basic</span><i class="out" aria-hidden="true"></i></button></div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
 </li>
 <li>
 <div class="card live">
-<div class="cover">
-<ul class="tags"><li>Browser</li><li>Mature</li></ul>
-<img src="covers/slots-demo.webp" alt="" width="960" height="540" loading="lazy">
-</div>
-<div class="body">
+<div class="head"><img class="mark" src="icons/slots-demo.svg" alt="" width="56" height="56"><p class="ver"><b>v0.104.0</b><span>Browser</span></p></div>
 <h3>Slots Basic</h3>
-<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>157 iterations</span></p>
+<p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>158 iterations</span></p>
+<p class="rating">Mature</p>
 <p class="sr">A five-reel, ten-line video slot with wilds, scatters and free spins. Play chips only: no real money, ever.</p>
+<div class="shots n3" aria-hidden="true"><img src="screens/slots-demo-1.webp" alt="" width="960" height="540" loading="lazy"><img src="screens/slots-demo-2.webp" alt="" width="960" height="540" loading="lazy"><img src="covers/slots-demo.webp" alt="" width="960" height="540" loading="lazy"></div>
 <a class="play" href="play/slots-demo/"><span class="sr">Play Slots Basic</span></a>
-<button class="log" type="button" data-log="slots-demo" aria-haspopup="dialog">Changelog<span class="sr"> of Slots Basic</span></button>
-</div>
+<div class="foot"><button class="chip" type="button" data-log="slots-demo" aria-haspopup="dialog"><span class="word">Changelog</span><span class="sr"> of Slots Basic</span><i class="out" aria-hidden="true"></i></button></div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
 </li>
