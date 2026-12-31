@@ -1,4 +1,4 @@
-// Visitor counting with Google Analytics, only after the visitor says yes. The same file is on the releases site and on
+// Visitor counting with Google Analytics. In Europe only after the visitor says yes; elsewhere from the start. The same file is on the releases site and on
 // the games site (prj-x-games: site/analytics.js); both live on one domain, so one answer covers both.
 (() => {
   // The Measurement ID of the property (G-…). While it is empty nothing is asked and nothing is sent.
@@ -87,7 +87,16 @@
     document.body.append(box);
   }
 
+  // Where a yes is needed first (the EU and its neighbours' cookie rules), told by the computer's time zone: no address
+  // is looked up to decide it. A zone that cannot be read is treated as Europe.
+  function inEurope() {
+    let zone = '';
+    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? ''; } catch {}
+    return !zone || /^(Europe|Arctic)\/|^Atlantic\/(Azores|Canary|Faroe|Faeroe|Madeira|Reykjavik)$|^Asia\/(Nicosia|Famagusta)$|^Africa\/Ceuta$|^America\/(Cayenne|Guadeloupe|Martinique|Marigot)$|^Indian\/(Reunion|Mayotte)$/.test(zone);
+  }
+
   const answer = read();
-  if (answer === 'yes') start();
+  // A no that was given stays a no, wherever the visitor is now.
+  if (answer === 'yes' || (answer !== 'no' && !inEurope())) start();
   else if (answer !== 'no') ask();
 })();
