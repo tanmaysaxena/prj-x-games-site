@@ -1294,9 +1294,10 @@ span.mark { display: grid; place-items: center; font: 700 0.875rem var(--font-di
 .chip { display: flex; align-items: center; gap: 4px; width: 100%; min-height: 56px; padding: 0 22px; border: 0; background: none; font: 700 0.875rem var(--font-body); letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-action-primary); }
 button.chip { position: relative; z-index: var(--z-index-raised); cursor: pointer; }
 button.chip:focus-visible { outline-offset: -4px; }
-/* The arrow is the releases site's picture, used as a shape: green like the words, white under the pointer. */
+/* The arrow is the releases site's picture, used as a shape: green like the words, white under the pointer, where the
+   word fades from green to white. */
 .out { width: 20px; height: 20px; background: var(--color-action-primary); mask: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAACXBIWXMAACxLAAAsSwGlPZapAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAZBJREFUeAHt29tNw0AURdHrUACkg7RCKVRGKSkFdxCnABg4PASIODaS53Hv7PWTRMrX2VEky2MzAAAAAAAAAAAAAEBUg2V2TlMyx26Hu6wb7QxVEaAyAlRGgMoIcN1omRFg3vhi6d4yI8Bl7+Pvh/1omWW/DmjBKZ0OOxuOb28PK75ebHwJH6Dl8SV0gNbHl7ABPIwvIQN4GV/CBfA0voQK4G18CRPA4/gSIoDX8cV9AM/ji+sA3scXtwEijC8uA0QZX9wFiDS+uAoQbXxxEyDi+OIiQNTxpfkAkceXpgNEH1+aDdDD+NJkgJLjL51d7e5saC+//C9NBehtfGkmQI/jSxMBeh1fqgfoeXypGqD38aVaAMb/UCUA438rHoDxfysagPH/KhaA8S8rEoDx52UPwPjXZQ3A+MuyBWD8dbIEYPz1Ng/A+P+zeYAbGx6N8VfbPMCzpQdbfsKc8T9lud+58DfE+D9ku+E8E4HxS1KEc5qedPJAr/psKEujT2k6Mj4AAAAAAAAAAAAAAACAXrwCgG13rP/CPBMAAAAASUVORK5CYII=") center / contain no-repeat; }
-button.chip:hover, button.chip:focus-visible { color: var(--color-content-primary); }
+button.chip:hover .word, button.chip:focus-visible .word { background: linear-gradient(90deg, var(--color-action-primary), var(--color-content-primary)); background-clip: text; color: transparent; }
 button.chip:hover .out, button.chip:focus-visible .out { background: var(--color-content-primary); }
 
 /* The changelog's bottom sheet. Scrim, glass card, Close pill and open fold are Camo's classes (camo-base.css); this
@@ -1446,7 +1447,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <ul class="games">
 <li>
 <div class="card live">
-<div class="head"><img class="mark" src="icons/chess-demo.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.2</b><span>Browser</span></p></div>
+<div class="head"><img class="mark" src="icons/chess-demo.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.3</b><span>Browser</span></p></div>
 <h3>Chess Basic</h3>
 <p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>156 iterations</span></p>
 <p class="rating">All ages</p>
@@ -1459,7 +1460,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 </li>
 <li>
 <div class="card live">
-<div class="head"><img class="mark" src="icons/racing-demo.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.2</b><span>Browser · 3D</span></p></div>
+<div class="head"><img class="mark" src="icons/racing-demo.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.3</b><span>Browser · 3D</span></p></div>
 <h3>Drive!</h3>
 <p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>189 iterations</span></p>
 <p class="rating">All ages</p>
@@ -1472,7 +1473,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 </li>
 <li>
 <div class="card live">
-<div class="head"><img class="mark" src="icons/first-novel.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.2</b><span>Story</span></p></div>
+<div class="head"><img class="mark" src="icons/first-novel.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.3</b><span>Story</span></p></div>
 <h3>First Novel</h3>
 <p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>201 iterations</span></p>
 <p class="rating">All ages</p>
@@ -1485,7 +1486,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 </li>
 <li>
 <div class="card live">
-<div class="head"><img class="mark" src="icons/godot-robot.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.2</b><span>Browser · 3D</span></p></div>
+<div class="head"><img class="mark" src="icons/godot-robot.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.3</b><span>Browser · 3D</span></p></div>
 <h3>Godot Robot</h3>
 <p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>47 iterations</span></p>
 <p class="rating">All ages</p>
@@ -1498,7 +1499,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 </li>
 <li>
 <div class="card live">
-<div class="head"><img class="mark" src="icons/home-decor-demo.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.2</b><span>Browser · 3D</span></p></div>
+<div class="head"><img class="mark" src="icons/home-decor-demo.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.3</b><span>Browser · 3D</span></p></div>
 <h3>Home Decor Basic</h3>
 <p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>199 iterations</span></p>
 <p class="rating">All ages</p>
@@ -1511,7 +1512,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 </li>
 <li>
 <div class="card live">
-<div class="head"><img class="mark" src="icons/ludo-demo.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.2</b><span>Browser · 3D</span></p></div>
+<div class="head"><img class="mark" src="icons/ludo-demo.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.3</b><span>Browser · 3D</span></p></div>
 <h3>Ludo Basic</h3>
 <p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>192 iterations</span></p>
 <p class="rating">All ages</p>
@@ -1524,7 +1525,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 </li>
 <li>
 <div class="card live">
-<div class="head"><img class="mark" src="icons/snakes-n-ladders-demo.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.2</b><span>Browser · 3D</span></p></div>
+<div class="head"><img class="mark" src="icons/snakes-n-ladders-demo.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.3</b><span>Browser · 3D</span></p></div>
 <h3>Snakes and Ladders Basic</h3>
 <p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>158 iterations</span></p>
 <p class="rating">All ages</p>
@@ -1537,7 +1538,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 </li>
 <li>
 <div class="card live">
-<div class="head"><img class="mark" src="icons/starship-demo.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.2</b><span>Browser · 3D</span></p></div>
+<div class="head"><img class="mark" src="icons/starship-demo.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.3</b><span>Browser · 3D</span></p></div>
 <h3>Starship Basic</h3>
 <p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>155 iterations</span></p>
 <p class="rating">All ages</p>
@@ -1550,7 +1551,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 </li>
 <li>
 <div class="card live">
-<div class="head"><img class="mark" src="icons/trump-cards-demo.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.2</b><span>Browser · 3D</span></p></div>
+<div class="head"><img class="mark" src="icons/trump-cards-demo.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.3</b><span>Browser · 3D</span></p></div>
 <h3>Trump Cards Basic</h3>
 <p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>171 iterations</span></p>
 <p class="rating">All ages</p>
@@ -1563,7 +1564,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 </li>
 <li>
 <div class="card live">
-<div class="head"><img class="mark" src="icons/wild-cards.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.2</b><span>Browser · 3D</span></p></div>
+<div class="head"><img class="mark" src="icons/wild-cards.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.3</b><span>Browser · 3D</span></p></div>
 <h3>Wild Cards</h3>
 <p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>161 iterations</span></p>
 <p class="rating">All ages</p>
@@ -1582,7 +1583,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <ul class="games">
 <li>
 <div class="card live">
-<div class="head"><img class="mark" src="icons/three-two-five.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.2</b><span>Browser · 3D</span></p></div>
+<div class="head"><img class="mark" src="icons/three-two-five.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.3</b><span>Browser · 3D</span></p></div>
 <h3>3-2-5</h3>
 <p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>153 iterations</span></p>
 <p class="rating">All ages</p>
@@ -1595,7 +1596,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 </li>
 <li>
 <div class="card live">
-<div class="head"><img class="mark" src="icons/blackjack-demo.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.2</b><span>Browser · 3D</span></p></div>
+<div class="head"><img class="mark" src="icons/blackjack-demo.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.3</b><span>Browser · 3D</span></p></div>
 <h3>Blackjack Basic</h3>
 <p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>188 iterations</span></p>
 <p class="rating">Mature</p>
@@ -1608,7 +1609,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 </li>
 <li>
 <div class="card live">
-<div class="head"><img class="mark" src="icons/bridges-demo.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.2</b><span>Browser · 3D</span></p></div>
+<div class="head"><img class="mark" src="icons/bridges-demo.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.3</b><span>Browser · 3D</span></p></div>
 <h3>Bridges Basic</h3>
 <p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>165 iterations</span></p>
 <p class="rating">All ages</p>
@@ -1621,7 +1622,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 </li>
 <li>
 <div class="card live">
-<div class="head"><img class="mark" src="icons/chutney.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.2</b><span>Browser · 3D</span></p></div>
+<div class="head"><img class="mark" src="icons/chutney.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.3</b><span>Browser · 3D</span></p></div>
 <h3>Chutney</h3>
 <p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>153 iterations</span></p>
 <p class="rating">All ages</p>
@@ -1634,7 +1635,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 </li>
 <li>
 <div class="card live">
-<div class="head"><img class="mark" src="icons/jodi.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.2</b><span>Browser</span></p></div>
+<div class="head"><img class="mark" src="icons/jodi.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.3</b><span>Browser</span></p></div>
 <h3>Jodi</h3>
 <p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>153 iterations</span></p>
 <p class="rating">All ages</p>
@@ -1647,7 +1648,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 </li>
 <li>
 <div class="card live">
-<div class="head"><img class="mark" src="icons/match-demo.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.2</b><span>Browser</span></p></div>
+<div class="head"><img class="mark" src="icons/match-demo.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.3</b><span>Browser</span></p></div>
 <h3>Match Basic</h3>
 <p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>212 iterations</span></p>
 <p class="rating">All ages</p>
@@ -1660,7 +1661,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 </li>
 <li>
 <div class="card live">
-<div class="head"><img class="mark" src="icons/mono-card-demo.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.2</b><span>Browser · 3D</span></p></div>
+<div class="head"><img class="mark" src="icons/mono-card-demo.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.3</b><span>Browser · 3D</span></p></div>
 <h3>Mono Card Basic</h3>
 <p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>159 iterations</span></p>
 <p class="rating">All ages</p>
@@ -1673,7 +1674,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 </li>
 <li>
 <div class="card live">
-<div class="head"><img class="mark" src="icons/poker-demo.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.2</b><span>Browser · 3D</span></p></div>
+<div class="head"><img class="mark" src="icons/poker-demo.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.3</b><span>Browser · 3D</span></p></div>
 <h3>Poker Basic</h3>
 <p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>166 iterations</span></p>
 <p class="rating">Mature</p>
@@ -1686,7 +1687,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 </li>
 <li>
 <div class="card live">
-<div class="head"><img class="mark" src="icons/roulette-demo.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.2</b><span>Browser · 3D</span></p></div>
+<div class="head"><img class="mark" src="icons/roulette-demo.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.3</b><span>Browser · 3D</span></p></div>
 <h3>Roulette Basic</h3>
 <p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>158 iterations</span></p>
 <p class="rating">Mature</p>
@@ -1699,7 +1700,7 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 </li>
 <li>
 <div class="card live">
-<div class="head"><img class="mark" src="icons/slots-demo.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.2</b><span>Browser</span></p></div>
+<div class="head"><img class="mark" src="icons/slots-demo.svg" alt="" width="28" height="28"><p class="ver"><b>v0.106.3</b><span>Browser</span></p></div>
 <h3>Slots Basic</h3>
 <p class="stats"><span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span> <span>158 iterations</span></p>
 <p class="rating">Mature</p>
@@ -1728,6 +1729,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-three-two-five-title">3-2-5: changelog</h2>
 <details name="log-three-two-five" class="accordion-open-glass" open>
+<summary>0.106.3 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Nothing changes inside the games. On the games page, the Changelog row has a new hover look.</li>
+</ul>
+</details>
+<details name="log-three-two-five">
 <summary>0.106.2 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -1753,6 +1761,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-blackjack-demo-title">Blackjack Basic: changelog</h2>
 <details name="log-blackjack-demo" class="accordion-open-glass" open>
+<summary>0.106.3 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Nothing changes inside the games. On the games page, the Changelog row has a new hover look.</li>
+</ul>
+</details>
+<details name="log-blackjack-demo">
 <summary>0.106.2 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -1887,13 +1902,6 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
 </ul>
 </details>
-<details name="log-blackjack-demo">
-<summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
-</ul>
-</details>
 </div>
 </div>
 </dialog>
@@ -1904,6 +1912,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-bridges-demo-title">Bridges Basic: changelog</h2>
 <details name="log-bridges-demo" class="accordion-open-glass" open>
+<summary>0.106.3 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Nothing changes inside the games. On the games page, the Changelog row has a new hover look.</li>
+</ul>
+</details>
+<details name="log-bridges-demo">
 <summary>0.106.2 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -2027,13 +2042,6 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
 </ul>
 </details>
-<details name="log-bridges-demo">
-<summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
-</ul>
-</details>
 </div>
 </div>
 </dialog>
@@ -2044,6 +2052,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-chess-demo-title">Chess Basic: changelog</h2>
 <details name="log-chess-demo" class="accordion-open-glass" open>
+<summary>0.106.3 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Nothing changes inside the games. On the games page, the Changelog row has a new hover look.</li>
+</ul>
+</details>
+<details name="log-chess-demo">
 <summary>0.106.2 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -2159,13 +2174,6 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
 </ul>
 </details>
-<details name="log-chess-demo">
-<summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
-</ul>
-</details>
 </div>
 </div>
 </dialog>
@@ -2176,6 +2184,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-chutney-title">Chutney: changelog</h2>
 <details name="log-chutney" class="accordion-open-glass" open>
+<summary>0.106.3 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Nothing changes inside the games. On the games page, the Changelog row has a new hover look.</li>
+</ul>
+</details>
+<details name="log-chutney">
 <summary>0.106.2 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -2201,6 +2216,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-racing-demo-title">Drive!: changelog</h2>
 <details name="log-racing-demo" class="accordion-open-glass" open>
+<summary>0.106.3 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Nothing changes inside the games. On the games page, the Changelog row has a new hover look.</li>
+</ul>
+</details>
+<details name="log-racing-demo">
 <summary>0.106.2 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -2388,13 +2410,6 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
 </ul>
 </details>
-<details name="log-racing-demo">
-<summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
-</ul>
-</details>
 </div>
 </div>
 </dialog>
@@ -2405,6 +2420,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-first-novel-title">First Novel: changelog</h2>
 <details name="log-first-novel" class="accordion-open-glass" open>
+<summary>0.106.3 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Nothing changes inside the games. On the games page, the Changelog row has a new hover look.</li>
+</ul>
+</details>
+<details name="log-first-novel">
 <summary>0.106.2 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -2519,13 +2541,6 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
 </ul>
 </details>
-<details name="log-first-novel">
-<summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
-</ul>
-</details>
 </div>
 </div>
 </dialog>
@@ -2536,6 +2551,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-godot-robot-title">Godot Robot: changelog</h2>
 <details name="log-godot-robot" class="accordion-open-glass" open>
+<summary>0.106.3 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Nothing changes inside the games. On the games page, the Changelog row has a new hover look.</li>
+</ul>
+</details>
+<details name="log-godot-robot">
 <summary>0.106.2 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -2627,13 +2649,6 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
 </ul>
 </details>
-<details name="log-godot-robot">
-<summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
-</ul>
-</details>
 </div>
 </div>
 </dialog>
@@ -2644,6 +2659,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-home-decor-demo-title">Home Decor Basic: changelog</h2>
 <details name="log-home-decor-demo" class="accordion-open-glass" open>
+<summary>0.106.3 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Nothing changes inside the games. On the games page, the Changelog row has a new hover look.</li>
+</ul>
+</details>
+<details name="log-home-decor-demo">
 <summary>0.106.2 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -2758,13 +2780,6 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
 </ul>
 </details>
-<details name="log-home-decor-demo">
-<summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
-</ul>
-</details>
 </div>
 </div>
 </dialog>
@@ -2775,6 +2790,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-jodi-title">Jodi: changelog</h2>
 <details name="log-jodi" class="accordion-open-glass" open>
+<summary>0.106.3 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Nothing changes inside the games. On the games page, the Changelog row has a new hover look.</li>
+</ul>
+</details>
+<details name="log-jodi">
 <summary>0.106.2 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -2800,6 +2822,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-ludo-demo-title">Ludo Basic: changelog</h2>
 <details name="log-ludo-demo" class="accordion-open-glass" open>
+<summary>0.106.3 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Nothing changes inside the games. On the games page, the Changelog row has a new hover look.</li>
+</ul>
+</details>
+<details name="log-ludo-demo">
 <summary>0.106.2 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -2924,13 +2953,6 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
 </ul>
 </details>
-<details name="log-ludo-demo">
-<summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
-</ul>
-</details>
 </div>
 </div>
 </dialog>
@@ -2941,6 +2963,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-match-demo-title">Match Basic: changelog</h2>
 <details name="log-match-demo" class="accordion-open-glass" open>
+<summary>0.106.3 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Nothing changes inside the games. On the games page, the Changelog row has a new hover look.</li>
+</ul>
+</details>
+<details name="log-match-demo">
 <summary>0.106.2 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -3083,17 +3112,6 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Gems drop as you reach new milestones, and buy shards. Nothing is sold for money.</li>
 </ul>
 </details>
-<details name="log-match-demo">
-<summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
-<h3>This game</h3>
-<ul>
-<li>Events can bring their own logo, effects and transition. Short events can run inside a longer season.</li>
-</ul>
-<h3>All games</h3>
-<ul>
-<li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
-</ul>
-</details>
 </div>
 </div>
 </dialog>
@@ -3104,6 +3122,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-mono-card-demo-title">Mono Card Basic: changelog</h2>
 <details name="log-mono-card-demo" class="accordion-open-glass" open>
+<summary>0.106.3 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Nothing changes inside the games. On the games page, the Changelog row has a new hover look.</li>
+</ul>
+</details>
+<details name="log-mono-card-demo">
 <summary>0.106.2 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -3220,13 +3245,6 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
 </ul>
 </details>
-<details name="log-mono-card-demo">
-<summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
-</ul>
-</details>
 </div>
 </div>
 </dialog>
@@ -3237,6 +3255,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-poker-demo-title">Poker Basic: changelog</h2>
 <details name="log-poker-demo" class="accordion-open-glass" open>
+<summary>0.106.3 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Nothing changes inside the games. On the games page, the Changelog row has a new hover look.</li>
+</ul>
+</details>
+<details name="log-poker-demo">
 <summary>0.106.2 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -3364,13 +3389,6 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
 </ul>
 </details>
-<details name="log-poker-demo">
-<summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
-</ul>
-</details>
 </div>
 </div>
 </dialog>
@@ -3381,6 +3399,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-roulette-demo-title">Roulette Basic: changelog</h2>
 <details name="log-roulette-demo" class="accordion-open-glass" open>
+<summary>0.106.3 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Nothing changes inside the games. On the games page, the Changelog row has a new hover look.</li>
+</ul>
+</details>
+<details name="log-roulette-demo">
 <summary>0.106.2 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -3512,13 +3537,6 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
 </ul>
 </details>
-<details name="log-roulette-demo">
-<summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
-</ul>
-</details>
 </div>
 </div>
 </dialog>
@@ -3529,6 +3547,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-slots-demo-title">Slots Basic: changelog</h2>
 <details name="log-slots-demo" class="accordion-open-glass" open>
+<summary>0.106.3 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Nothing changes inside the games. On the games page, the Changelog row has a new hover look.</li>
+</ul>
+</details>
+<details name="log-slots-demo">
 <summary>0.106.2 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -3677,13 +3702,6 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
 </ul>
 </details>
-<details name="log-slots-demo">
-<summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
-</ul>
-</details>
 </div>
 </div>
 </dialog>
@@ -3694,6 +3712,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-snakes-n-ladders-demo-title">Snakes and Ladders Basic: changelog</h2>
 <details name="log-snakes-n-ladders-demo" class="accordion-open-glass" open>
+<summary>0.106.3 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Nothing changes inside the games. On the games page, the Changelog row has a new hover look.</li>
+</ul>
+</details>
+<details name="log-snakes-n-ladders-demo">
 <summary>0.106.2 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -3812,13 +3837,6 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
 </ul>
 </details>
-<details name="log-snakes-n-ladders-demo">
-<summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
-</ul>
-</details>
 </div>
 </div>
 </dialog>
@@ -3829,6 +3847,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-starship-demo-title">Starship Basic: changelog</h2>
 <details name="log-starship-demo" class="accordion-open-glass" open>
+<summary>0.106.3 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Nothing changes inside the games. On the games page, the Changelog row has a new hover look.</li>
+</ul>
+</details>
+<details name="log-starship-demo">
 <summary>0.106.2 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -3943,13 +3968,6 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
 </ul>
 </details>
-<details name="log-starship-demo">
-<summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
-</ul>
-</details>
 </div>
 </div>
 </dialog>
@@ -3960,6 +3978,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-trump-cards-demo-title">Trump Cards Basic: changelog</h2>
 <details name="log-trump-cards-demo" class="accordion-open-glass" open>
+<summary>0.106.3 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Nothing changes inside the games. On the games page, the Changelog row has a new hover look.</li>
+</ul>
+</details>
+<details name="log-trump-cards-demo">
 <summary>0.106.2 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -4091,13 +4116,6 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
 </ul>
 </details>
-<details name="log-trump-cards-demo">
-<summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
-</ul>
-</details>
 </div>
 </div>
 </dialog>
@@ -4108,6 +4126,13 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <div class="surface-glass ds-sheet-inset ds-sheet-auto changes-card">
 <h2 id="log-wild-cards-title">Wild Cards: changelog</h2>
 <details name="log-wild-cards" class="accordion-open-glass" open>
+<summary>0.106.3 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
+<h3>All games</h3>
+<ul>
+<li>Nothing changes inside the games. On the games page, the Changelog row has a new hover look.</li>
+</ul>
+</details>
+<details name="log-wild-cards">
 <summary>0.106.2 · <time datetime="2026-12-31">31 Dec 2026</time></summary>
 <h3>All games</h3>
 <ul>
@@ -4224,13 +4249,6 @@ main > .casino:last-child + footer, main > .casino:last-child { margin-bottom: 0
 <h3>All games</h3>
 <ul>
 <li>Fast or double taps and text fields no longer zoom the screen. Pinch zoom still works.</li>
-</ul>
-</details>
-<details name="log-wild-cards">
-<summary>0.73.0 · <time datetime="2026-12-23">23 Dec 2026</time></summary>
-<h3>All games</h3>
-<ul>
-<li>A cover in the colours of the game opens over the screen when you start, continue or open a save.</li>
 </ul>
 </details>
 </div>
