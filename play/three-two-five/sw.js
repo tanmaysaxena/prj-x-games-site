@@ -4,8 +4,8 @@ const scope = new URL(self.registration.scope);
 const PREFIX = `prjx:${scope.pathname}:`;
 /** Always asked of the network. */
 const NEVER = new Set(['version.json', 'sw.js']);
-/** A story's pages: the loader leaves them, so each is kept here the first time it is asked for, and then reads offline. */
-const LAZY = /^assets\/reward-page-/;
+/** A story's pages and a game's 3D models: the loader leaves them, so each is kept here the first time it is asked for, and then reads offline. */
+const LAZY = /^(assets\/reward-page-|content\/models\/)/;
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));

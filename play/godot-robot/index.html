@@ -97,7 +97,7 @@ body {
 <meta name="prjx-transition" content="bullets">
 <meta name="prjx-transition-info" content="{&quot;bullets&quot;:{&quot;cover&quot;:0.817,&quot;tall&quot;:true}}">
 <meta name="prjx-patreon" content="https://www.patreon.com/cw/PrjXLabs">
-<meta name="prjx-version" content="1.2.11">
+<meta name="prjx-version" content="1.2.12">
 <style id="prjx-splash-style">
 @font-face{font-family:'PrjxSplash';src:url('./Jura.ttf') format('truetype');font-weight:300 700;font-display:swap}
 /*
@@ -643,7 +643,7 @@ body {
   }
 
   /** A story's pages (shared/packs/guidelines.ts, STORY_PREFIX) are not fetched up front: the worker keeps each one when it is first read (sw.js). */
-  const LAZY = /^assets\/reward-page-/;
+  const LAZY = /^(assets\/reward-page-|content\/models\/)/;
 
   const hex = (buffer) => [...new Uint8Array(buffer)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
 
